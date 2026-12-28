@@ -10,7 +10,6 @@ if (strlen($horoskopID) == 0)
  {
  $horoskopID = "start";
  }
- echo $zodiaxID;
 if (strlen($zodiacID) == 0)
  {
  $zodiacID = "widder";
@@ -41,14 +40,19 @@ xslt_free($xslh);
 //perform the transformation of the xml file containing the horoscope text:
 $xh = xslt_create();
 
-$xml = file_get_contents($xmlurl);
+$xml = @file_get_contents($xmlurl);
 $xslurl = $_SERVER['DOCUMENT_ROOT']."site_12_1/includes/tools/horoskop/includes/horoskop.xsl";
 $xsl = file_get_contents($xslurl);
 
+if ($xml === false || trim($xml) === '') {
+	echo "Das Horoskop ist gerade nicht verf&uuml;gbar.";
+	$result = '';
+} else {
 $arguments = array('/_xml' => $xml,'/_xsl' => $xsl);
 $parameters = array('horoskopID' => $horoskopID,'zodiacID' => $zodiacID);
 
 $result = xslt_process($xh,'arg:/_xml','arg:/_xsl',NULL,$arguments,$parameters);
+}
 
 $result=str_replace("/enjftfxb/www.enjoyliving.at/",$_SERVER['DOCUMENT_ROOT'],$result);
 
@@ -57,7 +61,7 @@ if ($result)
  {
  echo utf8_decode($result);
  }
- else
+ elseif ($xml !== false && trim($xml) !== '')
  {
  echo "A transformation error occured: ";
  echo "The reason is supposedly that " . xslt_error($xh);

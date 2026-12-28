@@ -52,9 +52,17 @@ if($used_menu_id!=""){$auto_menu_id=$used_menu_id;}else{$auto_menu_id=$active_me
 //selection & sorting
 $teaser_menu_select=menu_select($menu_id,'down','1','1','','0');//$start_id,$down,$number_levels=1,$only_active=1,$menu_only=0,$exclude_subseiten=0,$site_id_in=null
 $teaser_menu_skipped=menu_select($menu_id,'down','1','0','','0');
-if($teaser_menu_skipped and $teaser_menu_select){$teaser_skipped[$elem_id]=array_diff($teaser_menu_skipped['id'],$teaser_menu_select['id']);}
-if($teaser_menu_skipped and !$teaser_menu_select){$teaser_skipped[$elem_id]=$teaser_menu_skipped['id'];}
-if(!$teaser_menu_skipped and $teaser_menu_select){$teaser_skipped[$elem_id]="";}
+if (!is_array($teaser_menu_select) || !isset($teaser_menu_select['id']) || !is_array($teaser_menu_select['id'])) {
+	$teaser_menu_select = array('id' => array());
+}
+if (!is_array($teaser_menu_skipped) || !isset($teaser_menu_skipped['id']) || !is_array($teaser_menu_skipped['id'])) {
+	$teaser_menu_skipped = array('id' => array());
+}
+$teaser_menu_ids[$elem_id] = array();
+$teaser_skipped[$elem_id] = array();
+$teaser_menu_duplicate[$elem_id] = array();
+if($teaser_menu_skipped['id'] and $teaser_menu_select['id']){$teaser_skipped[$elem_id]=array_diff($teaser_menu_skipped['id'],$teaser_menu_select['id']);}
+if($teaser_menu_skipped['id'] and !$teaser_menu_select['id']){$teaser_skipped[$elem_id]=$teaser_menu_skipped['id'];}
 
 $counter=0;
 for($iteration=0;$counter<count($teaser_menu_select['id']);)
@@ -82,7 +90,19 @@ else
 }
 
 
+if (!isset($teaser_menu_ids[$elem_id]) || !is_array($teaser_menu_ids[$elem_id])) {
+	$teaser_menu_ids[$elem_id] = array();
+}
 list($teaser_menu_ids[$elem_id],$teaser_sorting[$elem_id],$teaser_element_content_menu_id[$elem_id]) = sort_teaser_ids($teaser_menu_ids[$elem_id],$elem_id,"5","1","3","auto");
+if (!is_array($teaser_menu_ids[$elem_id])) {
+	$teaser_menu_ids[$elem_id] = array();
+}
+if (!isset($teaser_skipped[$elem_id]) || !is_array($teaser_skipped[$elem_id])) {
+	$teaser_skipped[$elem_id] = array();
+}
+if (!isset($teaser_menu_duplicate[$elem_id]) || !is_array($teaser_menu_duplicate[$elem_id])) {
+	$teaser_menu_duplicate[$elem_id] = array();
+}
 
 if (count($teaser_skipped[$elem_id])>0 and substr(trace(),0,5)=="admin")
 {?>

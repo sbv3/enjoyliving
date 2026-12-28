@@ -54,8 +54,11 @@ function xslt_process($xh,$xmlcontainer,$xslcontainer,$resultcontainer=null,$arg
 	if (substr($xmlcontainer,0,5)==='arg:/')
 	{
 		$arg=substr($xmlcontainer,5);
-		if (isset($arguments['/'.$arg])) $xml->loadXML($arguments['/'.$arg]);
-		elseif (isset($arguments[$arg])) $xml->loadXML($arguments[$arg]);
+		$xml_source = '';
+		if (isset($arguments['/'.$arg])) $xml_source = $arguments['/'.$arg];
+		elseif (isset($arguments[$arg])) $xml_source = $arguments[$arg];
+		if (!is_string($xml_source) || trim($xml_source) === '') return false;
+		$xml->loadXML($xml_source);
 	}
 	else $xml->load($xmlcontainer);
 	$xsl=new DOMDocument();

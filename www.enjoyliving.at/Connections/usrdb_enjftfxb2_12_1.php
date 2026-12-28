@@ -414,6 +414,15 @@ if(function_exists('update_menu_select_cache')){} else
 		}*/
 
 	}
+	// PHP 8 count()/implode() fail when a menu has no matching children and the selector returns null.
+	if (!is_array($result)) {
+		$result = array();
+	}
+	foreach (array('id','description','googleurl','level_down') as $menu_select_key) {
+		if (!isset($result[$menu_select_key]) || !is_array($result[$menu_select_key])) {
+			$result[$menu_select_key] = array();
+		}
+	}
 return $result;
 }
 
@@ -511,11 +520,22 @@ function teaser_select_similar($menu_id,$length){
 	{
 		$remainder_count=$length-count($found_ids);
 		
-		$keywords_match=implode("%' or metatag_keywords like '%",$keyword_array);
-		$keywords_match="'%".$keywords_match."%'";
+		// Keywords are decoded to UTF-8, while metatag_keywords is latin1. Compare both as utf8mb4 so a character outside latin1 cannot abort the page.
+		$keyword_likes = array();
+		foreach ($keyword_array as $keyword_one) {
+			$keyword_one = trim($keyword_one);
+			if ($keyword_one === '') {
+				continue;
+			}
+			$keyword_likes[] = "CONVERT(metatag_keywords USING utf8mb4) like '%".mysql_real_escape_string($keyword_one)."%'";
+		}
+		if (!$keyword_likes) {
+			return $found_ids;
+		}
+		$keywords_match = implode(" or ", $keyword_likes);
 		if($found_ids){$found_ids_match=implode(",",$found_ids);$found_ids_match=",".$found_ids_match;}
 		
-		$keyword_match_query = mysql_query("SELECT menu.id,description FROM menu,menu_hierarchy WHERE (metatag_keywords like $keywords_match) and search_type != '?bersichtsseiten' and search_type != 'Subseiten' and search_type != 'Pressemitteilung' and search_type!= 'Allgemeine Infos' and menu.id not in ($menu_id $found_ids_match) and (menu_hierarchy.active_startdate<=now() or menu_hierarchy.active_startdate<'1902-01-01') and (menu_hierarchy.active_enddate>=now() or menu_hierarchy.active_enddate<'1902-01-01') and menu_hierarchy.active='A' and site_id=$site_id and menu.id=menu_hierarchy.menu_id limit $remainder_count");
+		$keyword_match_query = mysql_query("SELECT menu.id,description FROM menu,menu_hierarchy WHERE (".$keywords_match.") and search_type != '?bersichtsseiten' and search_type != 'Subseiten' and search_type != 'Pressemitteilung' and search_type!= 'Allgemeine Infos' and menu.id not in ($menu_id $found_ids_match) and (menu_hierarchy.active_startdate<=now() or menu_hierarchy.active_startdate<'1902-01-01') and (menu_hierarchy.active_enddate>=now() or menu_hierarchy.active_enddate<'1902-01-01') and menu_hierarchy.active='A' and site_id=$site_id and menu.id=menu_hierarchy.menu_id limit $remainder_count");
 		while($keyword_match_result=mysql_fetch_assoc($keyword_match_query))
 		{
 			$found_ids[]=$keyword_match_result['id'];
@@ -624,6 +644,12 @@ function select_teaser_ids($select_methods_id,$menu_id,$teaser_menus,$siblings_d
 			{
 				$teaser_menu_select=menu_select($menu_id,'down','1','1','','1'); 
 				$teaser_menu_skipped=menu_select($menu_id,'down','1','0','','1');
+				if (!is_array($teaser_menu_select) || !isset($teaser_menu_select['id']) || !is_array($teaser_menu_select['id'])) {
+					$teaser_menu_select = array('id' => array());
+				}
+				if (!is_array($teaser_menu_skipped) || !isset($teaser_menu_skipped['id']) || !is_array($teaser_menu_skipped['id'])) {
+					$teaser_menu_skipped = array('id' => array());
+				}
 				if($teaser_menu_skipped and $teaser_menu_select){$teaser_skipped[$elem_id]=array_diff($teaser_menu_skipped['id'],$teaser_menu_select['id']);}
 				if($teaser_menu_skipped and !$teaser_menu_select){$teaser_skipped[$elem_id]=$teaser_menu_skipped['id'];}
 				if(!$teaser_menu_skipped and $teaser_menu_select){$teaser_skipped[$elem_id]="";}
@@ -654,7 +680,12 @@ function select_teaser_ids($select_methods_id,$menu_id,$teaser_menus,$siblings_d
 					unset($teaser_menu_select['googleurl']);
 					//if($elem_id==40442){print_r($teaser_menu_select);}
 					
-					$teaser_menu_select_imploded=implode(",",$teaser_menu_select['id']);
+					if (!isset($teaser_menu_select['id']) || !is_array($teaser_menu_select['id']) || count($teaser_menu_select['id'])==0) {
+						$teaser_menu_select['id'] = array();
+						$teaser_menu_select_imploded = '0';
+					} else {
+						$teaser_menu_select_imploded=implode(",",$teaser_menu_select['id']);
+					}
 					
 					$teaser_menu_select_presort_elem_id_q=mysql_query("select * from 
 					(select text as sort1 from element_content_text where element_id = $elem_id and sort=110) as sort1,
@@ -715,6 +746,7 @@ function select_teaser_ids($select_methods_id,$menu_id,$teaser_menus,$siblings_d
 					") or die (mysql_error());
 					
 					unset($teaser_menu_select['id']);
+					$teaser_menu_select['id'] = array();
 					
 					while($teaser_menu_select_r= mysql_fetch_assoc($sort_q)){$teaser_menu_select['id'][]=$teaser_menu_select_r['menu_id'];} 
 					//$teaser_menu_select['id']=array_reverse($teaser_menu_select['id']);
@@ -727,6 +759,9 @@ function select_teaser_ids($select_methods_id,$menu_id,$teaser_menus,$siblings_d
 				$teaser_menu_select['mru_ids'] = (isset($teaser_menu_select['id']) ? $teaser_menu_select['id'] : array());
 			}
 			$counter=0;
+			if (!isset($teaser_menu_select['id']) || !is_array($teaser_menu_select['id'])) {
+				$teaser_menu_select['id'] = array();
+			}
 			for($iteration=0;$iteration<$count and $counter<count($teaser_menu_select['id']);)
 			{
 				$teaser_test_menu_id=$teaser_menu_select['id'][$counter];

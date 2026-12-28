@@ -11,7 +11,11 @@ $subpage = $_GET["subpage"];
 
 ###get list of menu_ids of all subpages
 $menu_ids_sub=menu_select($active_menu_id,"down",1,0,0,0);
-$menu_ids_sub=implode(",",$menu_ids_sub['id']);
+$sub_ids = (is_array($menu_ids_sub) && isset($menu_ids_sub['id']) && is_array($menu_ids_sub['id'])) ? $menu_ids_sub['id'] : array();
+if (count($sub_ids)==0) {
+	return;
+}
+$menu_ids_sub=implode(",",$sub_ids);
 $menu_id_sub = mysql_query("select id from menu where id in ($menu_ids_sub) order by find_in_set(id,'$menu_ids_sub')")or die("subx3");
 $menu_id_sub_row_count=mysql_num_rows($menu_id_sub);
 $row_pointer=$subpage;
