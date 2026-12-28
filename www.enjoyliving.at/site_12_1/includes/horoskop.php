@@ -1,4 +1,4 @@
-<?
+<?php
 ####horoskop=übersichtssseite - name def. das include file
 ####horoskopID=welches horoskop soll aufgerufne werden
 ####zodiacID= horoskop für welches sternzeichen wird angezeogt

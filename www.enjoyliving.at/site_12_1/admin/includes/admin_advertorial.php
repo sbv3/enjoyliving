@@ -1,6 +1,21 @@
 <a name="advertorial"></a>
 
-<?
+<?php
+if (! isset($PXM_REG_GLOB)) {
+
+  $PXM_REG_GLOB = 1;
+
+  if (! ini_get('register_globals')) {
+    foreach (array_merge($_GET, $_POST) as $key => $val) {
+      global $$key;
+      $$key = (get_magic_quotes_gpc()) ? $val : addslashes($val);
+    }
+  }
+/*  if (! get_magic_quotes_gpc()) {
+    foreach ($_POST as $key => $val) $_POST[$key] = addslashes($val);
+    foreach ($_GET as $key => $val)  $_GET[$key]  = addslashes($val);
+  }*/
+}
 if($_SERVER['PHP_SELF']=='/site_12_1/admin/admin_V1.php')/////wenn das advertorial im content ist.
 {
 	$target_url='/site_12_1/admin/admin_V1.php?menu_id='.$menu_id.'#advertorial';
@@ -64,10 +79,10 @@ if($test_query_num_rows[$kampagne_element_id]>0)
 		
 	$Kampanendetails_query=mysql_query("select kampagnen.description as kampagnen_description, code.description as code_description, kampagnen.id as kampagnen_id, code.id as code_id from kampagnen,(select id, kampagnen_id, kampagnen_code.description from kampagnen_code,(select kampagnen_code_id from kampagnen_element where element_id='$kampagne_element_id') as element where element.kampagnen_code_id=kampagnen_code.id group by kampagnen_id) as code where code.kampagnen_id=kampagnen.id") or die ("Kampagnenselektor load geht nicht: ".mysql_error());
 	$Kampanendetails_result=mysql_fetch_assoc($Kampanendetails_query);
-	$Kampagne_description[$kampagne_element_id]=$Kampanendetails_result[kampagnen_description];
-	$Kampagne[$kampagne_element_id]=$Kampanendetails_result[kampagnen_id];
-	$Kampagnencode_description[$kampagne_element_id]=$Kampanendetails_result[code_description];
-	$Kampagnencode[$kampagne_element_id]=$Kampanendetails_result[code_id];
+	$Kampagne_description[$kampagne_element_id]=$Kampanendetails_result['kampagnen_description'];
+	$Kampagne[$kampagne_element_id]=$Kampanendetails_result['kampagnen_id'];
+	$Kampagnencode_description[$kampagne_element_id]=$Kampanendetails_result['code_description'];
+	$Kampagnencode[$kampagne_element_id]=$Kampanendetails_result['code_id'];
 	$Kampagne_ist_angelegt_step1[$kampagne_element_id]=1;
 }
 
@@ -82,60 +97,60 @@ $avail_code_query_num_rows[$kampagne_element_id]=mysql_num_rows($avail_code_quer
 
 ////////////////////Selectoren
 //Zuerst Kampagne auswählen
-?><div><?
+?><div><?php
 	if($avail_kampagnen_query_num_rows[$kampagne_element_id] >0){
 	?>
-		<form name="Kampagnenauswahl_<? echo $kampagne_element_id?>" method="post" action="<? echo $target_url; ?>" style="width:80px;">
-			<select name="Kampagne_neu[<? echo $kampagne_element_id?>]" style="width:200px" onchange="if(this.value == 'Kampagne ausw.'){} else {document.forms['Kampagnenauswahl_<? echo $kampagne_element_id?>'].submit()}" <? if($Kampagne_ist_angelegt[$kampagne_element_id]==1 or $Kampagne_ist_angelegt_step1[$kampagne_element_id]==1){echo "disabled";}?>>
+		<form name="Kampagnenauswahl_<?php echo $kampagne_element_id?>" method="post" action="<?php echo $target_url; ?>" style="width:80px;">
+			<select name="Kampagne_neu[<?php echo $kampagne_element_id?>]" style="width:200px" onchange="if(this.value == 'Kampagne ausw.'){} else {document.forms['Kampagnenauswahl_<?php echo $kampagne_element_id?>'].submit()}" <?php if($Kampagne_ist_angelegt[$kampagne_element_id]==1 or $Kampagne_ist_angelegt_step1[$kampagne_element_id]==1){echo "disabled";}?>>
 				<option value="Kampagne ausw.">Kampagne ausw.</option>
-				<? while($Kampagne_result=mysql_fetch_assoc($avail_kampagnen_query))
+				<?php while($Kampagne_result=mysql_fetch_assoc($avail_kampagnen_query))
 				{
-					if ($Kampagne_result[id]==$Kampagne[$kampagne_element_id] or $Kampagne_result[id]==$selected_Kampagne_id[$kampagne_element_id])
+					if ($Kampagne_result['id']==$Kampagne[$kampagne_element_id] or $Kampagne_result['id']==$selected_Kampagne_id[$kampagne_element_id])
 					{echo "<option selected value='$Kampagne_result[id]'>$Kampagne_result[description]</option>";}
 					else {echo "<option value='$Kampagne_result[id]'>$Kampagne_result[description]</option>";}
 				}
 				?>
 			</select>
-			<input name="Kampagnencode[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $Kampagnencode[$kampagne_element_id];?>">
-			<input name="Kampagne[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $Kampagne[$kampagne_element_id];?>">
-			<input name="kampagne_element_id" type="hidden" value="<? echo $kampagne_element_id;?>">
-			<input name="element_layout_id[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $element_layout_id[$kampagne_element_id];?>">
-			<input name="test_query_num_rows[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $test_query_num_rows[$kampagne_element_id];?>">
-			<input name="UpdateKampagnenauswahl[<? echo $kampagne_element_id?>]" type="hidden" value="1" />
+			<input name="Kampagnencode[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $Kampagnencode[$kampagne_element_id];?>">
+			<input name="Kampagne[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $Kampagne[$kampagne_element_id];?>">
+			<input name="kampagne_element_id" type="hidden" value="<?php echo $kampagne_element_id;?>">
+			<input name="element_layout_id[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $element_layout_id[$kampagne_element_id];?>">
+			<input name="test_query_num_rows[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $test_query_num_rows[$kampagne_element_id];?>">
+			<input name="UpdateKampagnenauswahl[<?php echo $kampagne_element_id?>]" type="hidden" value="1" />
 		</form>
 		<br />
-	<? }
+	<?php }
 	else {echo "<b>Keine Kampagne verfügbar</b>";echo "<br><br></div>";return;}	
 	
 	?>
-	<form name="Codeauswahl_<? echo $kampagne_element_id?>" method="post" action="<? echo $target_url; ?>" style="width:80px;">
-		<select name="Kampagnencode_neu[<? echo $kampagne_element_id?>]" style="width:200px" onchange="if(this.value == 'Kampagnencode ausw.'){} else {document.forms['Codeauswahl_<? echo $kampagne_element_id?>'].submit()}" <? if(!$Kampagne_ist_angelegt_step1[$kampagne_element_id]){echo "disabled";}?>>
+	<form name="Codeauswahl_<?php echo $kampagne_element_id?>" method="post" action="<?php echo $target_url; ?>" style="width:80px;">
+		<select name="Kampagnencode_neu[<?php echo $kampagne_element_id?>]" style="width:200px" onchange="if(this.value == 'Kampagnencode ausw.'){} else {document.forms['Codeauswahl_<?php echo $kampagne_element_id?>'].submit()}" <?php if(!$Kampagne_ist_angelegt_step1[$kampagne_element_id]){echo "disabled";}?>>
 			<option value="Kampagnencode ausw.">Kampagnencode ausw.</option>
 			<option value="andereKampagne">Andere Kampagne wählen</option>
 			<option value="deleteKampagne">Kampagne löschen</option>
-			<? while($Kampagne_code_result=mysql_fetch_assoc($avail_code_query))
+			<?php while($Kampagne_code_result=mysql_fetch_assoc($avail_code_query))
 			{
-				if ($Kampagne_code_result[id]==$Kampagnencode_neu[$kampagne_element_id] or $Kampagne_code_result[id]==$Kampagnencode[$kampagne_element_id])
+				if ($Kampagne_code_result['id']==$Kampagnencode_neu[$kampagne_element_id] or $Kampagne_code_result['id']==$Kampagnencode[$kampagne_element_id])
 				{echo "<option selected value='$Kampagne_code_result[id]'>$Kampagne_code_result[description]</option>";}
 				else {echo "<option value='$Kampagne_code_result[id]'>$Kampagne_code_result[description]</option>";}
 			}
 			?>
 		</select>
-		<input name="Kampagnencode[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $Kampagnencode[$kampagne_element_id];?>">
-		<input name="Kampagne[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $Kampagne[$kampagne_element_id];?>">
-		<input name="kampagne_element_id" type="hidden" value="<? echo $kampagne_element_id;?>">
-		<input name="element_layout_id[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $element_layout_id[$kampagne_element_id];?>">
-		<input name="test_query_num_rows[<? echo $kampagne_element_id?>]" type="hidden" value="<? echo $test_query_num_rows[$kampagne_element_id];?>">
-		<input name="UpdateCodeauswahl[<? echo $kampagne_element_id?>]" type="hidden" value="1" />
+		<input name="Kampagnencode[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $Kampagnencode[$kampagne_element_id];?>">
+		<input name="Kampagne[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $Kampagne[$kampagne_element_id];?>">
+		<input name="kampagne_element_id" type="hidden" value="<?php echo $kampagne_element_id;?>">
+		<input name="element_layout_id[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $element_layout_id[$kampagne_element_id];?>">
+		<input name="test_query_num_rows[<?php echo $kampagne_element_id?>]" type="hidden" value="<?php echo $test_query_num_rows[$kampagne_element_id];?>">
+		<input name="UpdateCodeauswahl[<?php echo $kampagne_element_id?>]" type="hidden" value="1" />
 	</form>
 
-<? 
+<?php 
 if(	$Kampagne_ist_angelegt[$kampagne_element_id]==1){
 	echo "<br>Enhaltener Code:<br>";	
 	?>
 	</div>
 	<div style='width:100%;border-width:1px 0px 1px 0px;border-style:dotted;border-color:#ADAAAA;'>
-		<?
+		<?php
 		//////////////////////////////////////////7Ausgabe
 		//Zuerst den anzuzeigenden code laden
 		//dann die ...tags... wieder zurÃ¼ckkonvertieren

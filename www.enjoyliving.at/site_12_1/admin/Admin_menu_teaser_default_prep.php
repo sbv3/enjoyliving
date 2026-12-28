@@ -1,4 +1,4 @@
-<?
+<?php
 $default_only="yes";
 unset($teaser_menu_ids);
 

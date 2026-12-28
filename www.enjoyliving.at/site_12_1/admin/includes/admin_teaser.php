@@ -1,5 +1,5 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-<? $adminpath=$_SERVER['DOCUMENT_ROOT'];?>
+<?php $adminpath=$_SERVER['DOCUMENT_ROOT'];?>
 <script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
 
 function update_teasertyp(id, value)
@@ -16,7 +16,7 @@ function update_number_menus(id, value)
 }
 
 </script>
-<?
+<?php
 //////////////////////////////////POST Funktionen
 if($task=="update_number_menus"){
 	if($number_menus!="" and $number_menus!=0){
@@ -65,10 +65,10 @@ $teasertyp_avail_query=mysql_query("select id,description from menu_teaser_confi
 	<div style="background-image:url(/site_12_1/css/Element_subcontent_rechts.png);width:4px;height:38px;float:right"></div>
 	<div style="background-image:url(/site_12_1/css/Element_subcontent_taste_Mitte.png);background-repeat:repeat-x;height:38px; float:right;">
 		<div style="float:left; margin-top:8px; margin-left:5px; margin-right:5px" >
-			<form method="post" target="_self" name="Teasertyp_<? echo $elem_id?>">
-				<select name="Teasertyp" onchange="if(this.value == 'hier eingeben'){} else {update_teasertyp(<? echo $texts_id[1];?>,this.options[selectedIndex].value); document.forms['Teasertyp_<? echo $elem_id?>'].submit();}">
-					<option value="hier eingeben" <? if($texts[1]==""){echo "selected";}?> class="<? echo $texts_style[1];?>">hier eingeben</option>
-					<? while($teasertyp_avail_result=mysql_fetch_assoc($teasertyp_avail_query))
+			<form method="post" target="_self" name="Teasertyp_<?php echo $elem_id?>">
+				<select name="Teasertyp" onchange="if(this.value == 'hier eingeben'){} else {update_teasertyp(<?php echo $texts_id[1];?>,this.options[selectedIndex].value); document.forms['Teasertyp_<?php echo $elem_id?>'].submit();}">
+					<option value="hier eingeben" <?php if($texts[1]==""){echo "selected";}?> class="<?php echo $texts_style[1];?>">hier eingeben</option>
+					<?php while($teasertyp_avail_result=mysql_fetch_assoc($teasertyp_avail_query))
 					{		
 								if ($teasertyp_avail_result['id']==$texts[1])
 								{echo "<option selected value='$teasertyp_avail_result[id]' title='$explanation'>$teasertyp_avail_result[description]</option>";}
@@ -77,25 +77,25 @@ $teasertyp_avail_query=mysql_query("select id,description from menu_teaser_confi
 				</select>
 			</form>
 		</div>
-		<?
+		<?php
 		if($auto_manual=="auto" and $rubrik_subseiten!="sibling"){?>
 			<div style="float:left;" >
-				<form method="post" target="_self" name="Teaseranz_<? echo $elem_id?>" style="float:left;">
+				<form method="post" target="_self" name="Teaseranz_<?php echo $elem_id?>" style="float:left;">
 					<table cellpadding="0" cellspacing="0" border="0" style="height:34px;">
 						<tr>
-							<td rowspan="2"><input type="text" name="number_menus" value="<? echo $number_menus;?>" style="width:50px;height:23px; text-align:right"/></td>
+							<td rowspan="2"><input type="text" name="number_menus" value="<?php echo $number_menus;?>" style="width:50px;height:23px; text-align:right"/></td>
 							<td><input type="button" value=" /\ " onclick="this.form.number_menus.value++;" style="font-size:7px;width:22px;height:15px;" ></td>
-							<td rowspan="2"><input type="button" value="update" onclick="document.forms['Teaseranz_<? echo $elem_id?>'].submit();" style="margin-left:5px;"/></td>
+							<td rowspan="2"><input type="button" value="update" onclick="document.forms['Teaseranz_<?php echo $elem_id?>'].submit();" style="margin-left:5px;"/></td>
 						</tr>
 						<tr>
 							<td><input type=button value=" \/ " onclick="if(this.form.number_menus.value > 1){this.form.number_menus.value--;}" style="font-size:7px;width:22px;height:15px;" ></td>
 						</tr>
 					</table>
 					<input type="hidden" name="task" value="update_number_menus" />
-					<input type="hidden" name="element_text_id" value="<? echo $texts_id[2]?>" />
+					<input type="hidden" name="element_text_id" value="<?php echo $texts_id[2]?>" />
 				</form>
 			</div>
-		<? }?>
+		<?php }?>
 	</div>
 	<div style="background-image:url(/site_12_1/css/Element_subcontent_links.png);width:4px;height:38px;float:right"></div>
 </div>
@@ -113,7 +113,7 @@ $teasertyp_avail_query=mysql_query("select id,description from menu_teaser_confi
 
 <div style="clear: both"></div>
 <div style='width:100%;height:1px;'class="trenner"></div>
-	<?
+	<?php
 	if($auto_manual!="")
 	{
 		if($auto_manual=="auto")

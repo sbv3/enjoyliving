@@ -1,4 +1,4 @@
-<?
+<?php
 if ((PHP_VERSION>='5')&&extension_loaded('xsl'))
  require_once($_SERVER['DOCUMENT_ROOT'].'site_12_1/includes/tools/horoskop/xslt-php4-to-php5.php'); //Load the PHP5 converter
 

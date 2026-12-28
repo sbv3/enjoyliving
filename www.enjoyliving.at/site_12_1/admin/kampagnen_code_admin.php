@@ -54,7 +54,7 @@ if(test_right($_SESSION['user'],"edit_kampagnen")!="true")
 
 <body>
 
-<?
+<?php
 ////////////////////POST QUERIES
 $table="kampagnen_code";
 
@@ -89,17 +89,17 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 ?>
 <table border=0>
 	<tr>
-		<td><? if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?> </td>
+		<td><?php if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?> </td>
 		<td></td>
 		<td>
 			<form method="post" name="form_kampagne">
 				<select style="width:200px;" name="kampagne" onchange="document.forms['form_kampagne'].submit()">
 					<option value="unselected">Kampagne auswählen</option>
-					<? if($Kampagnen_total_rows > 0)
+					<?php if($Kampagnen_total_rows > 0)
 					{
 						while($row = mysql_fetch_assoc($Kampagnen_query))
 						{
-							if($row[id]==$kampagne)
+							if($row['id']==$kampagne)
 							{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
 							else
 							{echo "<option value=\"$row[id]\">$row[description]</option>";}
@@ -115,7 +115,7 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 
 
 
-<?
+<?php
 if($kampagne!="" and $kampagne!="unselected"){
 	$kampagne_select_query=mysql_query("select id,description,startdate,enddate from kampagnen where id='$kampagne'") or die (mysql_error());
 	$kampagnen_select=mysql_fetch_row($kampagne_select_query);
@@ -129,7 +129,7 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 
 	?>
 	<br />
-	<table id="<? echo $table; ?>" width="900px" border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
+	<table id="<?php echo $table; ?>" width="900px" border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
 	<tr style="background-color: rgb(180,220,256);">
 		<td style="width:150px; color:#000000;">ID</td>
 		<td style="width:150px; color:#000000;">Bezeichnung</td>
@@ -143,18 +143,18 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 	if($row_Recordset1){mysql_data_seek($result, 0);}
 	 while ($row_Recordset1 = mysql_fetch_assoc($result)) { ?>
 		   <tr>
-			   <form id="selector" name="selector_<? echo $row_Recordset1['id'];?>" method="post">
+			   <form id="selector" name="selector_<?php echo $row_Recordset1['id'];?>" method="post">
 				 <td style="width:150px"><div id="idi_<?php echo $row_Recordset1['id']; ?>_div"><?php echo $row_Recordset1['id']; ?></div></td>
 		 
 				 <td style="width:150px"><div id="description_<?php echo $row_Recordset1['id']; ?>_div" onclick="editField(this,'<?php echo urlencode($row_Recordset1['description']); ?>')"><?php echo $row_Recordset1['description']; ?></div>
-				 <input name="description" type="text" class="hiddenField" id="description_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['description']; ?>" /></td>
+				 <input name="description" type="text" class="hiddenField" id="description_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['description']; ?>" /></td>
 		
 				 <td style="width:150px">
-				 <? if ($row_Recordset1['id']) {?>
-						 <select style="width:150px" name="element_layout_id" onchange="document.forms['selector_<? echo $row_Recordset1['id'];?>'].submit()" <? if($row_Recordset1[nr]>0){echo "disabled"; echo ' title="Dieses Layout ist noch in Verwendung"';}?>>
-							<? while($row = mysql_fetch_assoc($element_layout_query))
+				 <?php if ($row_Recordset1['id']) {?>
+						 <select style="width:150px" name="element_layout_id" onchange="document.forms['selector_<?php echo $row_Recordset1['id'];?>'].submit()" <?php if($row_Recordset1['nr']>0){echo "disabled"; echo ' title="Dieses Layout ist noch in Verwendung"';}?>>
+							<?php while($row = mysql_fetch_assoc($element_layout_query))
 							{
-								if($row[id]==$row_Recordset1[layout_id])
+								if($row['id']==$row_Recordset1['layout_id'])
 								{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
 								else
 								{echo "<option value=\"$row[id]\">$row[description]</option>";}
@@ -164,36 +164,36 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 						 </select>
 						   <input type="hidden" name="new_element_layout_id" value="1">
 						   <input type="hidden" name="kampagnen_code_id" value="<?php echo $row_Recordset1['id']; ?>">
-						   <input type="hidden" name="kampagne" value="<? echo $kampagne;?>">
-						   <input type="hidden" name="timestamp_kampagnen_code" value="<? echo $timestamp_kampagnen_code = microtime();?>">
-					<? }?>
+						   <input type="hidden" name="kampagne" value="<?php echo $kampagne;?>">
+						   <input type="hidden" name="timestamp_kampagnen_code" value="<?php echo $timestamp_kampagnen_code = microtime();?>">
+					<?php }?>
 				 </td>
 				 <td style="width:150px"><div style="display:block; max-width:150px; overflow:hidden" id="code_<?php echo $row_Recordset1['id']; ?>_div" onclick="editField(this,'<?php echo urlencode($row_Recordset1['code']); ?>')"><?php echo $row_Recordset1['code']; ?></div>
-				 <textarea name="code" rows="4" class="hiddenField" id="code_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>,'script')" value="<?php echo $row_Recordset1['code']; ?>" /></textarea></td>
+				 <textarea name="code" rows="4" class="hiddenField" id="code_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>,'script')" value="<?php echo $row_Recordset1['code']; ?>" /></textarea></td>
 				</form>
-				<form id="insert_click_tags" name="insert_click_tags_<? echo $row_Recordset1['id'];?>" method="post">
+				<form id="insert_click_tags" name="insert_click_tags_<?php echo $row_Recordset1['id'];?>" method="post">
 					<td style="width:150px">
-					<? if ($row_Recordset1['id']) {?>
-						 <select style="width:150px" name="insert_click_tags" onchange="document.forms['insert_click_tags_<? echo $row_Recordset1['id'];?>'].submit()">
-							<option <? if($row_Recordset1[insert_click_tags]==0){echo "selected";}?> value=0>no</option>
-							<option <? if($row_Recordset1[insert_click_tags]==1){echo "selected";}?> value=1>yes</option>
+					<?php if ($row_Recordset1['id']) {?>
+						 <select style="width:150px" name="insert_click_tags" onchange="document.forms['insert_click_tags_<?php echo $row_Recordset1['id'];?>'].submit()">
+							<option <?php if($row_Recordset1['insert_click_tags']==0){echo "selected";}?> value=0>no</option>
+							<option <?php if($row_Recordset1['insert_click_tags']==1){echo "selected";}?> value=1>yes</option>
 						 </select>
 						<input type="hidden" name="change_insert_click_tags" value="1">
 						<input type="hidden" name="kampagnen_code_id" value="<?php echo $row_Recordset1['id']; ?>">
-						<input type="hidden" name="kampagne" value="<? echo $kampagne;?>">
-						<input type="hidden" name="timestamp_kampagnen_code" value="<? echo $timestamp_kampagnen_code = microtime();?>">
-					<? }?>
+						<input type="hidden" name="kampagne" value="<?php echo $kampagne;?>">
+						<input type="hidden" name="timestamp_kampagnen_code" value="<?php echo $timestamp_kampagnen_code = microtime();?>">
+					<?php }?>
 					</td>
 				</form>
 	
-				<form id="delete" name="delete_<? echo $row_Recordset1['id'];?>" method="post">
-					 <td style="width:150px"><input name="delete" type="button" onclick="deleteRow(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="delete" <? if($row_Recordset1[nr]>0){echo "disabled"; echo ' title="Dieses Layout ist noch in Verwendung"';}?>></td> 
+				<form id="delete" name="delete_<?php echo $row_Recordset1['id'];?>" method="post">
+					 <td style="width:150px"><input name="delete" type="button" onclick="deleteRow(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="delete" <?php if($row_Recordset1['nr']>0){echo "disabled"; echo ' title="Dieses Layout ist noch in Verwendung"';}?>></td> 
 				 </form>
 		   </tr>
 	  <?php } ; ?>
 	</table>
 	
-		 <?  mysql_free_result($result);?>
+		 <?php  mysql_free_result($result);?>
 	<div id="table_result_error_messages"></div>
 	<br />
 		 <table id="add" width="750px" border="0"bgcolor="#FFFFFF" rules=ROWS frame=BOX>
@@ -203,9 +203,9 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 			<td width="150px"></td>
 			<td width="150px">
 			<select style="width:150px" name="element_layout_id">
-				<? while($row = mysql_fetch_assoc($element_layout_query))
+				<?php while($row = mysql_fetch_assoc($element_layout_query))
 				{
-					if($row[id]==$row_Recordset1[layout_id])
+					if($row['id']==$row_Recordset1['layout_id'])
 					{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
 					else
 					{echo "<option value=\"$row[id]\">$row[description]</option>";}
@@ -218,12 +218,12 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 			<td width="150px">
 			   <input name="add" type="submit" id="add" value="add">
 			   <input type="hidden" name="add" value="1">
-			   <input type="hidden" name="kampagne" value="<? echo $kampagne;?>">
-			   <input type="hidden" name="timestamp_kampagnen_code" value="<? echo $timestamp_kampagnen_code = microtime();?>">
+			   <input type="hidden" name="kampagne" value="<?php echo $kampagne;?>">
+			   <input type="hidden" name="timestamp_kampagnen_code" value="<?php echo $timestamp_kampagnen_code = microtime();?>">
 
 		    </td>
 		 </form>
 		 </table>
-<? }?>
+<?php }?>
 </body>
 </html>

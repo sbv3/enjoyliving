@@ -32,7 +32,7 @@ function CroppedThumbnail($imgSrc,$thumbnail_width,$thumbnail_height) { //$imgSr
 
 
 
-<?
+<?php
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 $article_id_query = mysql_query("select googleurl, img from cms where Artikeltyp='Std-Artikel' and img!=''") or die ("article_id_query: ".mysql_error());
 ?>

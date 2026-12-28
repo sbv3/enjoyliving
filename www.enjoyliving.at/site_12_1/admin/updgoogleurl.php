@@ -1,4 +1,4 @@
-<?
+<?php
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 ///////////////////////////////POST Queries
 if(test_right($_SESSION['user'],"enter_verwaiste_google_URL")!="true")
@@ -36,19 +36,19 @@ else
 		<form name="newassignment" method="post" target="_self" style="float:left">
 			<select name="newassignment">
 				<option value="">bitte ausw&auml;hlen....</option>
-				<? echo $option_text;?>
+				<?php echo $option_text;?>
 			</select>
 			<input type="submit" value="Speichern" name="submit">
 			<input name="assigned" type="hidden" value="1">
-			<input name="googleurlid" type="hidden" value="<? echo $zeige['id'];?>">
+			<input name="googleurlid" type="hidden" value="<?php echo $zeige['id'];?>">
 		</form>
 		<form name="deleteurl" method="post" target="_self">
 			<input type="submit" value="Löschen" name="submit">
 			<input name="delete" type="hidden" value="1">
-			<input name="googleurlid" type="hidden" value="<? echo $zeige['id'];?>">
+			<input name="googleurlid" type="hidden" value="<?php echo $zeige['id'];?>">
 		</form>
 
-	<?	
+	<?php	
 	}
 }
 ?>

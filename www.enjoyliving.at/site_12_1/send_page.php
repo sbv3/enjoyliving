@@ -1,4 +1,4 @@
-<?
+<?php
 session_start();
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
@@ -9,12 +9,12 @@ $menu_id=$active_menu_id;
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-<?
+<?php
 ######METATAGS Abfrage der table cache_cms mittels googleurl
 if(substr($_SERVER['HTTP_REFERER'],0,strlen($href_root))!=$href_root)
 {?>
-	<meta http-equiv="Refresh" content="0; url=<? echo $href_root.find_googleurl($menu_id);?>" />
-<? }
+	<meta http-equiv="Refresh" content="0; url=<?php echo $href_root.find_googleurl($menu_id);?>" />
+<?php }
 else
 {
 	$location=mysql_query("select metatag_title, metatag_keywords, metatag_description from menu where id='$menu_id'") or die ("x2");
@@ -37,7 +37,7 @@ else
 		<div class="trenner"></div>
 		<table width="100%" border="0" cellspacing="0" cellpadding="0">
 			<tr>
-				<td width="70%"><img border="0"  src="<? echo $logo_url?>" max-width="300" height="80">
+				<td width="70%"><img border="0"  src="<?php echo $logo_url?>" max-width="300" height="80">
 					<script language="JavaScript">
 						<!--
 						function checkform (fbe){
@@ -74,7 +74,7 @@ else
 		<br />
 		<div style="font:Verdana, Arial, Helvetica, sans-serif;font-size:16px;color:#FF8B19;font-weight:bold;line-height:25px;padding-left:0px;">Artikel versenden</div>
 		<br />
-		<?
+		<?php
 		if ($eintrag=="1"  and $securecode=="$cccode1"){
 			$textmessage=strip_tags($textmessage);
 			$header = "MIME-Version: 1.0\r\n";
@@ -102,9 +102,9 @@ else
 		else
 		{
 			?>
-			<div style='font:Verdana, Arial, Helvetica, sans-serif;font-size:14px;font-weight:bold;'><? echo $titel?> </div>
-			<br><? echo $subhead;?><br><br>
-			<?
+			<div style='font:Verdana, Arial, Helvetica, sans-serif;font-size:14px;font-weight:bold;'><?php echo $titel?> </div>
+			<br><?php echo $subhead;?><br><br>
+			<?php
 			######Sicherheitscode
 			$cccode="";
 			$pool="";
@@ -123,25 +123,25 @@ else
 					<tr>
 						<td width="30%" height="25">Ihr Name
 							<input name="eintrag" type="hidden" id="eintrag" value="1" />
-							<input name="cccode1" type="hidden" id="cccode1" value="<?echo"$cccode";?>" />
-							<input name="pfadi" type="hidden" id="pfadi" value="<?echo"$pfadi";?>" />
-							<input name="titel" type="hidden" id="titel" value="<? echo "$titel";?>" />
-							<input name="subhead" type="hidden" id="subhead" value="<? echo "$subhead";?>" />
+							<input name="cccode1" type="hidden" id="cccode1" value="<?phpecho"$cccode";?>" />
+							<input name="pfadi" type="hidden" id="pfadi" value="<?phpecho"$pfadi";?>" />
+							<input name="titel" type="hidden" id="titel" value="<?php echo "$titel";?>" />
+							<input name="subhead" type="hidden" id="subhead" value="<?php echo "$subhead";?>" />
 						</td>
 						<td height="25" colspan="2">
-							<input name="name" type="text" class="input" id="name" value="<?echo"$name";?>" size="40" />
+							<input name="name" type="text" class="input" id="name" value="<?phpecho"$name";?>" size="40" />
 						</td>
 					</tr>
 					<tr>
 						<td width="30%" height="25">Ihre E-Mail</td>
 						<td height="25" colspan="2">
-							<input name="email" type="text" class="input" id="email" value="<?echo"$email";?>" size="40" />
+							<input name="email" type="text" class="input" id="email" value="<?phpecho"$email";?>" size="40" />
 						</td>
 					</tr>
 					<tr>
 						<td width="30%" height="25">Empf&auml;nger E-Mail</td>
 						<td height="25" colspan="2">
-							<input name="email2" type="text" class="input" id="email2" value="<?echo"$email2";?>" size="40" />
+							<input name="email2" type="text" class="input" id="email2" value="<?phpecho"$email2";?>" size="40" />
 						</td>
 					</tr>
 					<tr>
@@ -151,7 +151,7 @@ else
 					<tr>
 						<td width="30%" valign="top">Ihre Text-Nachricht</td>
 						<td colspan="2" valign="top">
-							<textarea name="textmessage" cols="37" rows="10" class="input" id="textmessage"><?echo"$textmessage";?></textarea>
+							<textarea name="textmessage" cols="37" rows="10" class="input" id="textmessage"><?phpecho"$textmessage";?></textarea>
 						</td>
 					</tr>
 					<tr>
@@ -161,7 +161,7 @@ else
 					<tr>
 						<td>Sicherheitscode</td>
 						<td width="18">
-							<img src="<? echo "/Connections/captcha.php"?>" border="0" title="Sicherheitscode" style="vertical-align:bottom;">
+							<img src="<?php echo "/Connections/captcha.php"?>" border="0" title="Sicherheitscode" style="vertical-align:bottom;">
 							<input type="text" name="sicherheitscode" size="5"></td>
 					</tr>
 					<tr>
@@ -180,14 +180,14 @@ else
 					</tr>
 				</form>
 			</table>
-		<? }?>
+		<?php }?>
 		<br />
 		<br />
 		<div class="trenner"></div>
-		<strong>&copy; <? echo $site_description;?></strong> - <a href="http://<? echo $host_string;?>"><? echo $host_string;?></a> 
+		<strong>&copy; <?php echo $site_description;?></strong> - <a href="http://<?php echo $host_string;?>"><?php echo $host_string;?></a> 
 		<div class="trenner"></div>
 		<br />
 	</div>
-<? }?>
+<?php }?>
 </body>
 </html>

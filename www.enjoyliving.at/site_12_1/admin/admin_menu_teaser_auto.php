@@ -1,4 +1,4 @@
-<?
+<?php
 ///Funktionsweise:
 //Es werden alle Teaser Menu_IDs angeführt.
 //Für jede ID wird geprüft ob es einen Teaser_cache gibt. Wenn es einen gibt, dann wir der übernommen und einfach angezeigt. <br />
@@ -83,8 +83,8 @@ for($i=count($teaser_menu_ids)-1;$i>=0;$i--)
 	}
 	else
 	{
-		$titel=teaser_text($teaser_test_menu_id,"Titel",0);$titel=$titel[text];
-		$copy=teaser_text($teaser_test_menu_id,"Copy",$truncate_length);$copy=$copy[text];
+		$titel=teaser_text($teaser_test_menu_id,"Titel",0);$titel=$titel['text'];
+		$copy=teaser_text($teaser_test_menu_id,"Copy",$truncate_length);$copy=$copy['text'];
 		$asset_id=teaser_bild($teaser_test_menu_id,$clippingbox_breite,$elem_id);
 		$asset_id=$asset_id['asset_id'];
 		$set_manual="create_mode";
@@ -130,59 +130,59 @@ for($i=count($teaser_menu_ids)-1;$i>=0;$i--)
 	
 	?>
 	
-	<div style="width:<? echo $containerwidth;?>; padding-top:1px; margin-left:7px; float:left;"> 
+	<div style="width:<?php echo $containerwidth;?>; padding-top:1px; margin-left:7px; float:left;"> 
 		<div style="float:right">
-			<? //Hier kommt die "make manual"Taste ?>
+			<?php //Hier kommt die "make manual"Taste ?>
 			<div style="float:right"><img src='/site_12_1/css/Element_subcontent_rechts.png' border='0' height='19px'></div>
 			<div style='height:19px; position:relative; z-index:1000; float:right;'><img class="bg_image_scale" src="/site_12_1/css/Element_subcontent_taste_Mitte.png"/>
 				<div style="height:17px; float:left;position:relative; z-index:2000;padding-top:2px;padding-left:2px; padding-right:2px;">
-					<? echo "ID: ".$teaser_test_menu_id;?>
+					<?php echo "ID: ".$teaser_test_menu_id;?>
 				</div>
-				<? if($set_manual=="remove_entry"){?>
+				<?php if($set_manual=="remove_entry"){?>
 					<div style="height:17px; float:left;">
-						<form action="<? echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
+						<form action="<?php echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
 							<input type="hidden" name="task" value="remove_auto_menu_teaser">
-							<input type="hidden" name="teaser_element_id" value="<? echo $elem_id;?>">
-							<input type="hidden" name="teaser_menu_id" value="<? echo $teaser_test_menu_id;?>">
-							<input type="hidden" name="menu_teaser_row_id" value="<? echo $menu_teaser_row_id;?>">
+							<input type="hidden" name="teaser_element_id" value="<?php echo $elem_id;?>">
+							<input type="hidden" name="teaser_menu_id" value="<?php echo $teaser_test_menu_id;?>">
+							<input type="hidden" name="menu_teaser_row_id" value="<?php echo $menu_teaser_row_id;?>">
 							<input type="image" src="/site_12_1/css/button_delete.png" style="height:17px; position:relative; z-index:2000;" title="Die manuelle Bearbeitung wird gel&ouml;scht und das automatisch generierte Element wiederhergestellt.">
 						</form>
 					</div>
-				<? }
+				<?php }
 				if($set_manual=="duplicate_mode"){?>
 					<div style="height:17px; float:left;">
-						<form action="<? echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
-							<input type="hidden" name="task" value="duplicate_menu_teaser<? if($default_only=="yes"){echo "_default";}else{echo "_".$elem_id;}?>">
-							<input type="hidden" name="teaser_element_id" value="<? echo $elem_id;?>">
-							<input type="hidden" name="teaser_menu_id" value="<? echo $teaser_test_menu_id;?>">
-							<input type="hidden" name="menu_teaser_row_id" value="<? echo $menu_teaser_row_id;?>">
+						<form action="<?php echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
+							<input type="hidden" name="task" value="duplicate_menu_teaser<?php if($default_only=="yes"){echo "_default";}else{echo "_".$elem_id;}?>">
+							<input type="hidden" name="teaser_element_id" value="<?php echo $elem_id;?>">
+							<input type="hidden" name="teaser_menu_id" value="<?php echo $teaser_test_menu_id;?>">
+							<input type="hidden" name="menu_teaser_row_id" value="<?php echo $menu_teaser_row_id;?>">
 							<input type="image" src="/site_12_1/css/button_add.png" style="height:17px; position:relative; z-index:2000;" title="Teaser wurde von einem h&auml;ndisch erstellten Teaser &uuml;bernommen. Die separate Bearbeitung wird m&ouml;glich gemacht.">
 						</form>
 					</div>
-				<? }
+				<?php }
 				if($set_manual=="create_mode"){?>
 					<div style="height:17px; float:left;">
-						<form action="<? echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
-							<input type="hidden" name="task" value="create_menu_teaser<? if($default_only=="yes"){echo "_default";}else{echo "_".$elem_id;}?>">
-							<input type="hidden" name="teaser_element_id" value="<? echo $elem_id;?>">
-							<input type="hidden" name="teaser_menu_id" value="<? echo $teaser_test_menu_id;?>">
+						<form action="<?php echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
+							<input type="hidden" name="task" value="create_menu_teaser<?php if($default_only=="yes"){echo "_default";}else{echo "_".$elem_id;}?>">
+							<input type="hidden" name="teaser_element_id" value="<?php echo $elem_id;?>">
+							<input type="hidden" name="teaser_menu_id" value="<?php echo $teaser_test_menu_id;?>">
 							
-							<input type="hidden" name="teaser_titel" value="<? echo urlencode($titel);?>">
-							<input type="hidden" name="teaser_copy" value="<? echo urlencode($copy);?>">
-							<input type="hidden" name="teaser_asset_id" value="<? echo $asset_id;?>">
+							<input type="hidden" name="teaser_titel" value="<?php echo urlencode($titel);?>">
+							<input type="hidden" name="teaser_copy" value="<?php echo urlencode($copy);?>">
+							<input type="hidden" name="teaser_asset_id" value="<?php echo $asset_id;?>">
 							
 							<input type="image" src="/site_12_1/css/button_add.png" style="height:17px; position:relative; z-index:2000;" title="Teaser wurde von einem automatisch erstellten Teaser &uuml;bernommen. Die separate Bearbeitung wird m&ouml;glich gemacht.">
 						</form>
 					</div>
-				<? }
+				<?php }
 				if($teaser_OK==0){?>
 					<div style="height:17px; float:left; padding-top:2px;position:relative; z-index:2000;" title="Dieser Eintrag wird NICHT angezeigt, weil er unvollst&auml;ndig ist (Titel, Kurztext oder Bild fehlen)."><img border="0" src="/site_12_1/css/Attention_small.png" height="13px"/></div>
-				<? }?>
+				<?php }?>
 			</div>		
 			<div style="float:right"><img src='/site_12_1/css/Element_subcontent_links.png' border='0' height='19px'></div>
 		</div>
 		<div style="clear:right"></div>
-		<? 
+		<?php 
 		if($teaser_OK==0){echo "<div class=greyscale>";}
 		if($set_manual=="remove_entry"){include("admin_menu_teaser_edit_contents.php");}else{include("$adminpath/site_12_1/menu_teaser_display_contents.php");}
 		if($teaser_OK==0){echo "</div>";}		
@@ -197,9 +197,9 @@ for($i=count($teaser_menu_ids)-1;$i>=0;$i--)
 		
 	
      </div>
-	 <? if($i>0 and $col_nr==1){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
-     <? if(($i-count($teaser_menu_ids))/2==(int)(($i-count($teaser_menu_ids))/2) and $i!=0 and $col_nr==2){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
-	<?
+	 <?php if($i>0 and $col_nr==1){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
+     <?php if(($i-count($teaser_menu_ids))/2==(int)(($i-count($teaser_menu_ids))/2) and $i!=0 and $col_nr==2){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
+	<?php
 	if($img_needed=="1"){mysql_free_result($menu_id_sub_img_query);}
 	$titel="";
 	$copy="";

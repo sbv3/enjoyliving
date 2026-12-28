@@ -23,7 +23,7 @@ Berechnen Sie mit unserem Fruchtbarkeitskalender Ihre fruchtbaren/unfruchtbaren 
 			<td width="145" bgcolor="#CED9E5" class=abstand><input class="form-normal" type="TEXT" style="font-family: Verdana; font-size: 7pt;" name="lang" size="3" maxlength="3" value="28" onfocus="this.form.lang.value=''"></td>
 		</tr>
 	</table>
-	<? include("tools_forced_click.php");?>
+	<?php include("tools_forced_click.php");?>
 	<table bgcolor="#FFFFFF" class="result_table">
 		<tr>
 			<td colspan="2" >&nbsp;</td>
@@ -57,6 +57,6 @@ Berechnen Sie mit unserem Fruchtbarkeitskalender Ihre fruchtbaren/unfruchtbaren 
 	Ihre fruchtbaren / unfruchtbaren Tage nur nach einer gyn&auml;kologischen 
 	Untersuchung m&ouml;glich ist!</p>
 
-<a href="<? if ($subpage!=""){$subpage1="/$subpage";}echo $testpfad."$googleurl$subpage1";?>"><b><span class="bigfont_headline-grey">neu berechnen</span></b></a>
+<a href="<?php if ($subpage!=""){$subpage1="/$subpage";}echo $testpfad."$googleurl$subpage1";?>"><b><span class="bigfont_headline-grey">neu berechnen</span></b></a>
 </div>
 <script>$('.result_table').hide()</script>

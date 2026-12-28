@@ -1,4 +1,4 @@
-<?
+<?php
 echo $text;
 ?>
 <form target="_self" method="post">

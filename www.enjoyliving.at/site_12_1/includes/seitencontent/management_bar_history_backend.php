@@ -1,10 +1,10 @@
 <?php session_start();?>
 <?php header ('Content-type: text/html; charset=iso-8859-1'); ?>
-<?
+<?php
 ini_set("include_path",ini_get("include_path").":/home/enjftfxb/www.enjoyliving.at/"); 
 require_once("Connections/usrdb_enjftfxb2_12_1.php");
 ?>
-<?
+<?php
 $menus=explode("|",$menu_ids);
 unset($tmp);
 $result=array();
@@ -22,7 +22,7 @@ unset($menus);
 $menus=$result;
 array_unshift($menus,"");
 ?>
-<?
+<?php
 $texts[1]="4";//rowsetup ID
 $texts[2]="1";//img needed
 $texts[3]="0";//read more needed

@@ -4,17 +4,17 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
 </head>
 
-<? $adminpath=$_SERVER['DOCUMENT_ROOT'];?>
+<?php $adminpath=$_SERVER['DOCUMENT_ROOT'];?>
 
 
 
 
 <div style="float:right">
-<? ###Image
+<?php ###Image
 $row_id=1;
 include("$adminpath/site_12_1/admin/admin_imageeditor.php");
 ?></div>
-<?
+<?php
 ###text
 $field="text"; $table="element_content_text"; $row_id="1"; $rows="30"; $FCK_breite="550";
 include("$adminpath/site_12_1/admin/admin_editor.php");

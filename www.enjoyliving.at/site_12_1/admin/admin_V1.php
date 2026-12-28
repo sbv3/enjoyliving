@@ -1,15 +1,34 @@
 <?php
 session_start();
+if (! isset($PXM_REG_GLOB)) {
+
+  $PXM_REG_GLOB = 1;
+
+  if (! ini_get('register_globals')) {
+    foreach (array_merge($_GET, $_POST) as $key => $val) {
+      global $$key;
+      $$key = (get_magic_quotes_gpc()) ? $val : addslashes($val);
+    }
+  }
+  if (! get_magic_quotes_gpc()) {
+    foreach ($_POST as $key => $val) $_POST[$key] = addslashes($val);
+    foreach ($_GET as $key => $val)  $_GET[$key]  = addslashes($val);
+  }
+}
+
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
 
-<?
+<?php
+
+
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
+
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 //Abfrage für das Öffnen der Menuverwaltung
 
-if(test_right($_SESSION['user'],"enter_page_content")=="true" and (test_right($_SESSION['user'],"edit_non_mastered_pages")=="true" or $_SESSION[user_id]==find_master_user_id($menu_id)) and (test_right($_SESSION['user'],"edit_shared_content")=="true" or find_master_site_id($menu_id)==$site_id))
+if(test_right($_SESSION['user'],"enter_page_content")=="true" and (test_right($_SESSION['user'],"edit_non_mastered_pages")=="true" or $_SESSION['user_id']==find_master_user_id($menu_id)) and (test_right($_SESSION['user'],"edit_shared_content")=="true" or find_master_site_id($menu_id)==$site_id))
 {} else{
 	echo "<meta HTTP-EQUIV=\"REFRESH\" content=\"0; url=$href_root/site_12_1/admin/papa/menu.php?men_id=$back_menu_id\">";
 	exit;
@@ -36,8 +55,9 @@ function test_sites(site_usage_counter)
 }
 </script>
 
-<?
+<?php
 /////////////////////////////////////////// POST Funktionen
+
 if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 {
 	##change sort order
@@ -94,7 +114,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 			
 			$sort_params_prep=menu_select($menu_id,"down",1,0,0,0);
 			print_r($sort_params);	
-			$sort_params=implode(",",$sort_params_prep[id]);
+			$sort_params=implode(",",$sort_params_prep['id']);
 			
 			$sort_params = mysql_query("select max(sort) from menu_hierarchy where site_id=$site_id and menu_id in ($sort_params)") or die ("couldn't get max sort");
 			$sort_params_num_rows = mysql_num_rows($sort_params);
@@ -109,7 +129,8 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 }
 ?>
 
-<?
+<?php 
+
 /////////////////////////////////////////// Vorbereitende Abfragen
 //Abfrage für das Hinzufügen neuer Elemente
 $element_layout= mysql_query("SELECT element_layout.id, element_layout.description, blocked.Anz, singular.Anz2
@@ -149,15 +170,15 @@ $element_id_num_rows = mysql_num_rows($element_id_sort);
 $site_usage_q=mysql_query("select description from sites, menu_hierarchy where menu_hierarchy.menu_id=$menu_id and menu_hierarchy.site_id=sites.id") or die("failed site-usage".mysql_error());
 ?>
 
-<?
+<?php
 /////////////////////////////////////////// Inhalte aufbereiten
 ?>
 
-<?
+<?php
 $site_usage_counter=0;
 echo "<br>Dieser Artikel wird von folgenden Magazinen verwendet: <br>";
 while ($site_usage_r=mysql_fetch_assoc($site_usage_q))
-{echo "- ".$site_usage_r[description]."<br>";$site_usage_counter=$site_usage_counter+1;}
+{echo "- ".$site_usage_r['description']."<br>";$site_usage_counter=$site_usage_counter+1;}
 
 
 $whereami_description = mysql_query("SELECT description from menu where id =$menu_id");
@@ -174,21 +195,21 @@ echo "<br>".whereami("admin",$menu_id)." &raquo <a href='".find_googleurl($menu_
 				<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px;float:right;">
 					<div style="float:right; height:34px;">
 						<div style="float:right;">
-							<a href="papa/menu.php?men_id=<? echo $back_menu_id; ?>">
+							<a href="papa/menu.php?men_id=<?php echo $back_menu_id; ?>">
 							<img src="/site_12_1/css/button_menu.png" border="0" vspace="1" title="Zurück zur Menüverwaltung"/>
 							</a> 
 						</div>
 						<div style="float:right;">
-							<a href="<? echo find_googleurl($active_menu_id); ?>" target="_new">
+							<a href="<?php echo find_googleurl($active_menu_id); ?>" target="_new">
 							<img src="/site_12_1/css/preview.gif" border="0" height="27"  vspace="3" title="Seitenvorschau"/>
 							</a> 
 						</div>
 						<div style="float:right;">
-							<? if($return_to_subcontent==1){?> 
-							<a href="/site_12_1/admin/admin_V1.php?menu_id=<? echo $back_menu_id; ?>#subcontent_detail">
+							<?php if($return_to_subcontent==1){?> 
+							<a href="/site_12_1/admin/admin_V1.php?menu_id=<?php echo $back_menu_id; ?>#subcontent_detail">
 							<img src="/site_12_1/css/button_prev.png" border="0" title="Zurück zur Hauptseite"/>
 							</a> 
-							<? }?>
+							<?php }?>
 						</div>
 					</div>
 				</div>
@@ -203,12 +224,12 @@ echo "<br>".whereami("admin",$menu_id)." &raquo <a href='".find_googleurl($menu_
 
 	<div style="height:34px;width:34px;float:left"></div>
 	<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-	<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px">Auto-Teaser für <? echo $site_description;?></div>
+	<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px">Auto-Teaser für <?php echo $site_description;?></div>
 	<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 	<div style="clear:both"></div>
 
 	<div style="background-color:#ffffff; border:dashed; border-width:2px; border-color:#Ff0000; padding-top:10px; padding-bottom:10px;">
-		<? 
+		<?php 
 		include ("Admin_menu_teaser_default_prep.php");
 		?>
 	</div>
@@ -216,7 +237,7 @@ echo "<br>".whereami("admin",$menu_id)." &raquo <a href='".find_googleurl($menu_
 </div>
 <br><br>
 <div name="admin content" style="width:632px; float:left;" class="basislayout_contentcontainer1">
-<?
+<?php
 $element_id = mysql_query("SELECT element.id, element.element_layout_id FROM element, element_layout WHERE menu_id='$active_menu_id' and element_layout.id=element.element_layout_id and element_layout.type not like '%seitencontent%' and element_layout.type not like '%sponsorbanner%' order by sort")or die("x4");
 while ($zeige=mysql_fetch_object($element_id)){
 	$elem_id=$zeige->id;
@@ -320,109 +341,109 @@ while ($zeige=mysql_fetch_object($element_id)){
 			<div style="height:34px;width:34px;float:right"></div>
 			
 			
-			<? if($element_id_num_rows > 1){?><!-- Zeige diese buttons an, sofern es überhaupt ein Element schon gibt. -->
+			<?php if($element_id_num_rows > 1){?><!-- Zeige diese buttons an, sofern es überhaupt ein Element schon gibt. -->
 				<div style='background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:right'></div>
 				<div style='background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px;float:right;'>
 					<div style="height:34px; float:left;">
-						<? if($element_counter > 1){?><!-- SORT UP BUTTON bei allen, die nicht das oberste Element sind-->
-							<div style=" float: left;font-size: 8px;position: relative;left: 26px;top: 21px;width: 0px;"> <? echo $element_sort_own ;?> </div>
-							<form action="admin_V1.php?menu_id=<? echo $menu_id;?>" method="post">
+						<?php if($element_counter > 1){?><!-- SORT UP BUTTON bei allen, die nicht das oberste Element sind-->
+							<div style=" float: left;font-size: 8px;position: relative;left: 26px;top: 21px;width: 0px;"> <?php echo $element_sort_own ;?> </div>
+							<form action="admin_V1.php?menu_id=<?php echo $menu_id;?>" method="post">
 								<input type="hidden" name="task" value="sort">
-								<input type="hidden" name="own" value="<? echo $element_id_own ;?>">
-								<input type="hidden" name="own_sort" value="<? echo $element_sort_own ;?>">
-								<input type="hidden" name="swap" value="<? echo $element_id_prev ;?>">
-								<input type="hidden" name="swap_sort" value="<? echo $element_sort_prev ;?>">
+								<input type="hidden" name="own" value="<?php echo $element_id_own ;?>">
+								<input type="hidden" name="own_sort" value="<?php echo $element_sort_own ;?>">
+								<input type="hidden" name="swap" value="<?php echo $element_id_prev ;?>">
+								<input type="hidden" name="swap_sort" value="<?php echo $element_sort_prev ;?>">
 								<input type="image" src="/site_12_1/css/button_up.png" title="Ein Element nach oben verschieben">
-								<input type="hidden" name="timestamp" value="<? echo $timestamp = microtime();?>">
+								<input type="hidden" name="timestamp" value="<?php echo $timestamp = microtime();?>">
 							</form>
-						<? }?>
+						<?php }?>
 					</div>
 				
 					<div style="height:34px; float:left;">
-						<? if($element_counter < $element_id_num_rows){?> <!-- SORT DOWN BUTTON bei allen, die nicht das letzte Element sind-->
-							<div style=" float: left;font-size: 8px;position: relative;left: 26px;top: 21px;width: 0px;"> <? echo $element_sort_own ;?> </div>
-							<form action="admin_V1.php?menu_id=<? echo $menu_id;?>" method="post">
+						<?php if($element_counter < $element_id_num_rows){?> <!-- SORT DOWN BUTTON bei allen, die nicht das letzte Element sind-->
+							<div style=" float: left;font-size: 8px;position: relative;left: 26px;top: 21px;width: 0px;"> <?php echo $element_sort_own ;?> </div>
+							<form action="admin_V1.php?menu_id=<?php echo $menu_id;?>" method="post">
 								<input type="hidden" name="task" value="sort">
-								<input type="hidden" name="own" value="<? echo $element_id_own ;?>">
-								<input type="hidden" name="own_sort" value="<? echo $element_sort_own ;?>">
-								<input type="hidden" name="swap" value="<? echo $element_id_next ;?>">
-								<input type="hidden" name="swap_sort" value="<? echo $element_sort_next ;?>">
+								<input type="hidden" name="own" value="<?php echo $element_id_own ;?>">
+								<input type="hidden" name="own_sort" value="<?php echo $element_sort_own ;?>">
+								<input type="hidden" name="swap" value="<?php echo $element_id_next ;?>">
+								<input type="hidden" name="swap_sort" value="<?php echo $element_sort_next ;?>">
 								<input type="image" src="/site_12_1/css/button_down.png" title="Ein Element nach unten verschieben">
-								<input type="hidden" name="timestamp" value="<? echo $timestamp = microtime();?>">
+								<input type="hidden" name="timestamp" value="<?php echo $timestamp = microtime();?>">
 							</form>
-						<? }?>		     
+						<?php }?>		     
 					</div>
 				
 					<div style="height:34px; float:left;"><!-- Löschen button bei allen Elementen -->
-						<form action="admin_V1.php?menu_id=<? echo $menu_id;?>" method="post" onSubmit="return test_sites(<? echo $site_usage_counter;?>)">
+						<form action="admin_V1.php?menu_id=<?php echo $menu_id;?>" method="post" onSubmit="return test_sites(<?php echo $site_usage_counter;?>)">
 						<input type="hidden" name="task" value="delete">
-						<input type="hidden" name="own" value="<? echo $element_id_own ;?>">
+						<input type="hidden" name="own" value="<?php echo $element_id_own ;?>">
 						<input type="image" src="/site_12_1/css/button_delete.png" title="Element löschen">
-						<input type="hidden" name="timestamp" value="<? echo $timestamp = microtime();?>">
+						<input type="hidden" name="timestamp" value="<?php echo $timestamp = microtime();?>">
 						</form>		     
 					</div>		
 				</div>		
 				<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:right"></div>
-			<? }?>
+			<?php }?>
 	
 			<div style="height:34px;width:34px;float:left"></div>
 			<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-			<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><? echo "$zeige->id: $zeiges->description"; ?> </div>
+			<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><?php echo "$zeige->id: $zeiges->description"; ?> </div>
 			<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 			<div style="clear:both"></div>
 		</div>
 		
-		<div style="width:auto; height:auto; background-color:#FFFFFF; border-right:1px solid #cfcfcf; border-left:1px solid #cfcfcf; padding:5px"><? if($zeiges->php_admin_snippet!=""){include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges->php_admin_snippet";} else {include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges->php_snippet";}?></div>
+		<div style="width:auto; height:auto; background-color:#FFFFFF; border-right:1px solid #cfcfcf; border-left:1px solid #cfcfcf; padding:5px"><?php if($zeiges->php_admin_snippet!=""){include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges->php_admin_snippet";} else {include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges->php_snippet";}?></div>
 		<div style="background-image:url(/site_12_1/css/Element_Bottom_Schatten.png); background-repeat:repeat-x; width:inherit; height:15px">&nbsp;</div>
-		<?
+		<?php
 		}
 	}
 	?>
-	<? 
+	<?php 
 	if($element_counter == $element_id_num_rows and test_right($_SESSION['user'],"create_element")=="true"){?>
 		<div style='background-image:url(/site_12_1/css/Element_subcontent_rechts.png);width:5px;height:38px;float:right'></div>
 		<div style='background-image:url(/site_12_1/css/Element_subcontent_taste_Mitte.png);background-repeat:repeat-x;height:38px;float:right;'>
 			<div style="height:48px; float:left;">
 				<div style="float:left; max-height:38px;">
-					<form action="admin_V1.php?menu_id=<? echo $menu_id;?>" method="post" style="float:left">
+					<form action="admin_V1.php?menu_id=<?php echo $menu_id;?>" method="post" style="float:left">
 						<div style="float:left;height:38x;width:auto; padding-top:8px; padding-bottom:8px; padding-left:8px; padding-right:8px;">
-							<? 
+							<?php 
 							if($element_id_num_rows){
 								mysql_data_seek($element_id_sort, $element_counter-1);
 								$element_id_query = mysql_fetch_row($element_id_sort);
 							}?>
 							<select name="element_layout_id">
 								<option value="Element auswählen">Element auswählen</option>
-								<? if(mysql_num_rows($element_layout))
+								<?php if(mysql_num_rows($element_layout))
 								{while($row = mysql_fetch_assoc($element_layout)){
-									echo "<option value=".$row[id]."\"";
+									echo "<option value=".$row['id']."\"";
 									if($row['Anz']>0){echo " disabled title='Dieser Artikel wird mit anderen Magazinen geshared. Dieses Element kann nicht hinzugefügt werden.'";}
 									if($row['Anz2']>0){echo " disabled title='Dieses Element kann nur einmal pro Artikel verwendet werden.'";}
 									echo ">$row[description]</option>";}} 
 								else {echo "<option>Kein Element vorhanden</option>";}?>
 							</select> 
-							<input type="text" name="sort" size="4" value="<? echo $element_id_query[1]+10 ;?>">
-							<input type="hidden" name="timestamp" value="<? echo $timestamp = microtime();?>">
+							<input type="text" name="sort" size="4" value="<?php echo $element_id_query[1]+10 ;?>">
+							<input type="hidden" name="timestamp" value="<?php echo $timestamp = microtime();?>">
 							<input type="hidden" name="task" value="add">
 						</div>
 						<div style="float:left;height:38px; width:36px;padding-top:1px; padding-bottom:8px; padding-left:8px; padding-right:0px;">
 							<input type="image" src="/site_12_1/css/button_add.png" title="Element hinzufügen">
 						</div>
 					</form>
-					<? if($element_id_num_rows == 0){?><!-- Buttons, die nur beim ersten Element angezeigt werden-->
+					<?php if($element_id_num_rows == 0){?><!-- Buttons, die nur beim ersten Element angezeigt werden-->
 						<div style="float:left;height:38px; width:36px;padding-top:3px; padding-bottom:8px; padding-left:0px; padding-right:0px;">
 							<div style="float:left;">
-								<form action="papa/menu.php?men_id=<? echo $back_menu_id; ?>" method="post">
+								<form action="papa/menu.php?men_id=<?php echo $back_menu_id; ?>" method="post">
 								<input type="image" src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung">
 								</form>
 							</div>
 						</div>
-					<? }?>
+					<?php }?>
 				</div>
 			</div>
 		</div>
 		<div style="background-image:url(/site_12_1/css/Element_subcontent_links.png);width:4px;height:38px;float:right"></div>
-	<? }?>
+	<?php }?>
 </div>
 <div style="clear:both"></div>
 </body>

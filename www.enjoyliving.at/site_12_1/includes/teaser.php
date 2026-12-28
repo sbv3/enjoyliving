@@ -1,5 +1,6 @@
-<? $adminpath=$_SERVER['DOCUMENT_ROOT'];
+<?php $adminpath=$_SERVER['DOCUMENT_ROOT'];
 ///////////////////////////////////Prep Queries
+$auto_manual = '';
 if($texts[1]!="")
 {
 	$teasertyp_used_query=mysql_query("select * from menu_teaser_configs where id=$texts[1]") or die (mysql_error());

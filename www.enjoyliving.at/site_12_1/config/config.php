@@ -1,10 +1,11 @@
-<?
+<?php
 #ini_set("session.use_trans_sid", "0"); 
 require_once("pwd.php");
 $dbhost= "127.0.0.1:3307";
 $dbuser= "enjftfxb2";
 $dbpassword= $db_pwd;
 $dbdatabase= "usrdb_enjftfxb2";
+require_once dirname(__DIR__, 2) . '/Connections/mysql_shim.php';
 mysql_connect("$dbhost","$dbuser","$dbpassword") or die ("Could not connect to the server...");
 mysql_select_db("$dbdatabase");
 ?>

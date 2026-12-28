@@ -1,4 +1,4 @@
-<?
+<?php
 for ($anz=0;$anz<=count($menus);$anz+=1)
 	{
 	$menu_url=mysql_query("select description from menu where id='$menus[$anz]'") or die ("x1");

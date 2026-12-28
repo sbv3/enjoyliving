@@ -48,7 +48,7 @@ if(test_right($_SESSION['user'],"edit_kampagnen")!="true")
 	</div>
 </div>
 <div style="clear:left;"> </div>
-<?
+<?php
 function array_sum_key( $arr, $index = null ){
     if(!is_array( $arr ) || sizeof( $arr ) < 1){
         return 0;
@@ -64,21 +64,21 @@ function array_sum_key( $arr, $index = null ){
     return $ret;
 }
 ?>
-<?
+<?php
 $Kampagnen_query=mysql_query("select * from kampagnen where site_id=$site_id") or die (mysql_error());
 $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 ?>
 <table border=0>
 	<tr>
-		<td width="250" align="right"><? if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?></td>
+		<td width="250" align="right"><?php if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?></td>
 		<td align="left"><form method="post" name="form_kampagne">
 				<select style="width:400px;" name="kampagne" onChange="document.forms['form_kampagne'].submit()">
 					<option value="unselected">Kampagne auswählen</option>
-					<? if($Kampagnen_total_rows > 0)
+					<?php if($Kampagnen_total_rows > 0)
 					{
 						while($row = mysql_fetch_assoc($Kampagnen_query))
 						{
-							if($row[id]==$kampagne)
+							if($row['id']==$kampagne)
 							{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
 							else
 							{echo "<option value=\"$row[id]\">$row[description]</option>";}
@@ -89,7 +89,7 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 				</select>
 			</form></td>
 	</tr>
-	<? 
+	<?php 
 	if($kampagne!="" and $kampagne!="unselected"){
 		$kampagne_select_query=mysql_query("select id,description,startdate,enddate from kampagnen where id='$kampagne'") or die (mysql_error());
 		$kampagnen_select=mysql_fetch_row($kampagne_select_query);
@@ -100,15 +100,15 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 
 		?>
 		<tr>
-			<td align="right"><? if($kampagnen_code!="" and $kampagnen_code!="unselected") {echo "Verfügbare Kampagnen Codes:";} else {echo "Bitte Kampagnen Code auswählen:";}?></td>
+			<td align="right"><?php if($kampagnen_code!="" and $kampagnen_code!="unselected") {echo "Verfügbare Kampagnen Codes:";} else {echo "Bitte Kampagnen Code auswählen:";}?></td>
 			<td align="left"><form method="post" name="form_kampagnen_code">
 					<select style="width:400px;" name="kampagnen_code" onChange="document.forms['form_kampagnen_code'].submit()">
 						<option value="unselected">Code auswählen</option>
-						<? if($kampagnen_code_total_rows > 0)
+						<?php if($kampagnen_code_total_rows > 0)
 							{
 								while($row = mysql_fetch_assoc($kampagnen_code_query))
 								{
-									if($row[id]==$kampagnen_code)
+									if($row['id']==$kampagnen_code)
 									{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
 									else
 									{echo "<option value=\"$row[id]\">$row[description]</option>";}
@@ -117,12 +117,12 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 							else 
 							{echo "<option value=\"unselected\">Kein Element vorhanden</option>";}?>
 					</select>
-					<input type="hidden" value="<? echo $kampagne?>" name="kampagne"/>
-					<input type="hidden" value="<? echo $Jahr?>" name="Jahr"/>
-					<input type="hidden" value="<? echo $Monat?>" name="Monat"/>
+					<input type="hidden" value="<?php echo $kampagne?>" name="kampagne"/>
+					<input type="hidden" value="<?php echo $Jahr?>" name="Jahr"/>
+					<input type="hidden" value="<?php echo $Monat?>" name="Monat"/>
 				</form></td>
 		</tr>
-			<?
+			<?php
 			if($kampagnen_code!="" and $kampagnen_code!="unselected"){
 				$kampagnen_code_query=mysql_query("select description from kampagnen_code where id='$kampagnen_code'") or die (mysql_error());
 				$kampagnen_code_select=mysql_fetch_row($kampagnen_code_query);
@@ -132,15 +132,15 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 				$kampagnen_element_total_rows = mysql_num_rows($kampagnen_element_query);
 				?>
 			<tr>
-				<td align="right"><? if($kampagnen_element!="" and $kampagnen_element!="unselected") {echo "Verfügbare Elemente:";} else {echo "Optional einschränken auf ein Element:";}?></td>
+				<td align="right"><?php if($kampagnen_element!="" and $kampagnen_element!="unselected") {echo "Verfügbare Elemente:";} else {echo "Optional einschränken auf ein Element:";}?></td>
 				<td align="left"><form method="post" name="form_kampagnen_element">
 						<select style="width:400px;" name="kampagnen_element" onChange="document.forms['form_kampagnen_element'].submit()">
 							<option value="unselected">Element auswählen</option>
-							<? if($kampagnen_element_total_rows > 0)
+							<?php if($kampagnen_element_total_rows > 0)
 								{
 									while($row = mysql_fetch_assoc($kampagnen_element_query))
 									{
-										if($row[element_id]==$kampagnen_element)
+										if($row['element_id']==$kampagnen_element)
 										{echo "<option selected='selected' value=\"$row[element_id]\">$row[element_id] | $row[description]</option>";}
 										else
 										{echo "<option value=\"$row[element_id]\">$row[element_id] | $row[description]</option>";}
@@ -149,10 +149,10 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 								else 
 								{echo "<option value=\"unselected\">Kein Element vorhanden</option>";}?>
 						</select>
-						<input type="hidden" value="<? echo $kampagne?>" name="kampagne"/>
-						<input type="hidden" value="<? echo $kampagnen_code?>" name="kampagnen_code"/>
-						<input type="hidden" value="<? echo $Jahr?>" name="Jahr"/>
-						<input type="hidden" value="<? echo $Monat?>" name="Monat"/>
+						<input type="hidden" value="<?php echo $kampagne?>" name="kampagne"/>
+						<input type="hidden" value="<?php echo $kampagnen_code?>" name="kampagnen_code"/>
+						<input type="hidden" value="<?php echo $Jahr?>" name="Jahr"/>
+						<input type="hidden" value="<?php echo $Monat?>" name="Monat"/>
 					</form></td>
 			</tr>
 			<tr height="15">
@@ -160,7 +160,7 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 				<td></td>
 			</tr>
 			<tr>
-				<td colspan="2"><? /////////Ausgabe der gefundenen Kampagne / Elemente
+				<td colspan="2"><?php /////////Ausgabe der gefundenen Kampagne / Elemente
 						$kampagnen_element_query=mysql_query("select element_layout.description from kampagnen_element, element_layout, element where kampagnen_element.element_id='$kampagnen_element' and element.id=kampagnen_element.element_id and element.element_layout_id=element_layout.id") or die (mysql_error());
 						$kampagnen_element_select=mysql_fetch_row($kampagnen_element_query);
 						$kampagnen_element_active=$kampagnen_element_select[0];/// das ist der Name des gewählten Codes!
@@ -175,7 +175,7 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 					Enhaltener Code:<br></td>
 			</tr>
 			<tr>
-				<td colspan="2" style='width:100%;border-width:1px 0px 1px 0px;border-style:dotted;border-color:#ADAAAA; height:1px;'><?
+				<td colspan="2" style='width:100%;border-width:1px 0px 1px 0px;border-style:dotted;border-color:#ADAAAA; height:1px;'><?php
 					$kampagnen_element_query=mysql_query("select code from kampagnen_code where id='$kampagnen_code'") or die ("Kampagnen Query".mysql_error());
 					
 					$kampagnen_element_text=mysql_fetch_row($kampagnen_element_query);
@@ -191,7 +191,7 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 				<td colspan="2"></td>
 			</tr>
 		</table>
-		<? 
+		<?php 
 		$heute=date("Y-m-d");
 		$heute_Jahr=date("Y");
 		$heute_Monat=date("M");
@@ -210,27 +210,27 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 		?>
 		<form method="post" name="Jahr" style="float:left; width:100px">
 			<select style="width:100px; text-align:right" name="Jahr" onChange="document.forms['Jahr'].submit()">
-				<option <? if ($Jahr=='2011'){echo "selected";}?> value="2011">2011</option>
-				<option <? if ($Jahr=='2012'){echo "selected";}?> value="2012">2012</option>
-				<option <? if ($Jahr=='2013'){echo "selected";}?> value="2013">2013</option>
+				<option <?php if ($Jahr=='2011'){echo "selected";}?> value="2011">2011</option>
+				<option <?php if ($Jahr=='2012'){echo "selected";}?> value="2012">2012</option>
+				<option <?php if ($Jahr=='2013'){echo "selected";}?> value="2013">2013</option>
 			</select>
-			<input type="hidden" value="<? echo $kampagne?>" name="kampagne"/>
-			<input type="hidden" value="<? echo $kampagnen_code?>" name="kampagnen_code"/>
-			<input type="hidden" value="<? echo $kampagnen_element?>" name="kampagnen_element"/>
-			<input type="hidden" value="<? echo $Monat?>" name="Monat"/>
+			<input type="hidden" value="<?php echo $kampagne?>" name="kampagne"/>
+			<input type="hidden" value="<?php echo $kampagnen_code?>" name="kampagnen_code"/>
+			<input type="hidden" value="<?php echo $kampagnen_element?>" name="kampagnen_element"/>
+			<input type="hidden" value="<?php echo $Monat?>" name="Monat"/>
 		</form>
 		<form method="post" name="Monat" style="float:left; width:100px">
 			<select style="width:100px; text-align:right" name="Monat" onChange="document.forms['Monat'].submit()">
-				<? for($i=1;$i<13;++$i){?>
-				<option <? if($Monat==$Monat_avail[$i][0]) {echo "selected=\"selected\"";} ?> value="<? echo $Monat_avail[$i][0];?>"><? echo $Monat_avail[$i][0];?></option>
-				<? }?>
+				<?php for($i=1;$i<13;++$i){?>
+				<option <?php if($Monat==$Monat_avail[$i][0]) {echo "selected=\"selected\"";} ?> value="<?php echo $Monat_avail[$i][0];?>"><?php echo $Monat_avail[$i][0];?></option>
+				<?php }?>
 			</select>
-			<input type="hidden" value="<? echo $kampagne?>" name="kampagne"/>
-			<input type="hidden" value="<? echo $kampagnen_code?>" name="kampagnen_code"/>
-			<input type="hidden" value="<? echo $kampagnen_element?>" name="kampagnen_element"/>
-			<input type="hidden" value="<? echo $Jahr?>" name="Jahr"/>
+			<input type="hidden" value="<?php echo $kampagne?>" name="kampagne"/>
+			<input type="hidden" value="<?php echo $kampagnen_code?>" name="kampagnen_code"/>
+			<input type="hidden" value="<?php echo $kampagnen_element?>" name="kampagnen_element"/>
+			<input type="hidden" value="<?php echo $Jahr?>" name="Jahr"/>
 		</form>
-		<?
+		<?php
 		$stat_dat=date("Y-m-d",strtotime($Jahr."-".$Monat."-01"));
 		$stat_dat2=date("Y-m-d",strtotime($Jahr."-".$Monat."-".$Tage));
 				
@@ -245,28 +245,28 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 				<td width="100" align="left">Datum</td>
 				<td width="150" align="left">Kampagne</td>
 				<td width="150" align="left">Code</td>
-				<? if($kampagnen_element!="unselected" and $kampagnen_element!=""){?><td width="250" align="left">Element</td><? }?>
+				<?php if($kampagnen_element!="unselected" and $kampagnen_element!=""){?><td width="250" align="left">Element</td><?php }?>
 				<td width="50" align="right">Anzahl</td>
 			</tr>
-			<? for($i=1;$i<$Tage+1;++$i){
+			<?php for($i=1;$i<$Tage+1;++$i){
 				if($i<10){$ii = sprintf("%02d",$i);}else{$ii=$i;}
 				if($Monat!=""){$Monat = date("m",strtotime($Jahr."-".$Monat."-01"));}
 				$Datumszeile=$Jahr."-".$Monat."-".$ii;
 				?>
 				<tr>
-					<td width="100" align="left"><? echo $Datumszeile ;?></td>
-					<td width="150" align="left"><? echo $kampagne_active ;?></td>
-					<td width="150" align="left"><? echo $kampagne_code_active ;?></td>
-					<? if($kampagnen_element!="unselected" and $kampagnen_element!=""){?><td width="250" align="left"><? echo $kampagnen_element." | ".$kampagnen_element_active ;?></td><? }?>
-					<td width="50" align="right"><? for($iii=0;$iii<count($statistik_result);$iii++){if($statistik_result[$iii][date]==$Datumszeile){echo $statistik_result[$iii][Anz];}}?></td>
+					<td width="100" align="left"><?php echo $Datumszeile ;?></td>
+					<td width="150" align="left"><?php echo $kampagne_active ;?></td>
+					<td width="150" align="left"><?php echo $kampagne_code_active ;?></td>
+					<?php if($kampagnen_element!="unselected" and $kampagnen_element!=""){?><td width="250" align="left"><?php echo $kampagnen_element." | ".$kampagnen_element_active ;?></td><?php }?>
+					<td width="50" align="right"><?php for($iii=0;$iii<count($statistik_result);$iii++){if($statistik_result[$iii]['date']==$Datumszeile){echo $statistik_result[$iii]['Anz'];}}?></td>
 				</tr>
-			<? } //Ende Loop der Zeilen?>
+			<?php } //Ende Loop der Zeilen?>
 				<tr>
 					<td style='border-width:1px 0px 1px 0px;border-style:solid;border-color:#ADAAAA; height:1px;'><b>Summe:</b></td>
-					<td colspan="4" align="right" style='border-width:1px 0px 1px 0px;border-style:solid;border-color:#ADAAAA; height:1px;'><? echo "<b>".array_sum_key($statistik_result,"Anz")."</b>"?></td>
+					<td colspan="4" align="right" style='border-width:1px 0px 1px 0px;border-style:solid;border-color:#ADAAAA; height:1px;'><?php echo "<b>".array_sum_key($statistik_result,"Anz")."</b>"?></td>
 				</tr>
-		<? } //Ende if Kampagnen_Code wurde ausgewählt?>
-	<? } //Ende if Kampagen wurde ausgewählt?>
+		<?php } //Ende if Kampagnen_Code wurde ausgewählt?>
+	<?php } //Ende if Kampagen wurde ausgewählt?>
 </table>
 
 

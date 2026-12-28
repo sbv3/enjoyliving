@@ -1,11 +1,11 @@
 <?php session_start();?>
-<? 
+<?php 
 require_once($_SERVER['DOCUMENT_ROOT'].'/Connections/usrdb_enjftfxb2.php');
 print_r( menu_select(230,"up",1,0,0,0));
 ?>
 <br />
 <br />
-<?
+<?php
 //echo find_parent(230);
 
 $used_menu_id=204;

@@ -1,4 +1,4 @@
-<? session_start();?>
+<?php session_start();?>
 <script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
 // Title: tigra slider control
 // Description: See the demo at url
@@ -58,8 +58,8 @@ function slider (a_init, a_tpl) {
 }
 
 function f_sliderSetValue (n_value, b_noInputCheck) {
-	var top_crop="<? echo $top_crop; ?>";
-	var left_crop="<? echo $left_crop; ?>";
+	var top_crop="<?php echo $top_crop; ?>";
+	var left_crop="<?php echo $left_crop; ?>";
 	vertical_offset=top_crop;
 	horizontal_offset=left_crop;
 	if (n_value == null)

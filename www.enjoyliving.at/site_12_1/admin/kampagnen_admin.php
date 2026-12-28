@@ -72,7 +72,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp_kampa
     $row_Recordset1 = mysql_fetch_assoc($result);
 ?>
 <br />
-<table id="<? echo $table; ?>" width="750px" border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
+<table id="<?php echo $table; ?>" width="750px" border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
 	<tr style="background-color: rgb(180,220,256);">
 		<td style="width:150px; color:#000000;">ID</td>
 		<td style="width:150px; color:#000000;">Kampagnenname</td>
@@ -88,22 +88,22 @@ if($row_Recordset1){mysql_data_seek($result, 0);}
            <td width="150px"><div id="idi_<?php echo $row_Recordset1['id']; ?>_div"><?php echo $row_Recordset1['id']; ?></div></td>
 
            <td width="150px"><div id="description_<?php echo $row_Recordset1['id']; ?>_div" onclick="editField(this,'<?php echo urlencode($row_Recordset1['description']); ?>')"><?php echo $row_Recordset1['description']; ?></div>
-           <input name="description" type="text" class="hiddenField" id="description_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['description']; ?>" /></td>
+           <input name="description" type="text" class="hiddenField" id="description_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['description']; ?>" /></td>
 
            <td width="150px"><div id="startdate_<?php echo $row_Recordset1['id']; ?>_div" onclick="editField(this,'<?php echo urlencode($row_Recordset1['startdate']); ?>')"><?php echo $row_Recordset1['startdate']; ?></div>
-           <input name="startdate" type="text" class="hiddenField" id="startdate_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['startdate']; ?>" /></td>
+           <input name="startdate" type="text" class="hiddenField" id="startdate_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['startdate']; ?>" /></td>
 
            <td width="150px"><div id="enddate_<?php echo $row_Recordset1['id']; ?>_div" onclick="editField(this,'<?php echo urlencode($row_Recordset1['enddate']); ?>')"><?php echo $row_Recordset1['enddate']; ?></div>
-           <input name="enddate" type="text" class="hiddenField" id="enddate_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['enddate']; ?>" /></td>
+           <input name="enddate" type="text" class="hiddenField" id="enddate_<?php echo $row_Recordset1['id']; ?>" onblur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['enddate']; ?>" /></td>
 
 
-			<td width="150px"><input name="delete" type="button" onclick="deleteRow(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="delete"/></td>
+			<td width="150px"><input name="delete" type="button" onclick="deleteRow(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="delete"/></td>
 		</form>
         </tr>
   <?php } ; ?>
 </table>
 
-      <?  mysql_free_result($result);?>
+      <?php  mysql_free_result($result);?>
 <div id="table_result_error_messages"></div>
 <br />
       <table id="add" width="750px" border="0"bgcolor="#FFFFFF" rules=ROWS frame=BOX>
@@ -116,7 +116,7 @@ if($row_Recordset1){mysql_data_seek($result, 0);}
       	<td width="150px">
              <input name="add" type="submit" id="add" value="add">
              <input type="hidden" name="add" value="1">
-		   	<input type="hidden" name="timestamp_kampagnen_admin" value="<? echo $timestamp_kampagnen_admin = microtime();?>">
+		   	<input type="hidden" name="timestamp_kampagnen_admin" value="<?php echo $timestamp_kampagnen_admin = microtime();?>">
 
          </td>
       </form>

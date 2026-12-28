@@ -1,15 +1,15 @@
-<?
+<?php
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
-if($_GET[task]==""){$task=$_POST[task];} else {$task=$_GET[task];}
+if($_GET['task']==""){$task=$_POST['task'];} else {$task=$_GET['task'];}
 
 
 if($task=="update")
 {
-	if($_GET[id]==""){$id=$_POST[id];} else {$id=$_GET[id];}
-	if($_GET[field]==""){$field=$_POST[field];} else {$field=$_GET[field];}
-	if($_GET[tabelle]==""){$tabelle=$_POST[tabelle];} else {$tabelle=$_GET[tabelle];}
-	if($_GET[value]==""){$value=$_POST[value];} else {$value=$_GET[value];}
+	if($_GET['id']==""){$id=$_POST['id'];} else {$id=$_GET['id'];}
+	if($_GET['field']==""){$field=$_POST['field'];} else {$field=$_GET['field'];}
+	if($_GET['tabelle']==""){$tabelle=$_POST['tabelle'];} else {$tabelle=$_GET['tabelle'];}
+	if($_GET['value']==""){$value=$_POST['value'];} else {$value=$_GET['value'];}
 
 if($field!="" && $tabelle!=""){
 	$updateSQL=sprintf("update $tabelle SET `$field`=%s where ID=%s limit 1",
@@ -20,10 +20,10 @@ if($field!="" && $tabelle!=""){
 
 if($task=="update_jq_editable")
 {
-	if($_GET[pk]==""){$id=$_POST[pk];} else {$id=$_GET[pk];}
-	if($_GET[name]==""){$field=$_POST[name];} else {$field=$_GET[name];}
-	if($_GET[tabelle]==""){$tabelle=$_POST[tabelle];} else {$tabelle=$_GET[tabelle];}
-	if($_GET[value]==""){$value=$_POST[value];} else {$value=$_GET[value];}
+	if($_GET['pk']==""){$id=$_POST['pk'];} else {$id=$_GET['pk'];}
+	if($_GET['name']==""){$field=$_POST['name'];} else {$field=$_GET['name'];}
+	if($_GET['tabelle']==""){$tabelle=$_POST['tabelle'];} else {$tabelle=$_GET['tabelle'];}
+	if($_GET['value']==""){$value=$_POST['value'];} else {$value=$_GET['value'];}
 
 if($field!="" && $tabelle!=""){
 	$updateSQL=sprintf("update $tabelle SET `$field`=%s where ID=%s limit 1",
@@ -35,8 +35,8 @@ if($field!="" && $tabelle!=""){
 
 elseif($task=="add_element_content_menu")
 {
-	$element_id=$_GET[element_id];
-	$menu_id=$_GET[menu_id];
+	$element_id=$_GET['element_id'];
+	$menu_id=$_GET['menu_id'];
 	$element_id=GetSQLValueString($element_id,"int");
 	$menu_id=GetSQLValueString($menu_id,"int");	
 	
@@ -52,8 +52,8 @@ if($element_id!="" && $menu_id!=""){
 
 elseif($task=="remove_element_content_menu")
 {
-	$element_id=$_GET[element_id];
-	$menu_id=$_GET[menu_id];
+	$element_id=$_GET['element_id'];
+	$menu_id=$_GET['menu_id'];
 	$element_id=GetSQLValueString($element_id,"int");
 	$menu_id=GetSQLValueString($menu_id,"int");	
 	
@@ -64,8 +64,8 @@ elseif($task=="remove_element_content_menu")
 
 elseif($task=="add_menu_teaser")
 {
-	$menu_id=$_GET[menu_id];
-	$element_id=$_GET[element_id];
+	$menu_id=$_GET['menu_id'];
+	$element_id=$_GET['element_id'];
 	$menu_id=GetSQLValueString($menu_id,"int");	
 	$element_id=GetSQLValueString($element_id,"int");	
 	
@@ -81,9 +81,9 @@ elseif($task=="add_menu_teaser")
 
 if($task=="update_menu_teaser")
 {
-	$menu_teaser_id=$_GET[menu_teaser_id];
-	$field=$_GET[field];
-	$value=$_GET[value];
+	$menu_teaser_id=$_GET['menu_teaser_id'];
+	$field=$_GET['field'];
+	$value=$_GET['value'];
 	$value=urldecode($value);
 	$value=GetSQLValueString($value,"text");
 
@@ -97,16 +97,16 @@ if($task=="update_menu_teaser")
 
 elseif($task=="delete")
 {
-	$id=$_GET[id];
+	$id=$_GET['id'];
 	$id=GetSQLValueString($id,"int");
-	$table=$_GET[tabelle];
+	$table=$_GET['tabelle'];
 	$deleteSQL=mysql_query("delete from $table where id=$id") or die (mysql_error());
 }
 
 
 elseif($task=="add_user")
 {
-	$name=GetSQLValueString($_GET[value],"text");
+	$name=GetSQLValueString($_GET['value'],"text");
 	$id=GetSQLValueString($usergroupid,"int");
 	$user_id_query=mysql_query("select ID from user_users where username=$name") or die (mysql_error());
 	$totalRows_user_id_query = mysql_num_rows($user_id_query);
@@ -125,7 +125,7 @@ elseif($task=="add_user")
 
 elseif($task=="delete_user")
 {
-	$name=GetSQLValueString($_GET[value],"text");
+	$name=GetSQLValueString($_GET['value'],"text");
 	$id=GetSQLValueString($usergroupid,"int");
 	$user_id_query=mysql_query("select ID from user_users where username=$name") or die (mysql_error());
 	$totalRows_user_id_query = mysql_num_rows($user_id_query);
@@ -146,7 +146,7 @@ elseif($task=="delete_user")
 
 elseif($task=="add_right")
 {
-	$right=GetSQLValueString($_GET[value],"text");
+	$right=GetSQLValueString($_GET['value'],"text");
 	$id=GetSQLValueString($usergroupid,"int");
 	$rights_id_query=mysql_query("select ID from user_rights where description=$right") or die (mysql_error());
 	$totalRows_rights_id_query = mysql_num_rows($rights_id_query);
@@ -165,7 +165,7 @@ elseif($task=="add_right")
 
 elseif($task=="delete_right")
 {
-	$right=GetSQLValueString($_GET[value],"text");
+	$right=GetSQLValueString($_GET['value'],"text");
 	$id=GetSQLValueString($usergroupid,"int");
 	$rights_id_query=mysql_query("select ID from user_rights where description=$right") or die (mysql_error());
 	$totalRows_rights_id_query = mysql_num_rows($rights_id_query);
@@ -185,7 +185,7 @@ elseif($task=="delete_right")
 
 elseif($task=="add_site")
 {
-	$site_sql=GetSQLValueString($_GET[value],"text");
+	$site_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
 	$site_id_query=mysql_query("select ID from sites where description=$site_sql") or die (mysql_error());
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
@@ -204,7 +204,7 @@ elseif($task=="add_site")
 
 elseif($task=="delete_site")
 {
-	$site_sql=GetSQLValueString($_GET[value],"text");
+	$site_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
 	$site_id_query=mysql_query("select ID from sites where description=$site_sql") or die (mysql_error());
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
@@ -224,13 +224,13 @@ elseif($task=="delete_site")
 
 elseif($task=="add_wfl_group")
 {
-	$wfl_sql=GetSQLValueString($_GET[value],"text");
+	$wfl_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
 	$wfl_id_query=mysql_query("select id from wfl_workflows_templates where title=$wfl_sql") or die (mysql_error());
 	$totalRows_wfl_id_query = mysql_num_rows($wfl_id_query);
 	if($totalRows_wfl_id_query == 1)
           {while($row = mysql_fetch_assoc($wfl_id_query))
-     		{$wfl_id=$row[id];}
+     		{$wfl_id=$row['id'];}
 		}
 	if($wfl_id!=""){
 		$test_wfl_x_group=mysql_query("select * from wfl_workflow_templates_x_user_groups where wfl_workflows_templates_id='$wfl_id' and user_groups_id='$id_sql'")or die(mysql_error());
@@ -243,13 +243,13 @@ elseif($task=="add_wfl_group")
 
 elseif($task=="delete_wfl_group")
 {
-	$wfl_sql=GetSQLValueString($_GET[value],"text");
+	$wfl_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
 	$wfl_id_query=mysql_query("select id from wfl_workflows_templates where title=$wfl_sql") or die (mysql_error());
 	$totalRows_wfl_id_query = mysql_num_rows($wfl_id_query);
 	if($totalRows_wfl_id_query == 1)
           {while($row = mysql_fetch_assoc($wfl_id_query))
-     		{$wfl_id=$row[id];}
+     		{$wfl_id=$row['id'];}
 		}
 	if($wfl_id!=""){
 		$test_wfl_x_group=mysql_query("select * from wfl_workflow_templates_x_user_groups where wfl_workflows_templates_id='$wfl_id' and user_groups_id='$id_sql'")or die(mysql_error());
@@ -263,7 +263,7 @@ elseif($task=="delete_wfl_group")
 
 elseif($task=="add_site_pool")
 {
-	$site_sql=GetSQLValueString($_GET[value],"text");
+	$site_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
 	$site_id_query=mysql_query("select ID from sites where description=$site_sql") or die (mysql_error());
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
@@ -282,7 +282,7 @@ elseif($task=="add_site_pool")
 
 elseif($task=="delete_site_pool")
 {
-	$site_sql=GetSQLValueString($_GET[value],"text");
+	$site_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
 	$site_id_query=mysql_query("select ID from sites where description=$site_sql") or die (mysql_error());
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
@@ -390,8 +390,8 @@ elseif($task=="remove_share")
 
 elseif($task=="add_menu_pool")
 {
-	$parent_id=$_GET[element_id];
-	$menu_id=$_GET[menu_id];
+	$parent_id=$_GET['element_id'];
+	$menu_id=$_GET['menu_id'];
 	$parent_id=GetSQLValueString($parent_id,"int");
 	$menu_id=GetSQLValueString($menu_id,"int");	
 	$site=GetSQLValueString($site_id_in,"int");
@@ -407,16 +407,16 @@ elseif($task=="add_menu_pool")
 
 			$menuid_hier_q=mysql_query("select last_insert_id() as menuid_hier, display, active from menu_hierarchy where id=last_insert_id()");
 			$menuid_hier_r=mysql_fetch_assoc($menuid_hier_q);
-			$menuid_hier=$menuid_hier_r[menuid_hier];
-			$menuid_display=$menuid_hier_r[display];
-			$menuid_active=$menuid_hier_r[active];
+			$menuid_hier=$menuid_hier_r['menuid_hier'];
+			$menuid_display=$menuid_hier_r['display'];
+			$menuid_active=$menuid_hier_r['active'];
 			
 			//absolute_sort,is_menu_hierarchy,is_active_hierarchy,pfad,level
 			if($sort == 10)
 			{
 				$rebuild_paths_sort_q1=mysql_query("SELECT absolute_sort FROM menu_hierarchy WHERE menu_id='$parent_id' and site_id='$site_id'");
 				$rebuild_paths_sort_r=mysql_fetch_assoc($rebuild_paths_sort_q1);
-				$rebuild_paths_absolute_sort=$rebuild_paths_sort_r[absolute_sort]+1;
+				$rebuild_paths_absolute_sort=$rebuild_paths_sort_r['absolute_sort']+1;
 			}
 			else
 			{
@@ -426,12 +426,12 @@ elseif($task=="add_menu_pool")
 					$rebuild_paths_sort_q3=mysql_query("select max(absolute_sort) as absolute_sort from menu_hierarchy,
 (SELECT menu_id FROM menu_hierarchy WHERE parent_id='$parent_id' and site_id='$site_id' AND sort<'$sort' ORDER BY sort desc limit 1) as limiter where limiter.menu_id = menu_hierarchy.parent_id and site_id=$site_id");
 					$rebuild_paths_sort_r=mysql_fetch_assoc($rebuild_paths_sort_q3);
-					$rebuild_paths_absolute_sort=$rebuild_paths_sort_r[absolute_sort]+1;
+					$rebuild_paths_absolute_sort=$rebuild_paths_sort_r['absolute_sort']+1;
 					}
 				else
 				{
 					$rebuild_paths_sort_r=mysql_fetch_assoc($rebuild_paths_sort_q2);
-					$rebuild_paths_absolute_sort=$rebuild_paths_sort_r[absolute_sort]+1;
+					$rebuild_paths_absolute_sort=$rebuild_paths_sort_r['absolute_sort']+1;
 				}
 			}
 
@@ -440,10 +440,10 @@ elseif($task=="add_menu_pool")
 			$rebuild_paths_r=mysql_fetch_assoc($rebuild_paths_q);
 			
 			$rebuild_paths_id=$menuid_hier;
-			if($rebuild_paths_r[is_menu_hierarchy]==1 and $menuid_display==1){$rebuild_paths_is_menu_hierarchy=1;}else{$rebuild_paths_is_menu_hierarchy=0;}
-			if($rebuild_paths_r[is_active_hierarchy]==1 and $menuid_active=="A"){$rebuild_paths_is_active_hierarchy=1;}else{$rebuild_paths_is_active_hierarchy=0;}
-			$rebuild_paths_pfad=$rebuild_paths_r[pfad]."/".$menu_id;
-			$rebuild_paths_level=$rebuild_paths_r[level]+1;
+			if($rebuild_paths_r['is_menu_hierarchy']==1 and $menuid_display==1){$rebuild_paths_is_menu_hierarchy=1;}else{$rebuild_paths_is_menu_hierarchy=0;}
+			if($rebuild_paths_r['is_active_hierarchy']==1 and $menuid_active=="A"){$rebuild_paths_is_active_hierarchy=1;}else{$rebuild_paths_is_active_hierarchy=0;}
+			$rebuild_paths_pfad=$rebuild_paths_r['pfad']."/".$menu_id;
+			$rebuild_paths_level=$rebuild_paths_r['level']+1;
 			
 			mysql_query("update menu_hierarchy set absolute_sort=absolute_sort+1 where absolute_sort >= $rebuild_paths_absolute_sort");
 			mysql_query("update menu_hierarchy set 
@@ -464,8 +464,8 @@ elseif($task=="add_menu_pool")
 
 elseif($task=="remove_menu_pool")
 {
-	$parent_id=$_GET[element_id];
-	$menu_id=$_GET[menu_id];
+	$parent_id=$_GET['element_id'];
+	$menu_id=$_GET['menu_id'];
 	$parent_id=GetSQLValueString($parent_id,"int");
 	$menu_id=GetSQLValueString($menu_id,"int");	
 	$site=GetSQLValueString($site_id_in,"int");	

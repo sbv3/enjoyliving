@@ -27,7 +27,7 @@ var mySwfStore = new SwfStore({
 			setCookie("my_pc_id",pc_id,365);
 			//document.getElementById("status").innerHTML="write: "+val(mySwfStore.get('myValue'));
 		}
-		update_statistik_pc_id(pc_id,"<? echo $googleurl;?>","<? echo $menu_id;?>")
+		update_statistik_pc_id(pc_id,"<?php echo $googleurl;?>","<?php echo $menu_id;?>")
 	},
 	onerror: function(){
 		var pc_id=getCookie("my_pc_id");
@@ -40,7 +40,7 @@ var mySwfStore = new SwfStore({
 			pc_id=Math.floor(Math.random()*10000000000001);
 			setCookie("my_pc_id",pc_id,365);
 		}
-		update_statistik_pc_id(pc_id,"<? echo $googleurl;?>","<? echo $menu_id;?>");
+		update_statistik_pc_id(pc_id,"<?php echo $googleurl;?>","<?php echo $menu_id;?>");
 	}
 });
 </script>

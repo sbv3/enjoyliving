@@ -1,4 +1,4 @@
-<? session_start();?>
+<?php session_start();?>
 <script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
 // ===================================================================
 // Author: Matt Kruse <matt@mattkruse.com>
@@ -229,7 +229,7 @@ function moveSelectedOptions(from,to) {
 		if (o.selected) {
 			if (!hasOptions(to)) { var index = 0; } else { var index=to.options.length; }
 			to.options[index] = new Option( o.text, o.value, false, false);
-			var usergroup="<? echo $usergroup ;?>"
+			var usergroup="<?php echo $usergroup ;?>"
 			var url="Admin_table_result.php";
 			var absender=arguments[0].name;
 			var task=arguments[4];

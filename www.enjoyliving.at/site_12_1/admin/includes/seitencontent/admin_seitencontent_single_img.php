@@ -7,7 +7,7 @@ function reload_page()
 
 
 </script>
-<? //echo trace();
+<?php //echo trace();
 $clippingbox_breite=70;
 $clippingbox_hoehe=45;
 $parent_needed=0; //sagt ob die Parent-Beschriftung angezeigt werden soll

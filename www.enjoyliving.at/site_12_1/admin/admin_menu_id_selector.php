@@ -1,4 +1,4 @@
-<? session_start();
+<?php session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 if(test_right($_SESSION['user'],"enter_page_content")!="true")
 	{
@@ -14,7 +14,7 @@ if(test_right($_SESSION['user'],"enter_page_content")!="true")
 </head>
 
 
-<?
+<?php
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
 ?>
 <script type="text/javascript">
@@ -64,7 +64,7 @@ function remove_menus(menu_ids_remove,element_id,task,site_id_in) {
 
 <div id="table_result_error_messages"></div>
 
-<?
+<?php
 function show_menu_result($target,$used_site_id,$site_id,$mode,$suche,$menu_pfad_ids,$task,$number_last_created)
 {
 	global $incl_subseiten;
@@ -93,7 +93,7 @@ function show_menu_result($target,$used_site_id,$site_id,$mode,$suche,$menu_pfad
 
 ?>
 
-<?
+<?php
 //////////////////vorbereitende Queries
 if($target=="menu_pool_init"){///einfach nur, damit die initiale Maagazinauswahl angezeigt wird. 
 	$site_avail_q=mysql_query("select id,description,top_menu_id from sites where id!=$site_id and id in (select site_id from user_groups_x_site_pool where user_groups_x_site_pool.group_id in (select groups_id from user_users_x_groups where user_users_x_groups.users_ID in(select id from user_users where username = '$user')))") or die (mysql_error());
@@ -101,15 +101,15 @@ if($target=="menu_pool_init"){///einfach nur, damit die initiale Maagazinauswahl
 	<form method="post" target="_self" name="source_site_id">
 		<select name="source_site_id" onChange="if(this.value == 'change'){} else {document.forms['source_site_id'].submit()}">
 			<option value="change">Quellmagazin auswählen</option>
-			<? while($site_avail_r=mysql_fetch_assoc($site_avail_q))
+			<?php while($site_avail_r=mysql_fetch_assoc($site_avail_q))
 			{?>
-				<option value="<? echo $site_avail_r[id]?>"><? echo $site_avail_r[description]?></option>	
-			<? }?>
+				<option value="<?php echo $site_avail_r['id']?>"><?php echo $site_avail_r['description']?></option>	
+			<?php }?>
 		</select>
 		<input type="hidden" name="target" value="menu_pool_init2">
-        <input type="hidden" name="element_id" value="<? echo $element_id;?>">
+        <input type="hidden" name="element_id" value="<?php echo $element_id;?>">
 	</form>
-	<?
+	<?php
 }
 else
 {//Magazinauswahl wurde getroffen
@@ -118,14 +118,14 @@ else
 		$selected_menu_ids_prep=array("");
 		if(mysql_num_rows($select_used_menus_q)>0){
 			while($select_used_menus_r=mysql_fetch_assoc($select_used_menus_q))
-			{$selected_menu_ids_prep[]=$select_used_menus_r[menu_id];}
+			{$selected_menu_ids_prep[]=$select_used_menus_r['menu_id'];}
 			//print_r($selected_menu_ids_prep);
 		}
 		$selected_menu_ids_in_imploded=implode("|",$selected_menu_ids_prep);
 		$target="menu_pool";
 		$home_menu_id_source_q=mysql_query("select top_menu_id from sites where id=$source_site_id");
 		$home_menu_id_source_r=mysql_fetch_assoc($home_menu_id_source_q);
-		$menu_pfad_ids_imploded="|".$home_menu_id_source_r[top_menu_id];
+		$menu_pfad_ids_imploded="|".$home_menu_id_source_r['top_menu_id'];
 	}
 	if($target=="menu_pool"){$submit_label="Menupunkt mit der ID: ";if($used_site_id==""){$used_site_id=$source_site_id;}}else{$submit_label="Element mit der ID: ";if($used_site_id==""){$used_site_id=$site_id;}}
 	
@@ -190,8 +190,8 @@ else
 		elseif($task=="goto"){
 				$task="";
 				$goto_pfad=menu_select($goto_id,"up",99,0,0,0,$site_id);//($start_id,$direction,$number_levels,$only_active,$menu_only,$exclude_subseiten,$site_id_in=null)
-				$depth=count($goto_pfad[id])-1;
-				$goto_pfad_ids=$goto_pfad[id];
+				$depth=count($goto_pfad['id'])-1;
+				$goto_pfad_ids=$goto_pfad['id'];
 				unset($goto_pfad_ids[0]);
 				print_r($goto_pfad_ids);
 				$goto_pfad_ids=array_values($goto_pfad_ids);
@@ -272,7 +272,7 @@ else
 				}
 				window.close();
 				</script>
-				<?
+				<?php
 			}
 		}
 		elseif($task=="select_all"){
@@ -294,16 +294,16 @@ else
 			
 			for($ii=0;$ii<count($show_menu_result);++$ii)
 			{
-				$all_menus[].=$show_menu_result[$ii][id];
+				$all_menus[].=$show_menu_result[$ii]['id'];
 				
-				$non_shareble_test_id=$show_menu_result[$ii][id];
+				$non_shareble_test_id=$show_menu_result[$ii]['id'];
 				$non_shareable_q=mysql_query("select sum(block_sharing) as Anz from element, element_layout where menu_id in ('$non_shareble_test_id') and element.element_layout_id=element_layout.id");
 				$non_shareable_r=mysql_fetch_assoc($non_shareable_q);
-				if($non_shareable_r[Anz]>0){$non_shareable[]=$non_shareble_test_id;}
+				if($non_shareable_r['Anz']>0){$non_shareable[]=$non_shareble_test_id;}
 			}
 			
 			if($target=="menu_pool"){
-				for($iii=0;$iii<count($used_menu_ids);++$iii){$used_menu_ids_imploded.=$used_menu_ids[$iii][menu_id].",";}
+				for($iii=0;$iii<count($used_menu_ids);++$iii){$used_menu_ids_imploded.=$used_menu_ids[$iii]['menu_id'].",";}
 				$used_menu_ids_imploded=substr($used_menu_ids_imploded,0,-1);
 				$all_menu_query=implode(",",$all_menus);
 				if(count($non_shareable)>0){$non_shareable=implode(",",$non_shareable);$non_shareable_querystring="and menu.id not in ($non_shareable)";}
@@ -319,7 +319,7 @@ else
 				menu.id not in ($used_menu_ids_imploded) $non_shareable_querystring
 				group by menu.id) as data where Anz=0
 				ORDER BY FIND_IN_SET(data.id,'$all_menu_query')") or die (mysql_error());
-				while($all_menus_r=mysql_fetch_assoc($all_menu_query)){$all_menus[]=$all_menus_r[id];}
+				while($all_menus_r=mysql_fetch_assoc($all_menu_query)){$all_menus[]=$all_menus_r['id'];}
 			}
 			print_r($all_menus);
 			
@@ -333,78 +333,78 @@ else
 	<div style="float:right">
 		<form method="post" name="suche2" target="_self" style="margin-bottom:-4px;">
 			<select name="incl_subseiten" title="Subseiten auch anzeigen?"onChange="document.forms['suche2'].submit()">
-				<option <? if($incl_subseiten==1){echo "selected";}?> value="1">Subseiten anzeigen</option>
-				<option <? if($incl_subseiten==0){echo "selected";}?> value="0">Subseiten ausblenden</option>
+				<option <?php if($incl_subseiten==1){echo "selected";}?> value="1">Subseiten anzeigen</option>
+				<option <?php if($incl_subseiten==0){echo "selected";}?> value="0">Subseiten ausblenden</option>
 			</select>
-			<input type="hidden" name="task" value="<? echo $task;?>">
-			<input type="hidden" name="mode" value="<? echo $mode; ?>">
-			<input type="hidden" name="suche" value="<? echo $suche;?>">		
-			<input type="hidden" name="selected_menu_ids_in_imploded" value="<? if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
-			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
-			<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
-			<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-			<input type="hidden" name="target" value="<? echo $target;?>">
-			<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-			<input type="hidden" name="number_last_created" value="<? echo $number_last_created;?>">
+			<input type="hidden" name="task" value="<?php echo $task;?>">
+			<input type="hidden" name="mode" value="<?php echo $mode; ?>">
+			<input type="hidden" name="suche" value="<?php echo $suche;?>">		
+			<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
+			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
+			<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
+			<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+			<input type="hidden" name="target" value="<?php echo $target;?>">
+			<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+			<input type="hidden" name="number_last_created" value="<?php echo $number_last_created;?>">
 		</form>
 	</div>
 	<div style="float:right">
 		<form method="post" name="suche" target="_self" style="margin-bottom:-4px">
-			<input type="text" name="suche" value="<? echo $suche;?>">
+			<input type="text" name="suche" value="<?php echo $suche;?>">
 			<input name="Submit" type="submit" value="suche">
 			<input type="hidden" name="task" value="suche1">
 			<input type="hidden" name="mode" value="suche">
-			<input type="hidden" name="selected_menu_ids_in_imploded" value="<? if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
-			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
-			<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
-			<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-			<input type="hidden" name="target" value="<? echo $target;?>">
-			<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-			<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
+			<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
+			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
+			<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
+			<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+			<input type="hidden" name="target" value="<?php echo $target;?>">
+			<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+			<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
 		</form>
 	</div>
 	<div style="float:right">
 		<form method="post" name="suche3" target="_self" style="margin-bottom:-4px;">
 			<select name="number_last_created" title="Suchergebnis auf die jüngsten 10/20/30 Artikel einschränken"onChange="if(this.value == 'edit'){} else {document.forms['suche3'].submit()}">
 				<option value='edit'>Die letzten n Artikeln</option>
-				<option <? if($number_last_created==10){echo "selected";}?> value="10">Die letzten 10 Artikeln</option>
-				<option <? if($number_last_created==20){echo "selected";}?> value="20">Die letzten 20 Artikeln</option>
-				<option <? if($number_last_created==30){echo "selected";}?> value="30">Die letzten 30 Artikeln</option>
+				<option <?php if($number_last_created==10){echo "selected";}?> value="10">Die letzten 10 Artikeln</option>
+				<option <?php if($number_last_created==20){echo "selected";}?> value="20">Die letzten 20 Artikeln</option>
+				<option <?php if($number_last_created==30){echo "selected";}?> value="30">Die letzten 30 Artikeln</option>
 			</select>
 			<input type="hidden" name="task" value="suche3">
 			<input type="hidden" name="mode" value="suche">
-			<input type="hidden" name="selected_menu_ids_in_imploded" value="<? if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
-			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
-			<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
-			<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-			<input type="hidden" name="target" value="<? echo $target;?>">
-			<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-			<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
+			<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
+			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
+			<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
+			<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+			<input type="hidden" name="target" value="<?php echo $target;?>">
+			<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+			<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
 		</form>
 	</div>
 
-	<? if($mode!="suche"){
+	<?php if($mode!="suche"){
 		?><div style="float:right; margin-right:10px;">
 			<form method="post" name="select_all" target="_self" style="margin-bottom:-4px">
 				<input name="Submit" type="submit" value="select all">
 				<input type="hidden" name="task" value="select_all">
-				<input type="hidden" name="selected_menu_ids_in_imploded" value="<? if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
-				<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
-			<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
-				<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-				<input type="hidden" name="mode" value="<? echo $mode;?>">
-				<input type="hidden" name="suche" value="<? echo $suche;?>">		
-				<input type="hidden" name="target" value="<? echo $target;?>">
-				<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-			<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
+				<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php if($selected_menu_ids_in){echo implode('|',$selected_menu_ids_in);}?>">
+				<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php if($selected_menu_ids_stored){echo implode('|',$selected_menu_ids_stored);}?>">
+			<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
+				<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+				<input type="hidden" name="mode" value="<?php echo $mode;?>">
+				<input type="hidden" name="suche" value="<?php echo $suche;?>">		
+				<input type="hidden" name="target" value="<?php echo $target;?>">
+				<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+			<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
 			</form>
 		</div>
-	<? }?>
+	<?php }?>
 	<div style="clear:both"></div>
 	<div class="trenner"></div>
 	<table>
 	<tr>
-	<?
+	<?php
 		
 	if(count($selected_menu_ids_in)==0 or $selected_menu_ids_in=="|" or $selected_menu_ids_in=="")
 	{
@@ -451,25 +451,25 @@ else
 	do{
 		if($menu_pfad_ids[$i]!=""){?>
 			<td width='200px'>
-				<?
+				<?php
 	//			echo "<br>welche pfad_id ist hier drinnen: "; echo $menu_pfad_ids[$i];
 				$target_id=$menu_pfad_ids[$i];
 				
 				$menu_pfad_lastavail_parent=find_parent($target_id,$used_site_id);
 				$menu_pfad_lastavail_result=menu_select($menu_pfad_lastavail_parent,"down",1,0,0,0,$used_site_id);
 				?>
-				<form method="post" name="menu_pfad_level_<? echo $i;?>">
-					<select style="width:200px" name="menu_pfad_remove" onChange="if(this.value == 'change'){} else {document.forms['menu_pfad_level_<? echo $i;?>'].submit()}">
-						<? if($menu_pfad_lastavail_parent==0)
-						{?> <option value="<? echo $home_menu_id; ?>">home</option> <? }
+				<form method="post" name="menu_pfad_level_<?php echo $i;?>">
+					<select style="width:200px" name="menu_pfad_remove" onChange="if(this.value == 'change'){} else {document.forms['menu_pfad_level_<?php echo $i;?>'].submit()}">
+						<?php if($menu_pfad_lastavail_parent==0)
+						{?> <option value="<?php echo $home_menu_id; ?>">home</option> <?php }
 						else
 						{?>
 							<option value="change">change selection</option>
-							<? 
-							for ($ii=0; $ii < count($menu_pfad_lastavail_result[id]);$ii++)
+							<?php 
+							for ($ii=0; $ii < count($menu_pfad_lastavail_result['id']);$ii++)
 							{
-								$menu_pfad_lastavail_result_id=$menu_pfad_lastavail_result[id][$ii];
-								$menu_pfad_lastavail_result_desc=$menu_pfad_lastavail_result[description][$ii];
+								$menu_pfad_lastavail_result_id=$menu_pfad_lastavail_result['id'][$ii];
+								$menu_pfad_lastavail_result_desc=$menu_pfad_lastavail_result['description'][$ii];
 								//if($target=="menu_pool"){$menu_pfad_lastavail_result_enable_q=mysql_query("select id from menu_pool where site_id=$site_id and menu_id=$menu_pfad_lastavail_result_id");}
 								if($target_id==$menu_pfad_lastavail_result_id)
 								{
@@ -482,12 +482,12 @@ else
 									if($target=="menu_pool")
 									{
 										$enable_disable_prep=menu_select($menu_pfad_lastavail_result_id,"down",99,0,0,0,$used_site_id);
-										if(count($enable_disable_prep[id])>0)
+										if(count($enable_disable_prep['id'])>0)
 										{
-											$enable_disable_prep2=implode(",",$enable_disable_prep[id]);
+											$enable_disable_prep2=implode(",",$enable_disable_prep['id']);
 											$enable_disable_q=mysql_query("select count(1) as Anz from menu_pool where menu_id in ($enable_disable_prep2) and site_id=$site_id");
 											$enable_disable_r=mysql_fetch_assoc($enable_disable_q);
-											if($enable_disable_r[Anz]==0){echo "disabled";}
+											if($enable_disable_r['Anz']==0){echo "disabled";}
 										}
 										else{echo "disabled";}
 										unset($enable_disable_prep);
@@ -498,35 +498,35 @@ else
 						}
 ?>
 					</select>
-					<input type="hidden" name="selected_menu_ids_in_imploded" value="<? echo implode('|',$selected_menu_ids_in)?>">
-					<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? echo implode('|',$selected_menu_ids_stored)?>">
-					<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
-					<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-					<input type="hidden" name="depth" value="<? echo $i;?>">
+					<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">
+					<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php echo implode('|',$selected_menu_ids_stored)?>">
+					<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
+					<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+					<input type="hidden" name="depth" value="<?php echo $i;?>">
 					<input type="hidden" name="mode" value="">
-					<input type="hidden" name="suche" value="<? echo $suche;?>">
+					<input type="hidden" name="suche" value="<?php echo $suche;?>">
 					<input type="hidden" name="task" value="menu_depth_adjust">
-					<input type="hidden" name="target" value="<? echo $target;?>">
-					<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-					<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
+					<input type="hidden" name="target" value="<?php echo $target;?>">
+					<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+					<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
 				</form>
-				<form method="post" name="menu_pfad_reduce_<? echo $i;?>">
-					<input type="hidden" name="selected_menu_ids_in_imploded" value="<? echo implode('|',$selected_menu_ids_in)?>">
-					<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? echo implode('|',$selected_menu_ids_stored)?>">
-					<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
-					<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-					<input type="hidden" name="depth" value="<? echo $i;?>">
+				<form method="post" name="menu_pfad_reduce_<?php echo $i;?>">
+					<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">
+					<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php echo implode('|',$selected_menu_ids_stored)?>">
+					<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
+					<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+					<input type="hidden" name="depth" value="<?php echo $i;?>">
 					<input type="hidden" name="mode" value="">
-					<input type="hidden" name="suche" value="<? echo $suche;?>">
+					<input type="hidden" name="suche" value="<?php echo $suche;?>">
 					<input type="hidden" name="task" value="menu_depth_adjust">
-					<input type="hidden" name="target" value="<? echo $target;?>">
-					<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
+					<input type="hidden" name="target" value="<?php echo $target;?>">
+					<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
 					<input type="hidden" name="return" value="<<">
-					<input type="button" value="<<" onClick="document.forms['menu_pfad_reduce_<? echo $i;?>'].submit()">
-					<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
+					<input type="button" value="<<" onClick="document.forms['menu_pfad_reduce_<?php echo $i;?>'].submit()">
+					<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
 				</form>
 			</td>
-			<?
+			<?php
 		}
 		$i=$i+1;
 	} while ($menu_pfad_ids[$i]!="");
@@ -534,47 +534,47 @@ else
 	
 	if($totalRows_avail_menu_query > 0){?>
 		<td width="200px">
-		<form method="post" name="newlevel_<? echo $i;?>">
-				<select style="width:200px" name="menu_pfad_add_id" onChange="if(this.value == 'change'){} else {document.forms['newlevel_<? echo $i;?>'].submit()}">
+		<form method="post" name="newlevel_<?php echo $i;?>">
+				<select style="width:200px" name="menu_pfad_add_id" onChange="if(this.value == 'change'){} else {document.forms['newlevel_<?php echo $i;?>'].submit()}">
 				<option value="change">select</option>
-				<? mysql_data_seek($avail_menu_query,0);
+				<?php mysql_data_seek($avail_menu_query,0);
 				while($row = mysql_fetch_assoc($avail_menu_query)){
-					if($row[id]!=0)
+					if($row['id']!=0)
 					{?>
-						<option value="<? echo $row[id];?>" 
-							<? if($target=="menu_pool")
+						<option value="<?php echo $row['id'];?>" 
+							<?php if($target=="menu_pool")
 							{
-								$enable_disable_prep=menu_select($row[id],"down",99,0,0,0,$used_site_id);
-								if(count($enable_disable_prep[id])>0)
+								$enable_disable_prep=menu_select($row['id'],"down",99,0,0,0,$used_site_id);
+								if(count($enable_disable_prep['id'])>0)
 								{
-									$enable_disable_prep=implode(",",$enable_disable_prep[id]);
+									$enable_disable_prep=implode(",",$enable_disable_prep['id']);
 									$enable_disable_q=mysql_query("select count(1) as Anz from menu_pool where menu_id in ($enable_disable_prep) and site_id=$site_id");
 									if(mysql_num_rows($enable_disable_q)>0){
 										$enable_disable_r=mysql_fetch_assoc($enable_disable_q);
-										if($enable_disable_r[Anz]==0){echo "disabled";}
+										if($enable_disable_r['Anz']==0){echo "disabled";}
 									}
 								}
 								else{echo "disabled";}
 							}?>
 							>
-							<? echo $row[description];?>
+							<?php echo $row['description'];?>
 						</option>
-			<?		}}?>
+			<?php		}}?>
 			</select> 
-			<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-			<input type="hidden" name="selected_menu_ids_in_imploded" value="<? echo implode('|',$selected_menu_ids_in)?>">
-			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? echo implode('|',$selected_menu_ids_stored)?>">
-			<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
+			<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+			<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">
+			<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php echo implode('|',$selected_menu_ids_stored)?>">
+			<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
 			<input type="hidden" name="task" value="add_level">
 			<input type="hidden" name="mode" value="">
-			<input type="hidden" name="target" value="<? echo $target;?>">
-			<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-			<input type="hidden" name="suche" value="<? echo $suche;?>">
-			<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
+			<input type="hidden" name="target" value="<?php echo $target;?>">
+			<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+			<input type="hidden" name="suche" value="<?php echo $suche;?>">
+			<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
 	</form>
 		<div style="height:23px"></div>
 		</td>
-	<? }
+	<?php }
 	//////////Hier geht das obere Auswahlformular los.
 	?>
 	
@@ -583,7 +583,7 @@ else
 	</div>
 	<div style="height:30px"></div>
 	
-	<? 
+	<?php 
 	list ($show_menu_result,$totalRows_show_menu)=show_menu_result($target,$used_site_id,$site_id,$mode,$suche,$menu_pfad_ids,$task,$number_last_created);
 	
 
@@ -602,7 +602,7 @@ else
 	}
 	
 	//print_r($show_stored_details_result);
-	if($totalRows_show_menu>0 and $show_menu_result[0][id]!="1"){
+	if($totalRows_show_menu>0 and $show_menu_result[0]['id']!="1"){
 		
 		?>
 		<div style="padding:4px;border-style:solid;border-width:1px;border-color:#CCC;background-color:#F0F3FA">
@@ -623,61 +623,61 @@ else
 						<th style="text-align:center">Menü?</th>
 					</thead>
 					<tbody>
-						<? 
+						<?php 
 						for ($i=0;$i <$totalRows_show_menu;++$i){
 							for($ii=0;$ii<count($show_stored_details_result)+1;++$ii)
 							{
-								if($show_menu_result[$i][id]==$show_stored_details_result[$ii][id]){$hide[$i]="pos";}
+								if($show_menu_result[$i]['id']==$show_stored_details_result[$ii]['id']){$hide[$i]="pos";}
 							}
 							if($target=="menu_pool"){
-								for($iii=0;$iii<count($used_menu_ids)+1;++$iii){if($show_menu_result[$i][id]==$used_menu_ids[$iii][menu_id] and $hide[$i]!="pos"){$hide[$i]="pos2";}}
+								for($iii=0;$iii<count($used_menu_ids)+1;++$iii){if($show_menu_result[$i]['id']==$used_menu_ids[$iii]['menu_id'] and $hide[$i]!="pos"){$hide[$i]="pos2";}}
 								
-								$non_shareble_test_id=$show_menu_result[$i][id];
+								$non_shareble_test_id=$show_menu_result[$i]['id'];
 								$non_shareable_q=mysql_query("select sum(block_sharing) as Anz from element, element_layout where menu_id in ('$non_shareble_test_id') and element.element_layout_id=element_layout.id");
 								$non_shareable_r=mysql_fetch_assoc($non_shareable_q);
-								if($non_shareable_r[Anz]>0 and $hide[$i]!="pos" and $hide[$i]!="pos2"){$hide[$i]="pos3";}
+								if($non_shareable_r['Anz']>0 and $hide[$i]!="pos" and $hide[$i]!="pos2"){$hide[$i]="pos3";}
 							}
 							
 							///ENDE der for-Schleife wo alle gewählten durchgecheckt werden
 							if($hide[$i]=="pos" or $hide[$i]=="pos2" or $hide[$i]=="pos3"){$color="#999999";}else{$color="#000000";}
 							?>
-							<tr style="color:<? echo $color;?>">
+							<tr style="color:<?php echo $color;?>">
 								<td style="width:70px; text-align:center;"> <input type="checkbox" 
-									<? if($hide[$i]=="pos"){echo "disabled checked title='Diese Seite ist bereits ausgewählt.'";} 
+									<?php if($hide[$i]=="pos"){echo "disabled checked title='Diese Seite ist bereits ausgewählt.'";} 
 									if($hide[$i]=="pos2"){echo "disabled checked title='Diese Seite wird an anderer Stelle des Magazins bereits verwendet.'";}
 									if($hide[$i]=="pos3"){echo "disabled checked title='Diese Seite verwendet ein un-shareable Element.'";} ?>
-									name="selected_menu_ids_out[]" value="<? echo $show_menu_result[$i][id];?>" onClick="document.forms['form_show_menu_result'].submit()"/> 
+									name="selected_menu_ids_out[]" value="<?php echo $show_menu_result[$i]['id'];?>" onClick="document.forms['form_show_menu_result'].submit()"/> 
 								</td>
 								<td style="width:60px; text-align:right;">
-									<? 
-									if($show_menu_result[$i][active]=="A" and (($show_menu_result[$i][active_startdate]<$date or $show_menu_result[$i][active_startdate]=="0000-00-00") and ($show_menu_result[$i][active_enddate]>$date or $show_menu_result[$i][active_enddate]=="0000-00-00"))){} 
-									else {?> <img title="ACHTUNG: Dieser Eintrag ist nicht aktiv, oder nicht im freigeschaltenen Datumsbereich." style="float:left; padding-right:4px; margin-bottom:-4px;"src="/site_12_1/css/Attention_small.png" height="16px"/><? }
-									echo $show_menu_result[$i][id];?>
+									<?php 
+									if($show_menu_result[$i]['active']=="A" and (($show_menu_result[$i]['active_startdate']<$date or $show_menu_result[$i]['active_startdate']=="0000-00-00") and ($show_menu_result[$i]['active_enddate']>$date or $show_menu_result[$i]['active_enddate']=="0000-00-00"))){} 
+									else {?> <img title="ACHTUNG: Dieser Eintrag ist nicht aktiv, oder nicht im freigeschaltenen Datumsbereich." style="float:left; padding-right:4px; margin-bottom:-4px;"src="/site_12_1/css/Attention_small.png" height="16px"/><?php }
+									echo $show_menu_result[$i]['id'];?>
 								</td>
-								<td style="width:400px"> <? echo $show_menu_result[$i][description];?> </td>
-								<td style="width:100px"> <? echo $show_menu_result[$i][pagetype];?> </td>
-								<td style="width:100px"> <? echo $show_menu_result[$i][search_type];?> </td>
-								<td style="width:100px"> <? echo $show_menu_result[$i][createdate];?> </td>
-								<td style="width:100px"> <? echo $show_menu_result[$i][active_startdate];?> </td>
-								<td style="width:100px"> <? echo $show_menu_result[$i][active_enddate];?> </td>
-								<td style="width:50px; text-align:center;"> <? echo $show_menu_result[$i][active];?> </td>
-								<td style="width:50px; text-align:center;"> <? echo $show_menu_result[$i][display];?> </td>
+								<td style="width:400px"> <?php echo $show_menu_result[$i]['description'];?> </td>
+								<td style="width:100px"> <?php echo $show_menu_result[$i]['pagetype'];?> </td>
+								<td style="width:100px"> <?php echo $show_menu_result[$i]['search_type'];?> </td>
+								<td style="width:100px"> <?php echo $show_menu_result[$i]['createdate'];?> </td>
+								<td style="width:100px"> <?php echo $show_menu_result[$i]['active_startdate'];?> </td>
+								<td style="width:100px"> <?php echo $show_menu_result[$i]['active_enddate'];?> </td>
+								<td style="width:50px; text-align:center;"> <?php echo $show_menu_result[$i]['active'];?> </td>
+								<td style="width:50px; text-align:center;"> <?php echo $show_menu_result[$i]['display'];?> </td>
 							</tr>
-							<?
+							<?php
 						}///ENDE der ID Schleife ?>
 					</tbody>
 				</table>
-				<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-				<input type="hidden" name="selected_menu_ids_in_imploded" value="<? echo implode('|',$selected_menu_ids_in)?>">
-				<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? echo implode('|',$selected_menu_ids_stored)?>">
-			<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
+				<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+				<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">
+				<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php echo implode('|',$selected_menu_ids_stored)?>">
+			<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
 				<input type="hidden" name="task" value="add_to_pool">
-				<input type="hidden" name="mode" value="<? echo $mode;?>">
-				<input type="hidden" name="target" value="<? echo $target;?>">
-				<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-				<input type="hidden" name="suche" value="<? echo $suche;?>">
-				<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
-				<input type="hidden" name="number_last_created" value="<? echo $number_last_created;?>">
+				<input type="hidden" name="mode" value="<?php echo $mode;?>">
+				<input type="hidden" name="target" value="<?php echo $target;?>">
+				<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+				<input type="hidden" name="suche" value="<?php echo $suche;?>">
+				<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
+				<input type="hidden" name="number_last_created" value="<?php echo $number_last_created;?>">
 			</form>
 			
 			<link rel="stylesheet" type="text/css" href="/Connections/tablesorter/css/theme.ice.css"/>
@@ -753,7 +753,7 @@ else
 			
 		</div>
 			
-		<? 
+		<?php 
 	}
 		//////////Hier geht das untere Auswahlformular los. 
 	if($totalRows_show_stored_details>0){?>
@@ -772,76 +772,76 @@ else
 				<th style="text-align:left">End</td>
 				<th style="text-align:center">Active</td>
 				<th style="text-align:center">Menü?</td>
-			<? 
+			<?php 
 			for ($i=0;$i < $totalRows_show_stored_details;++$i){?>
 				<tr>
 					<td style="width:70px; text-align:center;">
 						<form method="post" name="form_selected_menu_ids_stored">
 							<input type="submit" value="del" name="remove_from_store"/>
-							<input type="hidden" name="remove_id" value="<? echo $show_stored_details_result[$i][id];?>" />
-							<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-							<input type="hidden" name="selected_menu_ids_in_imploded" value="<? echo implode('|',$selected_menu_ids_in)?>">
-							<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? echo implode('|',$selected_menu_ids_stored)?>">
-							<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
+							<input type="hidden" name="remove_id" value="<?php echo $show_stored_details_result[$i]['id'];?>" />
+							<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+							<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">
+							<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php echo implode('|',$selected_menu_ids_stored)?>">
+							<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
 							<input type="hidden" name="task" value="remove_from_store">
-							<input type="hidden" name="mode" value="<? echo $mode;?>">
-							<input type="hidden" name="target" value="<? echo $target;?>">
-							<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-							<input type="hidden" name="suche" value="<? echo $suche;?>">
-							<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
-							<input type="hidden" name="number_last_created" value="<? echo $number_last_created;?>">
+							<input type="hidden" name="mode" value="<?php echo $mode;?>">
+							<input type="hidden" name="target" value="<?php echo $target;?>">
+							<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+							<input type="hidden" name="suche" value="<?php echo $suche;?>">
+							<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
+							<input type="hidden" name="number_last_created" value="<?php echo $number_last_created;?>">
 						</form>
 					</td>
 					<td style="width:70px; text-align:center;">
 						<form method="post" name="goto_clicked">
 							<input type="submit" value="goto" name="goto"/>
-							<input type="hidden" name="goto_id" value="<? echo $show_stored_details_result[$i][id];?>" />
-							<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-							<input type="hidden" name="selected_menu_ids_in_imploded" value="<? echo implode('|',$selected_menu_ids_in)?>">
-							<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? echo implode('|',$selected_menu_ids_stored)?>">
-							<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
+							<input type="hidden" name="goto_id" value="<?php echo $show_stored_details_result[$i]['id'];?>" />
+							<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+							<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">
+							<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php echo implode('|',$selected_menu_ids_stored)?>">
+							<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
 							<input type="hidden" name="task" value="goto">
 							<input type="hidden" name="mode" value="">
-							<input type="hidden" name="target" value="<? echo $target;?>">
-							<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-							<input type="hidden" name="suche" value="<? echo $suche;?>">
-							<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
-							<input type="hidden" name="number_last_created" value="<? echo $number_last_created;?>">
+							<input type="hidden" name="target" value="<?php echo $target;?>">
+							<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+							<input type="hidden" name="suche" value="<?php echo $suche;?>">
+							<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
+							<input type="hidden" name="number_last_created" value="<?php echo $number_last_created;?>">
 						</form>
 					</td>
 					<td style="width:60px; text-align:right;"> 
-						<? 
-						if($show_stored_details_result[$i][active]=="A" and (($show_stored_details_result[$i][active_startdate]<$date or $show_stored_details_result[$i][active_startdate]=="0000-00-00") and ($show_stored_details_result[$i][active_enddate]>$date or $show_stored_details_result[$i][active_enddate]=="0000-00-00"))){} 
-						else {?> <img title="ACHTUNG: Dieser Eintrag ist nicht aktiv, oder nicht im freigeschaltenen Datumsbereich." style="float:left; padding-right:4px; margin-bottom:-4px;"src="/site_12_1/css/Attention_small.png" height="16px"/><? }
-						echo $show_stored_details_result[$i][id];?></td>
-					<td style="width:400px"> <? echo $show_stored_details_result[$i][description];?> </td>
-					<td style="width:100px"> <? echo $show_stored_details_result[$i][pagetype];?> </td>
-					<td style="width:100px"> <? echo $show_stored_details_result[$i][search_type];?> </td>
-					<td style="width:100px"> <? echo $show_stored_details_result[$i][active_startdate];?> </td>
-					<td style="width:100px"> <? echo $show_stored_details_result[$i][active_enddate];?> </td>
-					<td style="width:50px; text-align:center;"> <? echo $show_stored_details_result[$i][active];?> </td>
-					<td style="width:50px; text-align:center;"> <? echo $show_stored_details_result[$i][display];?> </td>
+						<?php 
+						if($show_stored_details_result[$i]['active']=="A" and (($show_stored_details_result[$i]['active_startdate']<$date or $show_stored_details_result[$i]['active_startdate']=="0000-00-00") and ($show_stored_details_result[$i]['active_enddate']>$date or $show_stored_details_result[$i]['active_enddate']=="0000-00-00"))){} 
+						else {?> <img title="ACHTUNG: Dieser Eintrag ist nicht aktiv, oder nicht im freigeschaltenen Datumsbereich." style="float:left; padding-right:4px; margin-bottom:-4px;"src="/site_12_1/css/Attention_small.png" height="16px"/><?php }
+						echo $show_stored_details_result[$i]['id'];?></td>
+					<td style="width:400px"> <?php echo $show_stored_details_result[$i]['description'];?> </td>
+					<td style="width:100px"> <?php echo $show_stored_details_result[$i]['pagetype'];?> </td>
+					<td style="width:100px"> <?php echo $show_stored_details_result[$i]['search_type'];?> </td>
+					<td style="width:100px"> <?php echo $show_stored_details_result[$i]['active_startdate'];?> </td>
+					<td style="width:100px"> <?php echo $show_stored_details_result[$i]['active_enddate'];?> </td>
+					<td style="width:50px; text-align:center;"> <?php echo $show_stored_details_result[$i]['active'];?> </td>
+					<td style="width:50px; text-align:center;"> <?php echo $show_stored_details_result[$i]['display'];?> </td>
 				</tr>
-			<? } ?>
+			<?php } ?>
 			</table>
 			<div class="trenner"></div>
-			<? }?>
-			<? //"Ausgewählt: ".print_r($selected_menu_ids_stored)?>
+			<?php }?>
+			<?php //"Ausgewählt: ".print_r($selected_menu_ids_stored)?>
 			<form name="form_submitted_menu_ids" method="post" >
-				<input type="hidden" name="element_id" value="<? echo $element_id;?>">
-				<input type="hidden" name="selected_menu_ids_in_imploded" value="<? echo implode('|',$selected_menu_ids_in)?>">
-				<input type="hidden" name="selected_menu_ids_stored_imploded" value="<? echo implode('|',$selected_menu_ids_stored)?>">
-				<input type="hidden" name="menu_pfad_ids_imploded" value="<? echo $menu_pfad_ids_imploded;?>">
+				<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
+				<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">
+				<input type="hidden" name="selected_menu_ids_stored_imploded" value="<?php echo implode('|',$selected_menu_ids_stored)?>">
+				<input type="hidden" name="menu_pfad_ids_imploded" value="<?php echo $menu_pfad_ids_imploded;?>">
 				<input type="hidden" name="task" value="submit_selection">
-				<input type="hidden" name="mode" value="<? echo $mode;?>">
-				<input type="hidden" name="suche" value="<? echo $suche;?>">
-				<input type="hidden" name="target" value="<? echo $target;?>">
-				<input type="hidden" name="used_site_id" value="<? echo $used_site_id;?>">
-				<input type="button" name="OK" value="<? echo $submit_label.$element_id;?> aktualisieren"  onclick="document.forms['form_submitted_menu_ids'].submit();"/>
-				<input type="hidden" name="incl_subseiten" value="<? echo $incl_subseiten;?>">
-				<input type="hidden" name="number_last_created" value="<? echo $number_last_created;?>">
+				<input type="hidden" name="mode" value="<?php echo $mode;?>">
+				<input type="hidden" name="suche" value="<?php echo $suche;?>">
+				<input type="hidden" name="target" value="<?php echo $target;?>">
+				<input type="hidden" name="used_site_id" value="<?php echo $used_site_id;?>">
+				<input type="button" name="OK" value="<?php echo $submit_label.$element_id;?> aktualisieren"  onclick="document.forms['form_submitted_menu_ids'].submit();"/>
+				<input type="hidden" name="incl_subseiten" value="<?php echo $incl_subseiten;?>">
+				<input type="hidden" name="number_last_created" value="<?php echo $number_last_created;?>">
 			</form>
 		</div>
-	<? 
+	<?php 
 }?>
 </html>

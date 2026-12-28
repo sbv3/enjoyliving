@@ -1,4 +1,4 @@
-<?
+<?php
 if (class_exists("visitor"))
 {?>
 	<div style="position:relative;">
@@ -65,15 +65,15 @@ if (class_exists("visitor"))
 	 
 	</script>
 	<div name="management_tab1_list" style="display:none;padding-top:10px;">
-		<? include("management_bar_history.php");?>
+		<?php include("management_bar_history.php");?>
 	</div>
 	<div name="management_tab2_list" style="display:none;height:200px; padding-top:10px;background-color:#0C0">
-		<? include("management_bar_profileinstellungen.php");?>
+		<?php include("management_bar_profileinstellungen.php");?>
 	</div>
 	<div name="management_tab3_list" style="display:none;height:300px; padding-top:10px;background-color:#FF0">
-		<? include("management_bar_tasks.php");?>
+		<?php include("management_bar_tasks.php");?>
 	</div>
 	<div name="management_tab4_list" style="display:none;height:400px; padding-top:10px;background-color:#F0F">
-		<? include("management_bar_abrechnung.php");?>
+		<?php include("management_bar_abrechnung.php");?>
 	</div>
-<? }?>
+<?php }?>

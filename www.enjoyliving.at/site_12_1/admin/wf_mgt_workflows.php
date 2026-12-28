@@ -1,4 +1,4 @@
-<? session_start();
+<?php session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 
 if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
@@ -47,7 +47,7 @@ if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<? echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<?php echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -71,7 +71,7 @@ mysql_query("INSERT INTO $table (title, description, site_id) VALUES('new', 'new
     $row_Recordset1 = mysql_fetch_assoc($result);
 ?>
 <br />
-<table id="<? echo $table; ?>" width="600px" border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
+<table id="<?php echo $table; ?>" width="600px" border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
 
 <?php
  do { ?>
@@ -81,18 +81,18 @@ mysql_query("INSERT INTO $table (title, description, site_id) VALUES('new', 'new
            <td style="width:150px"><div id="idi_<?php echo $row_Recordset1['id']; ?>_div"><?php echo $row_Recordset1['id']; ?></div></td>
 
            <td style="width:400px"><div id="title_<?php echo $row_Recordset1['id']; ?>_div" onClick="editField(this,'<?php echo urlencode($row_Recordset1['title']); ?>')"><?php echo $row_Recordset1['title']; ?></div>
-           <textarea name="title" class="hiddenField" id="title_<?php echo $row_Recordset1['id']; ?>" onBlur="updateField(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['title']; ?>" /></textarea></td>
+           <textarea name="title" class="hiddenField" id="title_<?php echo $row_Recordset1['id']; ?>" onBlur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['title']; ?>" /></textarea></td>
 
            <td style="width:600px"><div id="description_<?php echo $row_Recordset1['id']; ?>_div" onClick="editField(this,'<?php echo urlencode($row_Recordset1['description']); ?>')"><?php echo $row_Recordset1['description']; ?></div>
-           <textarea name="description" class="hiddenField" id="description_<?php echo $row_Recordset1['id']; ?>" onBlur="updateField(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['description']; ?>" /></textarea></td>
+           <textarea name="description" class="hiddenField" id="description_<?php echo $row_Recordset1['id']; ?>" onBlur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="<?php echo $row_Recordset1['description']; ?>" /></textarea></td>
 
-		   <td style="width:150px"><input name="delete" type="button" onClick="deleteRow(this,'<? echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="delete"/></td> 
+		   <td style="width:150px"><input name="delete" type="button" onClick="deleteRow(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['id']; ?>)" value="delete"/></td> 
   		 </form>
         </tr>
   <?php } while ($row_Recordset1 = mysql_fetch_assoc($result)); ?>
 </table>
 
-      <?  mysql_free_result($result);?>
+      <?php  mysql_free_result($result);?>
 <div id="table_result_error_messages"></div>
 <br />
       <table id="add" width="600px" border="0"bgcolor="#FFFFFF" rules=ROWS frame=BOX>
