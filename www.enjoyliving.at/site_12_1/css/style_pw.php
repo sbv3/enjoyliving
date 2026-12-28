@@ -1,3 +1,15 @@
+<?php
+// When requested as standalone stylesheet (e.g. <link> from basislayout), these may be unset
+if (!isset($site_description)) $site_description = '';
+if (!isset($href_root)) {
+    $href_root = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '');
+}
+// So browsers apply as CSS when requested via <link> (not when included by Connections)
+$enjoyliving_css_standalone = (count(get_included_files()) === 1);
+if ($enjoyliving_css_standalone) {
+    header('Content-Type: text/css; charset=iso-8859-1');
+}
+?>
 <?php 
 $color_background="#dfdccd";
 $color_text_default="#616861";
@@ -11,6 +23,7 @@ $color_button_bg="#adce52";
 $color_button_font="#ffffff";
 $color_botton_highlight_bg="#de2184";
 $color_botton_highlight_font="#ffffff";
+$color_botton_highlight = $color_botton_highlight_bg; // alias used in .button:hover
 
 $color_menu_hover="#91bc1c";
 $color_menu_font="#ffffff";
@@ -26,7 +39,7 @@ $teaser_backgroundcolor="#ffffff";
 $logo_path="/site_12_1/css/pw/logo.png";
 $basislayout_seitenkopf="<img border='0' width='267' alt='".$site_description."' src='".$logo_path."'>";
 ?>
-<style>
+<?php if (empty($enjoyliving_css_standalone)) { ?><style><?php } ?>
 
 
 
@@ -231,4 +244,4 @@ div#menu ul ul li:hover ul {
 	height: 100%;
 }
 
-</style>
+<?php if (empty($enjoyliving_css_standalone)) { ?></style><?php } ?>

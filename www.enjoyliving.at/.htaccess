@@ -12,8 +12,15 @@ RewriteEngine On
 RewriteRule ^site_12_1/php_test\.php$ - [L]
 RewriteRule ^php_test_root\.php$ - [L]
 
+# Purely Woman has no certificate on this server. The host sends HTTPS back to HTTP,
+# so forcing HTTPS here creates a redirect loop. Serve the magazine over HTTP until
+# a certificate is installed, and send the bare domain to www.
+RewriteCond %{HTTP_HOST} ^purelywoman\.at$ [NC]
+RewriteRule ^ http://www.purelywoman.at%{REQUEST_URI} [R=301,L]
+
 # Force HTTPS: redirect HTTP to HTTPS when certificate is available
 RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(www\.)?purelywoman\.at$ [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 Options -Indexes
@@ -41,6 +48,7 @@ RewriteCond %{HTTP_HOST} !^(www.gardenandliving.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.gardenandliving.de)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.enjoyliving.tv)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.purelywoman.at)$ [NC]
+RewriteCond %{HTTP_HOST} !^(purelywoman.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.purelywoman.de)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.gesundeseiten.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.tsm-law.at)$ [NC]

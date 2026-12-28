@@ -562,12 +562,13 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 			{maxHeight=<?php echo $teaser_clipping_height;?>}
 			else
 			{
-				$("[name='teaser_management_box_<?php echo $elem_id;?>']").css("height","auto");
-				var maxHeight = Math.max.apply(null, $("[name='teaser_management_box_<?php echo $elem_id;?>']").map(function ()
+				$(".teaser_management_box_<?php echo $elem_id;?>").css("height","auto");
+				var maxHeight = Math.max.apply(null, $(".teaser_management_box_<?php echo $elem_id;?>").map(function ()
 				{
 					return Math.max(43,$(this).height());
 				}).get());
 			}
+			if(!maxHeight || maxHeight<43){maxHeight=<?php echo (int)$teaser_clipping_height;?>;}
 			$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").css("height",maxHeight);//setzt die H?he des Banners, so dass alle Bilder gleich sind.
 			$("#slides_<?php echo $elem_id;?> .slides_container").css("height",(maxHeight));//setzt die H?he des Containers
 			
@@ -584,6 +585,8 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 				hoverPause: true,
 				generatePagination: true,
 			});
+			var slideHeight=$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").first().height() || <?php echo (int)$teaser_clipping_height;?>;
+			$("#slides_<?php echo $elem_id;?> .slides_container, #slides_<?php echo $elem_id;?> .slides_control").css("height", slideHeight);
 			$('.pagination').css("width",$('.pagination').children().length*14).css("position","relative").css("top","8px");//zentriert die Navipunkte in die Mitte
 		});	
 	</script>
@@ -599,7 +602,7 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 			{maxHeight=<?php echo $teaser_clipping_height;?>}
 			else
 			{
-				var maxHeight = Math.max.apply(null, $("[name='teaser_management_box_<?php echo $elem_id;?>']").map(function ()
+				var maxHeight = Math.max.apply(null, $(".teaser_management_box_<?php echo $elem_id;?>").map(function ()
 				{
 					return Math.max(43,$(this).height());
 				}).get());

@@ -1,4 +1,8 @@
 <?php session_start();?>
+<?php
+if (!function_exists('get_magic_quotes_gpc')) { function get_magic_quotes_gpc() { return false; } }
+if (!isset($wrong_longin)) { $wrong_longin = isset($_GET['wrong_longin']) ? $_GET['wrong_longin'] : 0; }
+?>
 <?php //if($kill_session==1){$kill_session=0;
 if (! isset($PXM_REG_GLOB)) {
 
