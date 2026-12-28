@@ -231,10 +231,10 @@ else
 								</td>
 							</tr>
 							<tr>
-								<td><img src="/page/image.php?Codetext=<?phpecho"$Codetext";?>" /></td>
+								<td><img src="/page/image.php?Codetext=<?php echo"$Codetext";?>" /></td>
 								<td>
 									<input type="text" class="form-normal" name="securecode" style="font-family: Verdana; font-size: 8pt;" size="20" maxlength="50" id="securecode" />
-									<input name="Codetext1" type="hidden" id="Codetext1" value="<?phpecho"$Codetext1";?>" />
+									<input name="Codetext1" type="hidden" id="Codetext1" value="<?php echo"$Codetext1";?>" />
 									<input name="gewinnspiel" type="hidden" id="gewinnspiel" value="<?php echo"$showx->id";?>" />
 									<input type="hidden" name="eintrag" value="1" />
 								</td>

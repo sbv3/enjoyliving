@@ -5,7 +5,8 @@ if (!isset($href_root)) {
     $href_root = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '');
 }
 // So browsers apply as CSS when requested via <link> (not when included by Connections)
-if (count(get_included_files()) === 1) {
+$enjoyliving_css_standalone = (count(get_included_files()) === 1);
+if ($enjoyliving_css_standalone) {
     header('Content-Type: text/css; charset=iso-8859-1');
 }
 ?>
@@ -38,7 +39,7 @@ $teaser_backgroundcolor="#ffffff";//"#f4f9ff";
 $logo_path="/site_12_1/css/el/logoEL_2.png";
 $basislayout_seitenkopf="<img border='0' height='50' alt='".$site_description."' src='".$logo_path."'>";
 ?>
-<style>
+<?php if (empty($enjoyliving_css_standalone)) { ?><style><?php } ?>
 
 * {FONT-FAMILY: Verdana,Arial,Helvetica, sans-serif;font-size: 12px;}
 a {text-decoration:underline; color:<?php echo $color_text_default;?>; cursor:pointer;}
@@ -241,4 +242,4 @@ div#menu ul ul li:hover ul {
 	height: 100%;
 }
 
-</style>
+<?php if (empty($enjoyliving_css_standalone)) { ?></style><?php } ?>

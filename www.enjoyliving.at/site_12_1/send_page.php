@@ -123,25 +123,25 @@ else
 					<tr>
 						<td width="30%" height="25">Ihr Name
 							<input name="eintrag" type="hidden" id="eintrag" value="1" />
-							<input name="cccode1" type="hidden" id="cccode1" value="<?phpecho"$cccode";?>" />
-							<input name="pfadi" type="hidden" id="pfadi" value="<?phpecho"$pfadi";?>" />
+							<input name="cccode1" type="hidden" id="cccode1" value="<?php echo"$cccode";?>" />
+							<input name="pfadi" type="hidden" id="pfadi" value="<?php echo"$pfadi";?>" />
 							<input name="titel" type="hidden" id="titel" value="<?php echo "$titel";?>" />
 							<input name="subhead" type="hidden" id="subhead" value="<?php echo "$subhead";?>" />
 						</td>
 						<td height="25" colspan="2">
-							<input name="name" type="text" class="input" id="name" value="<?phpecho"$name";?>" size="40" />
+							<input name="name" type="text" class="input" id="name" value="<?php echo"$name";?>" size="40" />
 						</td>
 					</tr>
 					<tr>
 						<td width="30%" height="25">Ihre E-Mail</td>
 						<td height="25" colspan="2">
-							<input name="email" type="text" class="input" id="email" value="<?phpecho"$email";?>" size="40" />
+							<input name="email" type="text" class="input" id="email" value="<?php echo"$email";?>" size="40" />
 						</td>
 					</tr>
 					<tr>
 						<td width="30%" height="25">Empf&auml;nger E-Mail</td>
 						<td height="25" colspan="2">
-							<input name="email2" type="text" class="input" id="email2" value="<?phpecho"$email2";?>" size="40" />
+							<input name="email2" type="text" class="input" id="email2" value="<?php echo"$email2";?>" size="40" />
 						</td>
 					</tr>
 					<tr>
@@ -151,7 +151,7 @@ else
 					<tr>
 						<td width="30%" valign="top">Ihre Text-Nachricht</td>
 						<td colspan="2" valign="top">
-							<textarea name="textmessage" cols="37" rows="10" class="input" id="textmessage"><?phpecho"$textmessage";?></textarea>
+							<textarea name="textmessage" cols="37" rows="10" class="input" id="textmessage"><?php echo"$textmessage";?></textarea>
 						</td>
 					</tr>
 					<tr>

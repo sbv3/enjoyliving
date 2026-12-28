@@ -58,22 +58,22 @@ return false
                                 <td width="50%">&nbsp;Ihr K&ouml;rpergewicht in 
                                   kg:</td>
                                 <td width="50%"> 
-                                  <input type="text" class="form-normal" name="weight" style="font-family: Verdana; font-size: 8pt;" size="12" maxlength="100" value="<?phpecho "$weight";?>">
+                                  <input type="text" class="form-normal" name="weight" style="font-family: Verdana; font-size: 8pt;" size="12" maxlength="100" value="<?php echo "$weight";?>">
                                 </td>
                               </tr>
                               <tr> 
                                 <td width="50%">&nbsp;Ihre K&ouml;rpergr&ouml;&szlig;e 
                                   in cm:</td>
                                 <td width="50%"> 
-                                  <input type="text" name="size" class="form-normal" style="font-family: Verdana; font-size: 8pt;" size="12" maxlength="100" value="<?phpecho "$size";?>">
+                                  <input type="text" name="size" class="form-normal" style="font-family: Verdana; font-size: 8pt;" size="12" maxlength="100" value="<?php echo "$size";?>">
                                 </td>
                               </tr>
                               <tr> 
                                 <td width="50%">&nbsp;Ihr Alter:</td>
                                 <td width="25%"> 
-                                  <input type="text" name="age" class="form-normal" style="font-family: Verdana; font-size: 8pt;" size="12" maxlength="100" value="<?phpecho "$age";?>">
+                                  <input type="text" name="age" class="form-normal" style="font-family: Verdana; font-size: 8pt;" size="12" maxlength="100" value="<?php echo "$age";?>">
                                   <input type="hidden" name="checker" value="1">
-                                  <input type="hidden" name="co" value="<?phpecho "$co";?>">
+                                  <input type="hidden" name="co" value="<?php echo "$co";?>">
                                 </td>
                               </tr>
                               <tr> 
@@ -266,7 +266,7 @@ $x="11";
                 </tr>
                 <tr> 
                   <td colspan="2"> 
-                    <?phpecho "$info";
+                    <?php echo "$info";
  if ($age > "35")
  {
  echo "Ab einem Alter von 50 Jahren wird ein Body Mass Index bis 26 noch als normal angesehen.<br><br>
@@ -283,7 +283,7 @@ $x="11";
                   <td colspan="2" valign="top"> 
                     <div id="Layer1" style="position:absolute; width:200px; height:115px; z-index:1"><img src="/page/tools/img/diet/1.jpg" width="318" height="90"></div>
                     <div align="left"> 
-                      <div id="Layer1" style="position:absolute; width:320px; height:115px; z-index:1"><img src="/page/tools/img/diet/leer.gif" width="<?phpecho "$x";?>" height="72"><img src="/page/tools/img/diet/balken.gif" width="11" height="72"></div>
+                      <div id="Layer1" style="position:absolute; width:320px; height:115px; z-index:1"><img src="/page/tools/img/diet/leer.gif" width="<?php echo "$x";?>" height="72"><img src="/page/tools/img/diet/balken.gif" width="11" height="72"></div>
                     </div>
                   </td>
                 </tr>

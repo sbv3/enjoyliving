@@ -19,34 +19,34 @@ Bitte beachten Sie dabei jedoch folgendes: Wenn das Ergebnis des Tests nicht nac
 		<td width="5%"><label></label></td>
 		<td width="25%">
 			<select name="stern1" id="stern1">
-				<option value="steinbock" <?phpif ($stern1=="steinbock"){echo"selected";}?>>Steinbock</option>
-				<option value="wassermann" <?phpif ($stern1=="wassermann"){echo"selected";}?>>Wassermann</option>
-				<option value="fisch" <?phpif ($stern1=="fisch"){echo"selected";}?>>Fische</option>
-				<option value="widder" <?phpif ($stern1=="widder"){echo"selected";}?>>Widder</option>
-				<option value="stier" <?phpif ($stern1=="stier"){echo"selected";}?>>Stier</option>
-				<option value="zwilling" <?phpif ($stern1=="zwilling"){echo"selected";}?>>Zwilling</option>
-				<option value="krebs" <?phpif ($stern1=="krebs"){echo"selected";}?>>Krebs</option>
-				<option value="loewe" <?phpif ($stern1=="loewe"){echo"selected";}?>>L&ouml;we</option>
-				<option value="jungfrau" <?phpif ($stern1=="jungfrau"){echo"selected";}?>>Jungfrau</option>
-				<option value="waage" <?phpif ($stern1=="waage"){echo"selected";}?>>Waage</option>
-				<option value="skorpion" <?phpif ($stern1=="skorpion"){echo"selected";}?>>Skorpion</option>
-				<option value="schuetze" <?phpif ($stern1=="schuetze"){echo"selected";}?>>Sch&uuml;tze</option>
+				<option value="steinbock" <?php if ($stern1=="steinbock"){echo"selected";}?>>Steinbock</option>
+				<option value="wassermann" <?php if ($stern1=="wassermann"){echo"selected";}?>>Wassermann</option>
+				<option value="fisch" <?php if ($stern1=="fisch"){echo"selected";}?>>Fische</option>
+				<option value="widder" <?php if ($stern1=="widder"){echo"selected";}?>>Widder</option>
+				<option value="stier" <?php if ($stern1=="stier"){echo"selected";}?>>Stier</option>
+				<option value="zwilling" <?php if ($stern1=="zwilling"){echo"selected";}?>>Zwilling</option>
+				<option value="krebs" <?php if ($stern1=="krebs"){echo"selected";}?>>Krebs</option>
+				<option value="loewe" <?php if ($stern1=="loewe"){echo"selected";}?>>L&ouml;we</option>
+				<option value="jungfrau" <?php if ($stern1=="jungfrau"){echo"selected";}?>>Jungfrau</option>
+				<option value="waage" <?php if ($stern1=="waage"){echo"selected";}?>>Waage</option>
+				<option value="skorpion" <?php if ($stern1=="skorpion"){echo"selected";}?>>Skorpion</option>
+				<option value="schuetze" <?php if ($stern1=="schuetze"){echo"selected";}?>>Sch&uuml;tze</option>
 			</select>
 		</td>
 		<td width="25%">
 			<select name="stern2" id="stern2">
-				<option value="steinbock" <?phpif ($stern2=="steinbock"){echo"selected";}?>>Steinbock</option>
-				<option value="wassermann" <?phpif ($stern2=="wassermann"){echo"selected";}?>>Wassermann</option>
-				<option value="fisch" <?phpif ($stern2=="fisch"){echo"selected";}?>>Fische</option>
-				<option value="widder" <?phpif ($stern2=="widder"){echo"selected";}?>>Widder</option>
-				<option value="stier" <?phpif ($stern2=="stier"){echo"selected";}?>>Stier</option>
-				<option value="zwilling" <?phpif ($stern2=="zwilling"){echo"selected";}?>>Zwilling</option>
-				<option value="krebs" <?phpif ($stern2=="krebs"){echo"selected";}?>>Krebs</option>
-				<option value="loewe" <?phpif ($stern2=="loewe"){echo"selected";}?>>L&ouml;we</option>
-				<option value="jungfrau" <?phpif ($stern2=="jungfrau"){echo"selected";}?>>Jungfrau</option>
-				<option value="waage" <?phpif ($stern2=="waage"){echo"selected";}?>>Waage</option>
-				<option value="skorpion" <?phpif ($stern2=="skorpion"){echo"selected";}?>>Skorpion</option>
-				<option value="schuetze" <?phpif ($stern2=="schuetze"){echo"selected";}?>>Sch&uuml;tze</option>
+				<option value="steinbock" <?php if ($stern2=="steinbock"){echo"selected";}?>>Steinbock</option>
+				<option value="wassermann" <?php if ($stern2=="wassermann"){echo"selected";}?>>Wassermann</option>
+				<option value="fisch" <?php if ($stern2=="fisch"){echo"selected";}?>>Fische</option>
+				<option value="widder" <?php if ($stern2=="widder"){echo"selected";}?>>Widder</option>
+				<option value="stier" <?php if ($stern2=="stier"){echo"selected";}?>>Stier</option>
+				<option value="zwilling" <?php if ($stern2=="zwilling"){echo"selected";}?>>Zwilling</option>
+				<option value="krebs" <?php if ($stern2=="krebs"){echo"selected";}?>>Krebs</option>
+				<option value="loewe" <?php if ($stern2=="loewe"){echo"selected";}?>>L&ouml;we</option>
+				<option value="jungfrau" <?php if ($stern2=="jungfrau"){echo"selected";}?>>Jungfrau</option>
+				<option value="waage" <?php if ($stern2=="waage"){echo"selected";}?>>Waage</option>
+				<option value="skorpion" <?php if ($stern2=="skorpion"){echo"selected";}?>>Skorpion</option>
+				<option value="schuetze" <?php if ($stern2=="schuetze"){echo"selected";}?>>Sch&uuml;tze</option>
 			</select>
 		</td>
 		<td width="25%">

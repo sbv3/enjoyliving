@@ -33,7 +33,7 @@ echo "$show->type_1$show->text$show->type_2";
               </tr>
               <tr> 
                 <td width="150" colspan="2" bgcolor="#B6BDF1"> <font color="#FFFFFF"> 
-                  <?php$datum = date("d.m.Y, H:i");
+                  <?php $datum = date("d.m.Y, H:i");
 			 	echo "&nbsp;$datum"; ?>
                   </font> </td>
                 <td width="5" bgcolor="#FFFFFF" background="/well/img/design/weilx.gif">&nbsp;</td>
@@ -127,8 +127,8 @@ while ($show1=mysql_fetch_object($result1))
                       <td valign="middle" width="15" height="19" bgcolor="#B6BDF1"> 
                         <div align="right"><img src="/well/img/design/butt.gif" width="10" height="5"></div>
                       </td>
-                      <td valign="middle" height="19" width="130" bgcolor="#B6BDF1"><b><a href="<?phpecho "$show1->link";?>" class="variante">&nbsp; 
-                        <?phpecho "$show1->titel";?>
+                      <td valign="middle" height="19" width="130" bgcolor="#B6BDF1"><b><a href="<?php echo "$show1->link";?>" class="variante">&nbsp; 
+                        <?php echo "$show1->titel";?>
                         </a> </b></td>
                     </tr>
                     <tr valign="top"> 
@@ -166,7 +166,7 @@ while ($show=mysql_fetch_object($result))
                     </tr>
                     <tr valign="top"> 
                       <td colspan="2"> 
-                        <?php}?>
+                        <?php }?>
                         <table cellspacing=0 cellpadding=0 width="100%" border=0>
                           <tbody> 
                           <tr> 
@@ -259,7 +259,7 @@ while ($show=mysql_fetch_object($result))
                           <tr> 
                             <td> 
                               <div align="center"> 
-                                <?phpecho "$show->url";?>
+                                <?php echo "$show->url";?>
                               </div>
                             </td>
                           </tr>
@@ -268,7 +268,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td> 
-                              <?php}?>
+                              <?php }?>
                             </td>
                           </tr>
                         </table>
@@ -410,7 +410,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td valign="top" height="19" colspan="3"> 
-                              <?phpif (empty($show->img_s))
+                              <?php if (empty($show->img_s))
 				{
 				}
 				else
@@ -422,7 +422,7 @@ while ($show=mysql_fetch_object($result))
                     </tr>
                     </table>";
 				}?>
-                              <?phpif ($show->extra=="3")
+                              <?php if ($show->extra=="3")
 							  {
 							  $text="$show->text";
 							  }
@@ -455,7 +455,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td colspan="3"> 
-                              <?php}?>
+                              <?php }?>
                             </td>
                           </tr>
                           <tr> 
@@ -513,7 +513,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td valign="top" height="19" colspan="3"> 
-                              <?phpif (empty($show->img_s))
+                              <?php if (empty($show->img_s))
 				{
 				}
 				else
@@ -525,7 +525,7 @@ while ($show=mysql_fetch_object($result))
                     </tr>
                                       </table>";
 				}?>
-                              <?phpif ($show->extra=="3")
+                              <?php if ($show->extra=="3")
 							  {
 							  $text="$show->text";
 							  }
@@ -558,7 +558,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td colspan="3"> 
-                              <?php}?>
+                              <?php }?>
                             </td>
                           </tr>
                           <tr> 
@@ -616,7 +616,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td valign="top" height="19" colspan="3"> 
-                              <?phpif (empty($show->img_s))
+                              <?php if (empty($show->img_s))
 				{
 				}
 				else
@@ -628,7 +628,7 @@ while ($show=mysql_fetch_object($result))
                     </tr>
                     </table>";
 				}?>
-                              <?phpif ($show->extra=="3")
+                              <?php if ($show->extra=="3")
 							  {
 							  $text="$show->text";
 							  }
@@ -661,7 +661,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td colspan="3"> 
-                              <?php}?>
+                              <?php }?>
                             </td>
                           </tr>
                           <tr> 
@@ -725,7 +725,7 @@ while ($show=mysql_fetch_object($result))
                                       </tr>
                                       <tr> 
                                         <td> 
-                                          <?phpif (empty($show->img_ss))
+                                          <?php if (empty($show->img_ss))
 				{
 				}
 				else
@@ -737,7 +737,7 @@ while ($show=mysql_fetch_object($result))
                     </tr>
                                       </table>";
 				}?>
-                                          <?phpif ($show->extra=="3")
+                                          <?php if ($show->extra=="3")
 							  {
 							  $text="$show->text";
 							  }
@@ -803,7 +803,7 @@ while ($show=mysql_fetch_object($result))
                                       </tr>
                                       <tr> 
                                         <td> 
-                                          <?php}?>
+                                          <?php }?>
                                         </td>
                                       </tr>
                                     </table>
@@ -826,7 +826,7 @@ while ($show=mysql_fetch_object($result))
                                       </tr>
                                       <tr> 
                                         <td> 
-                                          <?phpif (empty($show->img_ss))
+                                          <?php if (empty($show->img_ss))
 				{
 				}
 				else
@@ -837,7 +837,7 @@ while ($show=mysql_fetch_object($result))
                                          </tr>
                                       </table>";
 				}?>
-                                          <?phpif ($show->extra=="3")
+                                          <?php if ($show->extra=="3")
 							  {
 							  $text="$show->text";
 							  }
@@ -903,7 +903,7 @@ while ($show=mysql_fetch_object($result))
                                       </tr>
                                       <tr> 
                                         <td> 
-                                          <?php}?>
+                                          <?php }?>
                                         </td>
                                       </tr>
                                     </table>
@@ -983,7 +983,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td colspan="3"> 
-                              <?phpif (empty($show->img_s))
+                              <?php if (empty($show->img_s))
 				{
 				}
 				else
@@ -1006,7 +1006,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td colspan="3"> 
-                              <?php}?>
+                              <?php }?>
                             </td>
                           </tr>
                           <tr> 
@@ -1070,7 +1070,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td colspan="3"> 
-                              <?phpif (empty($show->img_s))
+                              <?php if (empty($show->img_s))
 				{
 				}
 				else
@@ -1093,7 +1093,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                           <tr> 
                             <td colspan="3"> 
-                              <?php}?>
+                              <?php }?>
                             </td>
                           </tr>
                           <tr> 
@@ -1170,7 +1170,7 @@ while ($show=mysql_fetch_object($result))
                                   <td valign="top" width="5">&nbsp;</td>
                                   <td valign="top" width="138"> 
                                     <div align="center"><b> 
-                                      <?phpecho "$show->topic";?>
+                                      <?php echo "$show->topic";?>
                                       </b></div>
                                   </td>
                                   <td valign="top" width="5">&nbsp;</td>
@@ -1250,7 +1250,7 @@ $id1="$showaa->id";
 									
 									}
 									?>
-									<a href='/well/forum/forum_topic.php?f=<?phpecho "$show->forum_channel&id=$id1";?>'><img src='/well/img/design/go_w2.gif' border='0' width="10" height="15"> 
+									<a href='/well/forum/forum_topic.php?f=<?php echo "$show->forum_channel&id=$id1";?>'><img src='/well/img/design/go_w2.gif' border='0' width="10" height="15"> 
                                       weiter</a></div>
                                   </td>
                                   <td valign="top" width="5">&nbsp;</td>
@@ -1260,7 +1260,7 @@ $id1="$showaa->id";
                           </tr>
                         </table>
                         <br>
-                        <?php}?>
+                        <?php }?>
                         <?php
 $dbtable= "codetemplate";
 mysql_connect("$dbhost","$dbuser","$dbpassword") or die ("Could not connect to the server...");
@@ -1277,7 +1277,7 @@ while ($show=mysql_fetch_object($result))
                                   <td height="18" colspan="3"> 
                                     <div align="center"><b><font color="#FF0000"> 
                                       <font color="#010347">
-                                      <?phpecho "$show->titel";?>
+                                      <?php echo "$show->titel";?>
                                       </font></font></b></div>
                                   </td>
                                 </tr>
@@ -1293,22 +1293,22 @@ while ($show=mysql_fetch_object($result))
                                     </table>
                                   </td>
                                 </tr>
-                                <?phpif (empty($show->img)){} else{?>
+                                <?php if (empty($show->img)){} else{?>
                                 <tr bgcolor="#F4F7FC"> 
                                   <td valign="top" width="5">&nbsp; </td>
                                   <td valign="top" width="138"> 
                                     <div align="center"> 
-                                      <?phpecho "<img src='$show->img'>";?>
+                                      <?php echo "<img src='$show->img'>";?>
                                     </div>
                                   </td>
                                   <td valign="top" width="5">&nbsp;</td>
                                 </tr>
-                                <?php}?>
+                                <?php }?>
                                 <tr bgcolor="#F4F7FC"> 
                                   <td valign="top" width="5">&nbsp;</td>
                                   <td valign="top" width="138"> 
                                     <div align="center"> 
-                                      <?phpecho "<a href='$show->url'>$show->text</a>";?>
+                                      <?php echo "<a href='$show->url'>$show->text</a>";?>
                                     </div>
                                   </td>
                                   <td valign="top" width="5">&nbsp;</td>
@@ -1318,7 +1318,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                         </table>
                         <br>
-                        <?php}?>
+                        <?php }?>
                         <?php
 $dbtable= "codetemplate";
 mysql_connect("$dbhost","$dbuser","$dbpassword") or die ("Could not connect to the server...");
@@ -1335,7 +1335,7 @@ while ($show=mysql_fetch_object($result))
                                   <td height="18" colspan="3"> 
                                     <div align="center"><b><font color="#FF0000"> 
                                       <font color="#010347"> 
-                                      <?phpecho "$show->titel";?>
+                                      <?php echo "$show->titel";?>
                                       </font></font></b></div>
                                   </td>
                                 </tr>
@@ -1351,22 +1351,22 @@ while ($show=mysql_fetch_object($result))
                                     </table>
                                   </td>
                                 </tr>
-                                <?phpif (empty($show->img)){} else{?>
+                                <?php if (empty($show->img)){} else{?>
                                 <tr bgcolor="#F4F7FC"> 
                                   <td valign="top" width="5">&nbsp; </td>
                                   <td valign="top" width="138"> 
                                     <div align="center"> 
-                                      <?phpecho "<img src='$show->img'>";?>
+                                      <?php echo "<img src='$show->img'>";?>
                                     </div>
                                   </td>
                                   <td valign="top" width="5">&nbsp;</td>
                                 </tr>
-                                <?php}?>
+                                <?php }?>
                                 <tr bgcolor="#F4F7FC"> 
                                   <td valign="top" width="5">&nbsp;</td>
                                   <td valign="top" width="138"> 
                                     <div align="center"> 
-                                      <?phpecho "<a href='$show->url'>$show->text</a>";?>
+                                      <?php echo "<a href='$show->url'>$show->text</a>";?>
                                     </div>
                                   </td>
                                   <td valign="top" width="5">&nbsp;</td>
@@ -1376,7 +1376,7 @@ while ($show=mysql_fetch_object($result))
                           </tr>
                         </table>
                         <br>
-                        <?php}?>
+                        <?php }?>
                         <?php
 $dbtable= "ads";
 mysql_connect("$dbhost","$dbuser","$dbpassword") or die ("Could not connect to the server...");
@@ -1486,8 +1486,8 @@ echo "<a href='$show->url'>$show->titel</a> &#149; ";
             </table>
           </td>
         </tr>
-        <?phpif (empty($show->img)){} else{?>
-        <?php}?>
+        <?php if (empty($show->img)){} else{?>
+        <?php }?>
       </table>
     </td>
   </tr>

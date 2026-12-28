@@ -111,10 +111,10 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
     			</select>
     		<span class="feldrahmen_normal">
     		<input type="hidden" name="task" value="save">
-    		<input type="hidden" name="urlid"       value="<?phpecho "$ergebnis->id";?>">
-    		<input type="hidden" name="f_googleurl" value="<?phpecho "$ergebnis->googleurl";?>">
+    		<input type="hidden" name="urlid"       value="<?php echo "$ergebnis->id";?>">
+    		<input type="hidden" name="f_googleurl" value="<?php echo "$ergebnis->googleurl";?>">
     		</span></td>
-    	<td type="text"bgcolor="#FFFFFF" height="40"> <a href="upd_googleurl.php?task=del&id=<?phpecho"$ergebnis->id";?>">
+    	<td type="text"bgcolor="#FFFFFF" height="40"> <a href="upd_googleurl.php?task=del&id=<?php echo"$ergebnis->id";?>">
     		<input type="button" value="Delete">
     	</a>
     	<td type="text" bgcolor="#FFFFFF" height="40"><span class="feldrahmen_normal">
