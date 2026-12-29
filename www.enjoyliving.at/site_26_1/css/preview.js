@@ -24,6 +24,12 @@
 		link.setAttribute("href", previewHref(link.getAttribute("href")));
 	});
 
+	document.querySelectorAll(".el-main a.teasertext").forEach(function (link) {
+		if (link.textContent.replace(/\s+/g, " ").trim().indexOf("Artikel lesen") !== -1) {
+			link.classList.add("el-readmore");
+		}
+	});
+
 	var paragraphs = document.querySelectorAll(".el-main .content_v1 p");
 	for (var i = 0; i < paragraphs.length; i++) {
 		var paragraph = paragraphs[i];
