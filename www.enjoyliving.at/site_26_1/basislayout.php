@@ -87,6 +87,23 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 			<a class="el-button" href="<?php echo htmlspecialchars($newsletter_href, ENT_QUOTES, 'UTF-8'); ?>">Newsletter</a>
 		</div>
 	</header>
+	<?php
+	if ($menu_id != $home_menu_id && $menu_id != 0 && isset($parent_channel_id) && $parent_channel_id !== null) {
+		$rubriken = menu_select($parent_channel_id, 'down', '1', '1', '1', '1');
+		if (!is_array($rubriken) || !isset($rubriken['id'])) {
+			$rubriken = array('id'=>array(), 'description'=>array(), 'googleurl'=>array(), 'level_down'=>array());
+		}
+		if (count($rubriken['id']) > 0) {
+			echo '<nav class="menubar_submenu el-subnav" aria-label="Rubriken">';
+			$subcount = 0;
+			while ($subcount < count($rubriken['id']) && isset($rubriken['googleurl'][$subcount], $rubriken['description'][$subcount])) {
+				echo '<a class="submenu" href="' . htmlspecialchars(el_preview_href($rubriken['googleurl'][$subcount]), ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($rubriken['description'][$subcount], ENT_QUOTES, 'UTF-8') . '</a>';
+				$subcount++;
+			}
+			echo '</nav>';
+		}
+	}
+	?>
 
 	<div class="basislayout_whereami_container el-breadcrumbs">
 		<?php echo el_preview_breadcrumbs($menu_id, $home_menu_id); ?>

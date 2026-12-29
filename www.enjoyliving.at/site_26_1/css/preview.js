@@ -24,9 +24,16 @@
 		link.setAttribute("href", previewHref(link.getAttribute("href")));
 	});
 
-	var body = document.querySelector(".el-main .artikeltext, .el-main .content_v1_elements p, .el-main .content_v1 p");
-	if (body && body.textContent.trim().length > 40) {
-		body.classList.add("el-dropcap");
+	var paragraphs = document.querySelectorAll(".el-main .content_v1 p");
+	for (var i = 0; i < paragraphs.length; i++) {
+		var paragraph = paragraphs[i];
+		var text = paragraph.textContent.trim();
+		var strong = paragraph.querySelector("strong");
+		var headingLike = text.length < 90 || (strong && strong.textContent.trim().length >= text.length * 0.7);
+		if (!headingLike && text.length > 40) {
+			paragraph.classList.add("el-dropcap");
+			break;
+		}
 	}
 
 	document.querySelectorAll(".el-preview form").forEach(function (form) {
