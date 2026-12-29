@@ -1,5 +1,5 @@
 <div>
-<?
+<?php
 
 //Identifikation von robots
 if (isset($_SERVER['HTTP_USER_AGENT'])){ $user_agent = ($_SERVER['HTTP_USER_AGENT']); } else { $b4yc_user_agent = ""; }
@@ -20,8 +20,8 @@ if (checkBot($user_agent)) {} else {
 	and kampagnen_element.element_id='$kampagne_element_id'
 	and kampagnen.id=kampagnen_code.kampagnen_id
 	and kampagnen_code.id=kampagnen_element.kampagnen_code_id
-	and (now() > startdate or enddate ='0000-00-00')
-	and (now() < enddate or enddate ='0000-00-00')") or die ("Kampagnen Query".mysql_error());
+	and (now() > startdate or enddate <'1902-01-01')
+	and (now() < enddate or enddate <'1902-01-01')") or die ("Kampagnen Query".mysql_error());
 	$kampagnen_element_row_num=mysql_num_rows($kampagnen_element_query);
 	
 		$kampagnen_element_text=mysql_fetch_row($kampagnen_element_query);

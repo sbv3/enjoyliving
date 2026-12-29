@@ -1,4 +1,4 @@
-<? 
+<?php 
 if($google_ad_client!="" and $google_ad_channel!=""){
 	
 	$URL1 = $_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];?>
@@ -6,11 +6,11 @@ if($google_ad_client!="" and $google_ad_channel!=""){
 	<!-- contentempfehlungEL -->
 	<ins class="adsbygoogle"
 		 style="display:block"
-		 data-ad-client="<? echo $google_ad_client; ?>"
-		 data-ad-slot="<? echo $google_ad_contentempfehlung; ?>"
+		 data-ad-client="<?php echo $google_ad_client; ?>"
+		 data-ad-slot="<?php echo $google_ad_contentempfehlung; ?>"
 		 data-ad-format="autorelaxed"></ins>
 	<script>
 	(adsbygoogle = window.adsbygoogle || []).push({});
 	</script>		
 	
-<? }?>
+<?php }?>

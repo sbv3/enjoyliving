@@ -1,6 +1,25 @@
-<?
+<?php
 session_start();
+if (!function_exists('get_magic_quotes_gpc')) { function get_magic_quotes_gpc() { return false; } }
 
+
+if (! isset($PXM_REG_GLOB)) {
+
+  $PXM_REG_GLOB = 1;
+
+  if (! ini_get('register_globals')) {
+    foreach (array_merge($_GET, $_POST) as $key => $val) {
+      global $$key;
+      $$key = (get_magic_quotes_gpc()) ? $val : addslashes($val);
+    }
+  }
+/*  if (! get_magic_quotes_gpc()) {
+    foreach ($_POST as $key => $val) $_POST[$key] = addslashes($val);
+    foreach ($_GET as $key => $val)  $_GET[$key]  = addslashes($val);
+  }*/
+}
+
+//echo "9";
 if(!$_SESSION['user']){
 	if(test_login($user,$password,$site_id)!="true")
 	{
@@ -8,26 +27,27 @@ if(!$_SESSION['user']){
 		exit;
 	}
 }
+else {$user=$_SESSION['user'];}
 
 if($_SESSION['autoupdate']){
-	?><script>user_config_autoupdate=<? echo $_SESSION['autoupdate'];?></script>
-<? }else{
+	?><script>user_config_autoupdate=<?php echo $_SESSION['autoupdate'];?>;</script>
+<?php }else{
 	$user_autoupdate_q=mysql_query("select auto_update_menu_hierarchy from user_users where username='$user'");
 	$user_autoupdate_r=mysql_fetch_assoc($user_autoupdate_q);
-	$_SESSION['autoupdate']=$user_autoupdate_r[auto_update_menu_hierarchy];
-	?><script>user_config_autoupdate=<? echo $_SESSION['autoupdate'];?></script>
-<?	}
+	$_SESSION['autoupdate']=$user_autoupdate_r['auto_update_menu_hierarchy'];
+	?><script>user_config_autoupdate=<?php echo $_SESSION['autoupdate'];?>;</script>
+<?php	}
 ?>
-<?
+<?php
 function test_right($logged_user,$request){
 	$site_id=$_SESSION['site_id'];
-	if(!$password){$logged_password=$_SESSION['password'];} else{$logged_password=$password;}
+	
 	$users_rights=mysql_query("
 	select user_users.username, user_groups.description, user_rights.description
 	from user_rights, user_groups_x_rights, user_groups, user_users_x_groups, user_users,user_sites_x_groups
 	where user_rights.description ='$request'
 	and user_users.username='$logged_user'
-	and user_users.password='$logged_password'
+
 	and user_sites_x_groups.sites_id=$site_id
 	and user_rights.id=user_groups_x_rights.rights_id
 	and user_groups_x_rights.groups_id=user_groups.id
@@ -40,30 +60,30 @@ function test_right($logged_user,$request){
 	else {$result = "false";}
 return $result;}
 ?>
-<?
+<?php
 function find_master_user_id($menu_id){
 	$master_user_query=mysql_query("select master_user_id from menu where id='$menu_id'") or die ("master_user_id failed");
 	$result=mysql_fetch_assoc($master_user_query);
-	$result=$result[master_user_id];
-	if($result===NULL or $result==""){$result=$_SESSION[user_id];}
+	$result=$result['master_user_id'];
+	if($result===NULL or $result==""){$result=$_SESSION['user_id'];}
 	return $result;
 	}
 ?>
-<?
+<?php
 function find_master_site_id($menu_id){
 	$master_user_query=mysql_query("select master_site_id from menu where id='$menu_id'") or die ("master_site_id failed");
 	$result=mysql_fetch_assoc($master_user_query);
-	$result=$result[master_site_id];
+	$result=$result['master_site_id'];
 	return $result;
 	}
 ?>
-<?
+<?php
 function empty_caches()
 {
 	mysql_query("TRUNCATE 'menu_select_cache';");
 }
 ?>
-<? //diese Funktion updated die Felder "Pfad" und "Level" in der Tabelle Menu_hierarchy
+<?php //diese Funktion updated die Felder "Pfad" und "Level" in der Tabelle Menu_hierarchy
 function rebuild_hierarchy_paths(){
 	global $site_id;
 	mysql_query("SET @@SESSION.max_sp_recursion_depth=25;");
@@ -72,22 +92,22 @@ function rebuild_hierarchy_paths(){
 	//empty_caches();
 }
 ?>
-<? ///die Funktion NewMenu legt einen neuen Menüpunkt, inkl. Google-URL. Es werden doppelte Google-URLs vermieden. Benötigt werden Menü-hierarchy, sort, parent_id, description,display (0/1), active (Y/N),startdatum, enddatum und seitentyp. Die Funktion ruft danach die Element-Anlage auf.
+<?php ///die Funktion NewMenu legt einen neuen MenÃ¼punkt, inkl. Google-URL. Es werden doppelte Google-URLs vermieden. BenÃ¶tigt werden MenÃ¼-hierarchy, sort, parent_id, description,display (0/1), active (Y/N),startdatum, enddatum und seitentyp. Die Funktion ruft danach die Element-Anlage auf.
 
 function newmenu($menu_ordering2,$parent_id,$titel2,$display,$active,$active_startdate,$active_enddate,$seitentyp,$search_type) {
 	global $site_id;
 	$titel3=GetSQLValueString($titel2,"text");
 	$datum_heute = date("Y-m-d H:i");
-	mysql_query("INSERT INTO menu (description,metatag_title,up_date,pagetype,search_type,master_site_id,master_user_id) VALUES ($titel3,$titel3,'$datum_heute','$seitentyp','$search_type','$site_id','$_SESSION[user_id]')")or die("xxx1".mysql_error());
+	mysql_query("INSERT INTO menu (description,metatag_title,up_date,pagetype,search_type,master_site_id,master_user_id) VALUES ($titel3,$titel3,'$datum_heute','$seitentyp','$search_type','$site_id','{$_SESSION['user_id']}')")or die("xxx1".mysql_error());
 	$menuid_q=mysql_query("select last_insert_id() as menuid");
 	$menuid_r=mysql_fetch_assoc($menuid_q);
-	$menuid=$menuid_r[menuid];
+	$menuid=$menuid_r['menuid'];
 	
 	mysql_query("insert into menu_hierarchy (menu_id,parent_id,site_id,sort,display,active_startdate,active_enddate,active) values ('$menuid','$parent_id','$site_id','$menu_ordering2','$display','$active_startdate','$active_enddate','$active')") or die("yyy");
 	
 	$menuid_hier_q=mysql_query("select last_insert_id() as menuid_hier");
 	$menuid_hier_r=mysql_fetch_assoc($menuid_hier_q);
-	$menuid_hier=$menuid_hier_r[menuid_hier];
+	$menuid_hier=$menuid_hier_r['menuid_hier'];
 	
 	//absolute_sort,is_menu_hierarchy,is_active_hierarchy,pfad,level
 	$rebuild_paths_sort_q1=mysql_query("SELECT absolute_sort FROM menu_hierarchy WHERE parent_id='$parent_id' and site_id='$site_id' AND sort>'$menu_ordering2' ORDER BY sort asc LIMIT 1");
@@ -96,31 +116,31 @@ function newmenu($menu_ordering2,$parent_id,$titel2,$display,$active,$active_sta
 		$rebuild_paths_sort_q2=mysql_query("select max(absolute_sort) as absolute_sort from menu_hierarchy,(SELECT menu_id FROM menu_hierarchy WHERE parent_id='$parent_id' and site_id='$site_id' AND sort<'$menu_ordering2' ORDER BY sort desc limit 1) as limiter where limiter.menu_id = menu_hierarchy.parent_id and site_id=$site_id");
 		$rebuild_paths_sort_r=mysql_fetch_assoc($rebuild_paths_sort_q2);
 
-		if($rebuild_paths_sort_r[absolute_sort] == NULL)
+		if($rebuild_paths_sort_r['absolute_sort'] == NULL)
 		{
 			$rebuild_paths_sort_q3=mysql_query("SELECT absolute_sort FROM menu_hierarchy WHERE parent_id='$parent_id' and site_id='$site_id' order by absolute_sort desc limit 1");
 			$rebuild_paths_sort_r=mysql_fetch_assoc($rebuild_paths_sort_q3);
-			$rebuild_paths_absolute_sort=$rebuild_paths_sort_r[absolute_sort]+1;
+			$rebuild_paths_absolute_sort=$rebuild_paths_sort_r['absolute_sort']+1;
 		}
 		else
 		{
-			$rebuild_paths_absolute_sort=$rebuild_paths_sort_r[absolute_sort]+1;
+			$rebuild_paths_absolute_sort=$rebuild_paths_sort_r['absolute_sort']+1;
 		}
 	}
 	else
 	{
 		$rebuild_paths_sort_r=mysql_fetch_assoc($rebuild_paths_sort_q1);
-		$rebuild_paths_absolute_sort=$rebuild_paths_sort_r[absolute_sort];
+		$rebuild_paths_absolute_sort=$rebuild_paths_sort_r['absolute_sort'];
 	}
 
 	$rebuild_paths_q=mysql_query("SELECT is_menu_hierarchy, is_active_hierarchy, pfad, level FROM menu_hierarchy WHERE menu_id='$parent_id' and site_id='$site_id' LIMIT 1");
 	$rebuild_paths_r=mysql_fetch_assoc($rebuild_paths_q);
 	
 	$rebuild_paths_id=$menuid_hier;
-	if($rebuild_paths_r[is_menu_hierarchy]==1 and $display==1){$rebuild_paths_is_menu_hierarchy=1;}else{$rebuild_paths_is_menu_hierarchy=0;}
-	if($rebuild_paths_r[is_active_hierarchy]==1 and $active=="A"){$rebuild_paths_is_active_hierarchy=1;}else{$rebuild_paths_is_active_hierarchy=0;}
-	$rebuild_paths_pfad=$rebuild_paths_r[pfad]."/".$menuid;
-	$rebuild_paths_level=$rebuild_paths_r[level]+1;
+	if($rebuild_paths_r['is_menu_hierarchy']==1 and $display==1){$rebuild_paths_is_menu_hierarchy=1;}else{$rebuild_paths_is_menu_hierarchy=0;}
+	if($rebuild_paths_r['is_active_hierarchy']==1 and $active=="A"){$rebuild_paths_is_active_hierarchy=1;}else{$rebuild_paths_is_active_hierarchy=0;}
+	$rebuild_paths_pfad=$rebuild_paths_r['pfad']."/".$menuid;
+	$rebuild_paths_level=$rebuild_paths_r['level']+1;
 		
 	mysql_query("update menu_hierarchy set absolute_sort=absolute_sort+1 where absolute_sort >= $rebuild_paths_absolute_sort");
 	mysql_query("update menu_hierarchy set 
@@ -143,7 +163,7 @@ function newmenu($menu_ordering2,$parent_id,$titel2,$display,$active,$active_sta
 	}
 	return;} //ende funktion
 ?>
-<?
+<?php
 function create_googleurl($titel_neu,$menuid)
 {
 	global $testpfad;
@@ -182,23 +202,23 @@ function create_googleurl($titel_neu,$menuid)
 	$final_url_sql=GetSQLValueString($final_url,"text");
 	mysql_query("insert into googleurl (menu_id, googleurl, appendix_counter, site_id) values ('$menuid',$final_url_sql,$appendix_counter,$site_id)") or die (mysql_error());}
 ?>
-<?
+<?php
 function update_googleurl($menuid)//Funktion zum aktualisieren einer Googleurl + allen anderen darunter in der Hierarchie.
 {
 	$upd_siblings_arr=menu_select($menuid,"down",99,'','','');
-	if(count($upd_siblings_arr[id])==0){return;}
+	if(count($upd_siblings_arr['id'])==0){return;}
 	$i=0;
 	do{
 		create_googleurl($upd_siblings_arr['description'][$i],$upd_siblings_arr['id'][$i]);
 		$i=$i+1;
 	} while ($i<count($upd_siblings_arr['id']));}
 ?>
-<? ///new_element erstellt ein neues element und auch die entsprechenden element_content einträge (text, image und code). Benötigt werden nur die menu_id, die element_layout_id, und die sort_order.
+<?php ///new_element erstellt ein neues element und auch die entsprechenden element_content eintrÃ¤ge (text, image und code). BenÃ¶tigt werden nur die menu_id, die element_layout_id, und die sort_order.
 function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NULL){
 	global $site_id;
 	$site_specific_q = mysql_query("SELECT site_specific FROM element_layout WHERE id='$f_element_layout_id'")or die("stop");
 	$site_specific_r=mysql_fetch_assoc($site_specific_q);
-	if($site_specific_r[site_specific]==1 or $site_specific)
+	if($site_specific_r['site_specific']==1 or $site_specific)
 	{mysql_query("INSERT INTO element (menu_id,element_layout_id, sort,site_id) VALUES ('$f_menu_id','$f_element_layout_id','$f_sort','$site_id')")or die("xxx2");}
 	else 
 	{mysql_query("INSERT INTO element (menu_id,element_layout_id, sort) VALUES ('$f_menu_id','$f_element_layout_id','$f_sort')")or die("xxx");}
@@ -212,8 +232,8 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 		$result2 = mysql_query("SELECT * FROM element_layout WHERE id='$f_element_layout_id'")or die("stop");
 		while ($show2=mysql_fetch_object($result2))
 		{
-			//schleife für text
-			### wenn text=0 dann nichts tun, sonst schleife durchlaufen, dabei sort immer um +10 erhöhen und damit die pagetype_default_style_tag_text abfragen (sort und element_layout_id) und danach in die element_content_text eintragen
+			//schleife fÃ¼r text
+			### wenn text=0 dann nichts tun, sonst schleife durchlaufen, dabei sort immer um +10 erhÃ¶hen und damit die pagetype_default_style_tag_text abfragen (sort und element_layout_id) und danach in die element_content_text eintragen
 			if ($show2->nr_content_text!="0")
 			{$sortx=0;$count="";
 				for($count = 1; $count <= $show2->nr_content_text; $count++)
@@ -225,7 +245,7 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 					mysql_query("INSERT INTO element_content_text(element_id,editor,style_tag, sort) VALUES ('$show1->id','$editor','$default_style_tag','$sortx')")or die("xxx3");	
 				} // ende for
 			} // ende if text !=0
-			//schleife für code
+			//schleife fÃ¼r code
 			if ($show2->nr_content_code!="0")
 			{$sortx=0;$count="";
 				for($count = 1; $count <= $show2->nr_content_code; $count++)
@@ -237,7 +257,7 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 					mysql_query("INSERT INTO element_content_code(element_id,url,admin_url, sort) VALUES ('$show1->id','$urlxxx','$admin_urlxxx','$sortx')")or die("xxx4");	
 				} // ende for
 			} // ende if code !=0
-			//schleife für img
+			//schleife fÃ¼r img
 			if ($show2->nr_content_img!="0")
 			{$sortx=0;$count="";
 				for($count = 1; $count <= $show2->nr_content_img; $count++)
@@ -255,11 +275,11 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 	} // end result 1
 	return($show1->id);} //ende Funktion
 ?>
-<?
+<?php
 function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$auto_manual,$skipped,$duplicate)
 { ?>
-	<div id="config_box_<? echo $elem_id;?>" style="position: relative; top: 0;	left: 0; width: 620px; background-color: #ffffff;">
-		<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+	<div id="config_box_<?php echo $elem_id;?>" style="position: relative; top: 0;	left: 0; width: 620px; background-color: #ffffff;">
+		<script language="JavaScript" type="text/javascript" charset="UTF-8">
 	
 		function update_setup(element_text_id, value)
 		{
@@ -276,12 +296,12 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			if(element_nr==1 && value==0){$("#img_pos_"+elem_id).hide();}//Bildsetting deaktivieren
 			if(element_nr==1 && value==1){$("#img_pos_"+elem_id).show();}//Bildsetting deaktivieren
 			
-			//img_pos_sel NICHT auf "unter Text" lassen wenn kein Bild angezeigt wird. ACHTUNG: wird nicht gespeichert, sondern hart gecoded! Das ist deshalb so, weil bei späterer Änderung wieder das alte Setting aktiv sein soll.
+			//img_pos_sel NICHT auf "unter Text" lassen wenn kein Bild angezeigt wird. ACHTUNG: wird nicht gespeichert, sondern hart gecoded! Das ist deshalb so, weil bei spÃ¤terer Ã„nderung wieder das alte Setting aktiv sein soll.
 			if(typeof option_selected=="undefined"){option_selected=new Array();}
 			if(typeof option_selected[elem_id]=="undefined"){option_selected[elem_id]=$("#img_pos_sel_"+elem_id).val();}
 			if(element_nr==1 && value==0 && option_selected[elem_id]==3){option_selected[elem_id]=2;update_setup(img_pos_elem_text_id, option_selected[elem_id]);}
 			
-			//Wenn "unter Text" ausgewählt ist, werden die truncate Elemente ausgeblendet
+			//Wenn "unter Text" ausgewÃ¤hlt ist, werden die truncate Elemente ausgeblendet
 			if(element_nr==3 && value==0){$("#truncate_"+elem_id).hide();}//Kurztext -> Truncating deaktivieren
 			if(element_nr==3 && value==1){$("#truncate_"+elem_id).show();}//Kurztext -> Truncating deaktivieren
 		}
@@ -372,7 +392,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			if(option_selected[elem_id]==3 || option_selected[elem_id]==6)
 			{
 				$('#elementsetup_'+elem_id+"_2").attr('checked',true).attr("disabled", false);//Bild soll gezeigt werden
-				$('#elementsetup_'+elem_id+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read wird nicht ermöglicht
+				$('#elementsetup_'+elem_id+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read wird nicht ermÃ¶glicht
 				$('#elementsetup_'+elem_id+"_4").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Kurztext auch nicht
 				$('#elementsetup_'+elem_id+"_5").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Parent auch nicht
 			}
@@ -386,7 +406,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		}
 		
 		</script>
-		<?
+		<?php
 		global $site_id,$scope;
 		if($scope=="seitencontent"){$query_addon="where scope='seitencontent'";}
 		if($scope=="main" or $scope=="subcontent"){$query_addon="where scope='main'";}
@@ -398,7 +418,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		$menu_teaser_config_sort_methods_q=mysql_query("select * from menu_teaser_config_sort_methods order by sort");
 		$menu_teaser_config_layout_q=mysql_query("select * from menu_teaser_config_layout $query_addon order by sort");
 		
-		//Es muss noch die Möglichkeit geschaffen werden, das Format im Fall von gesharten Seiten mit Teaser-Element anzupassen...
+		//Es muss noch die MÃ¶glichkeit geschaffen werden, das Format im Fall von gesharten Seiten mit Teaser-Element anzupassen...
 		//select element_content_text.* from menu_hierarchy, element, element_content_text
 		//where menu_hierarchy.site_id=5
 		//and element_layout_id=51 
@@ -408,15 +428,15 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		//rowsetup
 		$teaser_rowsetup_q=mysql_query("select * from menu_teaser_config_rowsetup where id=$teaser_setup[1] order by sort") or die ("rowsetup".mysql_error());
 		$teaser_rowsetup_r=mysql_fetch_assoc($teaser_rowsetup_q);
-		$teaser_rowsetup_id=$teaser_rowsetup_r[id];
+		$teaser_rowsetup_id=$teaser_rowsetup_r['id'];
 	
 		///Gestaltet den Pfad f. den manual select button
 		$menu_pfad_ids=array();
 		if($teaser_menus[1]!=""){
 			$menu_parents=(menu_select($teaser_menus[1],"up",99,0,0,0));
-				if($teaser_menus[1]==0){break;}
+				if($teaser_menus[1]==0){}
 				elseif($teaser_menus[1]==$home_menu_id){array_push($menu_pfad_ids,$home_menu_id);}
-				else{$menu_pfad_ids=$menu_parents[id];
+				else{$menu_pfad_ids=$menu_parents['id'];
 				array_shift($menu_pfad_ids);}
 		}
 		array_push($menu_pfad_ids,"");
@@ -436,192 +456,192 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		{
 			?>
 			<script>
-				if(!options_allowed_rowsetup_id_<? echo $elem_id;?>){var options_allowed_rowsetup_id_<? echo $elem_id;?>="<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][allowed_rowsetup_id];?>";}else{var options_allowed_rowsetup_id_<? echo $elem_id;?>=options_allowed_rowsetup_id_<? echo $elem_id;?>+"~"+"<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][allowed_rowsetup_id];?>";}
-				if(!options_description_<? echo $elem_id;?>){var options_description_<? echo $elem_id;?>="<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][description];?>";}else{var options_description_<? echo $elem_id;?>=options_description_<? echo $elem_id;?>+"~"+"<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][description];?>";}
-				if(!options_help_<? echo $elem_id;?>){var options_help_<? echo $elem_id;?>="<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][help];?>";}else{var options_help_<? echo $elem_id;?>=options_help_<? echo $elem_id;?>+"~"+"<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][help];?>";}
-				if(!options_id_<? echo $elem_id;?>){var options_id_<? echo $elem_id;?>="<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][id];?>";}else{var options_id_<? echo $elem_id;?>=options_id_<? echo $elem_id;?>+"~"+"<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][id];?>";}
+				if(!options_allowed_rowsetup_id_<?php echo $elem_id;?>){var options_allowed_rowsetup_id_<?php echo $elem_id;?>="<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['allowed_rowsetup_id'];?>";}else{var options_allowed_rowsetup_id_<?php echo $elem_id;?>=options_allowed_rowsetup_id_<?php echo $elem_id;?>+"~"+"<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['allowed_rowsetup_id'];?>";}
+				if(!options_description_<?php echo $elem_id;?>){var options_description_<?php echo $elem_id;?>="<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['description'];?>";}else{var options_description_<?php echo $elem_id;?>=options_description_<?php echo $elem_id;?>+"~"+"<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['description'];?>";}
+				if(!options_help_<?php echo $elem_id;?>){var options_help_<?php echo $elem_id;?>="<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['help'];?>";}else{var options_help_<?php echo $elem_id;?>=options_help_<?php echo $elem_id;?>+"~"+"<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['help'];?>";}
+				if(!options_id_<?php echo $elem_id;?>){var options_id_<?php echo $elem_id;?>="<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['id'];?>";}else{var options_id_<?php echo $elem_id;?>=options_id_<?php echo $elem_id;?>+"~"+"<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['id'];?>";}
 			</script>
-			<?
+			<?php
 			
-			if(strpos($menu_teaser_config_img_pos_r[$img_pos_counter][allowed_rowsetup_id],$teaser_rowsetup_id)===false){unset($menu_teaser_config_img_pos_r[$img_pos_counter]);}
+			if(strpos($menu_teaser_config_img_pos_r[$img_pos_counter]['allowed_rowsetup_id'],$teaser_rowsetup_id)===false){unset($menu_teaser_config_img_pos_r[$img_pos_counter]);}
 			$img_pos_counter=$img_pos_counter+1;
 		} while ($img_pos_counter<$img_pos_lines);
 		$menu_teaser_config_img_pos_r=array_values($menu_teaser_config_img_pos_r);
 		?>
 		<div>
-			<form method="post" target="_self" name="rowsetup_<? echo $elem_id?>">
-				<div id="layoutsetup_<? echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
+			<form method="post" target="_self" name="rowsetup_<?php echo $elem_id?>">
+				<div id="layoutsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
 					Layout<br />
-					<select id="layout_<? echo $elem_id;?>" name="layout_<? echo $elem_id?>" onchange="update_setup('<? echo $teaser_setup_id[17]?>',$('#layout_<? echo $elem_id;?>').val());">
-						<? while($menu_teaser_config_layout_r=mysql_fetch_assoc($menu_teaser_config_layout_q))
+					<select id="layout_<?php echo $elem_id;?>" name="layout_<?php echo $elem_id?>" onchange="update_setup('<?php echo $teaser_setup_id[17]?>',$('#layout_<?php echo $elem_id;?>').val());">
+						<?php while($menu_teaser_config_layout_r=mysql_fetch_assoc($menu_teaser_config_layout_q))
 						{?>
-							<option <? if ($menu_teaser_config_layout_r['id']==$teaser_setup[17]){echo "selected";}?> value='<? echo $menu_teaser_config_layout_r[id];?>' title='<? echo $menu_teaser_config_layout_r[help];?>'><? echo $menu_teaser_config_layout_r[description];?></option>
-						 <? }?>
+							<option <?php if ($menu_teaser_config_layout_r['id']==$teaser_setup[17]){echo "selected";}?> value='<?php echo $menu_teaser_config_layout_r['id'];?>' title='<?php echo $menu_teaser_config_layout_r['help'];?>'><?php echo $menu_teaser_config_layout_r['description'];?></option>
+						 <?php }?>
 					</select>
-					<div id="rollup_check_<? echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
-						<input id="rollup_checkbox_<? echo $elem_id;?>" type="checkbox" name="rollup_checkbox_<? echo $elem_id?>" <? if ($teaser_setup[18]=="true"){echo "checked";}?> title='Elemente werden ausgeblendet und es erscheint eine Rollup box.' onclick="update_setup('<? echo $teaser_setup_id[18];?>',$('#rollup_checkbox_<? echo $elem_id;?>').attr('checked')=='checked')">Rollup</input>
+					<div id="rollup_check_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
+						<input id="rollup_checkbox_<?php echo $elem_id;?>" type="checkbox" name="rollup_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[18]=="true"){echo "checked";}?> title='Elemente werden ausgeblendet und es erscheint eine Rollup box.' onclick="update_setup('<?php echo $teaser_setup_id[18];?>',$('#rollup_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Rollup</input>
 					</div>
-					<div id="thin_sep_<? echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
-						<input id="thin_seperator_checkbox_<? echo $elem_id;?>" type="checkbox" name="thin_seperator_checkbox_<? echo $elem_id?>" <? if ($teaser_setup[19]=="true"){echo "checked";}?> title='Die separator werden mit geringerem Margin ausgegeben.' onclick="update_setup('<? echo $teaser_setup_id[19];?>',$('#thin_seperator_checkbox_<? echo $elem_id;?>').attr('checked')=='checked')">Schmale Trenner</input>
+					<div id="thin_sep_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
+						<input id="thin_seperator_checkbox_<?php echo $elem_id;?>" type="checkbox" name="thin_seperator_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[19]=="true"){echo "checked";}?> title='Die separator werden mit geringerem Margin ausgegeben.' onclick="update_setup('<?php echo $teaser_setup_id[19];?>',$('#thin_seperator_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Schmale Trenner</input>
 					</div>
 				</div>
-				<div id="rowsetup_<? echo $elem_id?>" style="float:left; margin-top:8px;width:65px;" >
+				<div id="rowsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:65px;" >
 					Spalten-<br />
 					anzahl
-					<select id="spalten_<? echo $elem_id;?>" name="spalten_<? echo $elem_id?>" onchange="rowsetupchange('<? echo $teaser_setup_id[1];?>','<? echo $elem_id?>',options_allowed_rowsetup_id_<? echo $elem_id;?>,options_description_<? echo $elem_id;?>,options_help_<? echo $elem_id;?>,options_id_<? echo $elem_id;?>,'<? echo $teaser_setup_id[6];?>')">
-						<? while($menu_teaser_config_rowsetup_r=mysql_fetch_assoc($menu_teaser_config_rowsetup_q))
+					<select id="spalten_<?php echo $elem_id;?>" name="spalten_<?php echo $elem_id?>" onchange="rowsetupchange('<?php echo $teaser_setup_id[1];?>','<?php echo $elem_id?>',options_allowed_rowsetup_id_<?php echo $elem_id;?>,options_description_<?php echo $elem_id;?>,options_help_<?php echo $elem_id;?>,options_id_<?php echo $elem_id;?>,'<?php echo $teaser_setup_id[6];?>')">
+						<?php while($menu_teaser_config_rowsetup_r=mysql_fetch_assoc($menu_teaser_config_rowsetup_q))
 						{?>
-							<option <? if ($menu_teaser_config_rowsetup_r['id']==$teaser_setup[1]){echo "selected";}?> value='<? echo $menu_teaser_config_rowsetup_r[id];?>' title='<? echo $menu_teaser_config_rowsetup_r[help];?>'><? echo $menu_teaser_config_rowsetup_r[description];?></option>
-						 <? }?>
+							<option <?php if ($menu_teaser_config_rowsetup_r['id']==$teaser_setup[1]){echo "selected";}?> value='<?php echo $menu_teaser_config_rowsetup_r['id'];?>' title='<?php echo $menu_teaser_config_rowsetup_r['help'];?>'><?php echo $menu_teaser_config_rowsetup_r['description'];?></option>
+						 <?php }?>
 					</select>
-					<div id="textwrap_<? echo $elem_id?>" style="float:none; margin-top:8px;width:75px;" >
-						<input id="textwrap_checkbox_<? echo $elem_id;?>" type="checkbox" name="textwrap_checkbox_<? echo $elem_id?>" <? if ($teaser_setup[16]=="true"){echo "checked";}?> title='Anclicken, wenn der Text um das Bild fließen soll.' onclick="update_setup('<? echo $teaser_setup_id[16];?>',$('#textwrap_checkbox_<? echo $elem_id;?>').attr('checked')=='checked')">Text umfließen</input>
+					<div id="textwrap_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:75px;" >
+						<input id="textwrap_checkbox_<?php echo $elem_id;?>" type="checkbox" name="textwrap_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[16]=="true"){echo "checked";}?> title='Anclicken, wenn der Text um das Bild flieÃŸen soll.' onclick="update_setup('<?php echo $teaser_setup_id[16];?>',$('#textwrap_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Text umflieÃŸen</input>
 					</div>
 				</div>
-				<div id="elementsetup_<? echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
+				<div id="elementsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
 					Elemente<br />
-					<? 
-					$i=2;//das ist der Zähler f. d. 4 Elemente.
+					<?php 
+					$i=2;//das ist der ZÃ¤hler f. d. 4 Elemente.
 					while($menu_teaser_config_elements_r=mysql_fetch_assoc($menu_teaser_config_elements_q))
 					{?>
-						<input id="elementsetup_<? echo $elem_id."_".$i;?>" type="checkbox" name="elementsetup_<? echo $elem_id?>" <? if ($teaser_setup[$i]==1){echo "checked";}?> title='<? echo $menu_teaser_config_elements_r[help];?>' onclick="elementchange('<? echo $teaser_setup_id[$i];?>','<? echo $elem_id; ?>','<? echo $i;?>','<? echo $menu_teaser_config_elements_r[id];?>','<? echo $teaser_setup_id[6];?>')" /><label for="elementsetup_<? echo $elem_id."_".$i;?>"><? echo $menu_teaser_config_elements_r[description];?></label>
+						<input id="elementsetup_<?php echo $elem_id."_".$i;?>" type="checkbox" name="elementsetup_<?php echo $elem_id?>" <?php if ($teaser_setup[$i]==1){echo "checked";}?> title='<?php echo $menu_teaser_config_elements_r['help'];?>' onclick="elementchange('<?php echo $teaser_setup_id[$i];?>','<?php echo $elem_id; ?>','<?php echo $i;?>','<?php echo $menu_teaser_config_elements_r['id'];?>','<?php echo $teaser_setup_id[6];?>')" /><label for="elementsetup_<?php echo $elem_id."_".$i;?>"><?php echo $menu_teaser_config_elements_r['description'];?></label>
 						<br />
-						<? 
+						<?php 
 						$i=$i+1;
 					}?>
 				</div>
 				<script>
 					if(typeof option_selected=="undefined"){option_selected=new Array();}
-					if(typeof option_selected[<? echo $elem_id;?>]=="undefined"){option_selected[<? echo $elem_id;?>]=<? echo $teaser_setup[6];?>;}
+					if(typeof option_selected[<?php echo $elem_id;?>]=="undefined"){option_selected[<?php echo $elem_id;?>]=<?php echo $teaser_setup[6];?>;}
 		
-					if(option_selected[<? echo $elem_id;?>]==3 || option_selected[<? echo $elem_id;?>]==6)
+					if(option_selected[<?php echo $elem_id;?>]==3 || option_selected[<?php echo $elem_id;?>]==6)
 					{
-						$('#elementsetup_'+<? echo $elem_id;?>+"_2").attr('checked',true).attr("disabled", false);//Bild soll gezeigt werden
-						$('#elementsetup_'+<? echo $elem_id;?>+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read nicht
-						$('#elementsetup_'+<? echo $elem_id;?>+"_4").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Kurztext auch nicht
-						$('#elementsetup_'+<? echo $elem_id;?>+"_5").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Parent auch nicht
+						$('#elementsetup_'+<?php echo $elem_id;?>+"_2").attr('checked',true).attr("disabled", false);//Bild soll gezeigt werden
+						$('#elementsetup_'+<?php echo $elem_id;?>+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read nicht
+						$('#elementsetup_'+<?php echo $elem_id;?>+"_4").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Kurztext auch nicht
+						$('#elementsetup_'+<?php echo $elem_id;?>+"_5").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Parent auch nicht
 					}
 				</script>
-				<div id="select_method_<? echo $elem_id?>" style="float:left; margin-top:8px;width:145px;" >
+				<div id="select_method_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:145px;" >
 					<div>
 						Auswahl-<br />
 						methode
-						<select id="select_method_sel_<? echo $elem_id?>" onchange="select_method_change('<? echo $teaser_setup_id[7];?>','<? echo $elem_id;?>');">
-								<? while($menu_teaser_config_select_methods_r=mysql_fetch_assoc($menu_teaser_config_select_methods_q))
+						<select id="select_method_sel_<?php echo $elem_id?>" onchange="select_method_change('<?php echo $teaser_setup_id[7];?>','<?php echo $elem_id;?>');">
+								<?php while($menu_teaser_config_select_methods_r=mysql_fetch_assoc($menu_teaser_config_select_methods_q))
 								{?>
-									<option <? if ($menu_teaser_config_select_methods_r['id']==$teaser_setup[7]){echo "selected";}?> 
-										auto_manual="<? echo $menu_teaser_config_select_methods_r[auto_manual]?>" 
-										manual_limitors="<? echo $menu_teaser_config_select_methods_r[manual_limitors];?>" 
-										sibling_selection="<? echo $menu_teaser_config_select_methods_r[sibling_selection];?>" 
-										manual_start_point="<? echo $menu_teaser_config_select_methods_r[manual_start_point];?>"
-										value='<? echo $menu_teaser_config_select_methods_r[id];?>' 
-										title='<? echo $menu_teaser_config_select_methods_r[help];?>'><? echo $menu_teaser_config_select_methods_r[description];?>
+									<option <?php if ($menu_teaser_config_select_methods_r['id']==$teaser_setup[7]){echo "selected";}?> 
+										auto_manual="<?php echo $menu_teaser_config_select_methods_r['auto_manual']?>" 
+										manual_limitors="<?php echo $menu_teaser_config_select_methods_r['manual_limitors'];?>" 
+										sibling_selection="<?php echo $menu_teaser_config_select_methods_r['sibling_selection'];?>" 
+										manual_start_point="<?php echo $menu_teaser_config_select_methods_r['manual_start_point'];?>"
+										value='<?php echo $menu_teaser_config_select_methods_r['id'];?>' 
+										title='<?php echo $menu_teaser_config_select_methods_r['help'];?>'><?php echo $menu_teaser_config_select_methods_r['description'];?>
 									</option>
-								 <? }?>
+								 <?php }?>
 						</select>
 					</div>
-					<div id="manual_start_point_setting_<? echo $elem_id;?>">
+					<div id="manual_start_point_setting_<?php echo $elem_id;?>">
 						Startpunkt:<br />
-						<input id="manual_start_point_<? echo $elem_id;?>" value="<? echo $teaser_setup[20];?>" title="Die Menu-ID von der aus die Artikelsuche beginnen soll." style="width:125px;" onchange="update_setup('<? echo $teaser_setup_id[20];?>',$('#manual_start_point_<? echo $elem_id;?>').val());")/>
+						<input id="manual_start_point_<?php echo $elem_id;?>" value="<?php echo $teaser_setup[20];?>" title="Die Menu-ID von der aus die Artikelsuche beginnen soll." style="width:125px;" onchange="update_setup('<?php echo $teaser_setup_id[20];?>',$('#manual_start_point_<?php echo $elem_id;?>').val());")/>
 					</div>
 					<script>
-					if($('#select_method_sel_<? echo $elem_id;?> option:selected').attr("manual_start_point")!="1"){$("#manual_start_point_setting_"+<? echo $elem_id;?>).hide();}
+					if($('#select_method_sel_<?php echo $elem_id;?> option:selected').attr("manual_start_point")!="1"){$("#manual_start_point_setting_"+<?php echo $elem_id;?>).hide();}
 					</script>
 				</div>
-				<div id="sort_method_<? echo $elem_id?>" style="float:left; margin-top:8px;width:130px;" >
+				<div id="sort_method_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:130px;" >
 					Reihung
-					<select id="sort1_<? echo $elem_id?>" onchange="update_setup('<? echo $teaser_setup_id[11]?>',$('#sort1_<? echo $elem_id;?>').val());">
-						<? 
+					<select id="sort1_<?php echo $elem_id?>" onchange="update_setup('<?php echo $teaser_setup_id[11]?>',$('#sort1_<?php echo $elem_id;?>').val());">
+						<?php 
 						mysql_data_seek($menu_teaser_config_sort_methods_q,0);
 						while($menu_teaser_config_sort_methods_r=mysql_fetch_assoc($menu_teaser_config_sort_methods_q))
 						{?>
-							<option <? if ($menu_teaser_config_sort_methods_r['id']==$teaser_setup[11]){echo "selected";}?> value='<? echo $menu_teaser_config_sort_methods_r[id];?>' title='<? echo $menu_teaser_config_sort_methods_r[help];?>'><? echo $menu_teaser_config_sort_methods_r[description];?></option>
-						 <? }?>
+							<option <?php if ($menu_teaser_config_sort_methods_r['id']==$teaser_setup[11]){echo "selected";}?> value='<?php echo $menu_teaser_config_sort_methods_r['id'];?>' title='<?php echo $menu_teaser_config_sort_methods_r['help'];?>'><?php echo $menu_teaser_config_sort_methods_r['description'];?></option>
+						 <?php }?>
 					</select>
-					<select id="sort2_<? echo $elem_id?>" onchange="update_setup('<? echo $teaser_setup_id[12]?>',$('#sort2_<? echo $elem_id;?>').val());">
-						<? 
+					<select id="sort2_<?php echo $elem_id?>" onchange="update_setup('<?php echo $teaser_setup_id[12]?>',$('#sort2_<?php echo $elem_id;?>').val());">
+						<?php 
 						mysql_data_seek($menu_teaser_config_sort_methods_q,0);
 						while($menu_teaser_config_sort_methods_r=mysql_fetch_assoc($menu_teaser_config_sort_methods_q))
 						{?>
-							<option <? if ($menu_teaser_config_sort_methods_r['id']==$teaser_setup[12]){echo "selected";}?> value='<? echo $menu_teaser_config_sort_methods_r[id];?>' title='<? echo $menu_teaser_config_sort_methods_r[help];?>'><? echo $menu_teaser_config_sort_methods_r[description];?></option>
-						 <? }?>
+							<option <?php if ($menu_teaser_config_sort_methods_r['id']==$teaser_setup[12]){echo "selected";}?> value='<?php echo $menu_teaser_config_sort_methods_r['id'];?>' title='<?php echo $menu_teaser_config_sort_methods_r['help'];?>'><?php echo $menu_teaser_config_sort_methods_r['description'];?></option>
+						 <?php }?>
 					</select>
-					<select id="sort3_<? echo $elem_id?>" onchange="update_setup('<? echo $teaser_setup_id[13]?>',$('#sort3_<? echo $elem_id;?>').val());">
-						<? 
+					<select id="sort3_<?php echo $elem_id?>" onchange="update_setup('<?php echo $teaser_setup_id[13]?>',$('#sort3_<?php echo $elem_id;?>').val());">
+						<?php 
 						mysql_data_seek($menu_teaser_config_sort_methods_q,0);
 						while($menu_teaser_config_sort_methods_r=mysql_fetch_assoc($menu_teaser_config_sort_methods_q))
 						{?>
-							<option <? if ($menu_teaser_config_sort_methods_r['id']==$teaser_setup[13]){echo "selected";}?> value='<? echo $menu_teaser_config_sort_methods_r[id];?>' title='<? echo $menu_teaser_config_sort_methods_r[help];?>'><? echo $menu_teaser_config_sort_methods_r[description];?></option>
-						 <? }?>
+							<option <?php if ($menu_teaser_config_sort_methods_r['id']==$teaser_setup[13]){echo "selected";}?> value='<?php echo $menu_teaser_config_sort_methods_r['id'];?>' title='<?php echo $menu_teaser_config_sort_methods_r['help'];?>'><?php echo $menu_teaser_config_sort_methods_r['description'];?></option>
+						 <?php }?>
 					</select>
 				</div>
 				<script>
-					if($('#select_method_sel_<? echo $elem_id;?> option:selected').attr("auto_manual")=="manual" || $('#select_method_sel_<? echo $elem_id;?> option:selected').attr("sibling_selection")=="recent"){$("#sort_method_"+<? echo $elem_id;?>).hide();}					
+					if($('#select_method_sel_<?php echo $elem_id;?> option:selected').attr("auto_manual")=="manual" || $('#select_method_sel_<?php echo $elem_id;?> option:selected').attr("sibling_selection")=="recent"){$("#sort_method_"+<?php echo $elem_id;?>).hide();}					
 				</script>
 		
 				<div style="clear:both; width:100%;height:5px;"></div>
 				<div style="clear:both; width:100%;height:1px;" class="trenner"></div>
-				<div id="img_pos_<? echo $elem_id?>" style="float:left; margin-top:8px;width:103px;" >
+				<div id="img_pos_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:103px;" >
 					Bild Position
-					<select id="img_pos_sel_<? echo $elem_id?>" onchange="img_pos_change('<? echo $teaser_setup_id[6]?>','<? echo $elem_id;?>','<? echo $teaser_setup[2];?>','<? echo $teaser_setup[3];?>','<? echo $teaser_setup[4];?>','<? echo $teaser_setup[5];?>');">
-						<? $img_pos_counter=0;
+					<select id="img_pos_sel_<?php echo $elem_id?>" onchange="img_pos_change('<?php echo $teaser_setup_id[6]?>','<?php echo $elem_id;?>','<?php echo $teaser_setup[2];?>','<?php echo $teaser_setup[3];?>','<?php echo $teaser_setup[4];?>','<?php echo $teaser_setup[5];?>');">
+						<?php $img_pos_counter=0;
 						do 
 						{?> 
-							<option <? if ($menu_teaser_config_img_pos_r[$img_pos_counter]['id']==$teaser_setup[6]){echo "selected";}?> value='<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][id];?>' title='<? echo $menu_teaser_config_img_pos_r[$img_pos_counter][help];?>'><? echo $menu_teaser_config_img_pos_r[$img_pos_counter][description];?></option>
-						 <? $img_pos_counter=$img_pos_counter+1;} while($img_pos_counter<count($menu_teaser_config_img_pos_r))?>
+							<option <?php if ($menu_teaser_config_img_pos_r[$img_pos_counter]['id']==$teaser_setup[6]){echo "selected";}?> value='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['id'];?>' title='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['help'];?>'><?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['description'];?></option>
+						 <?php $img_pos_counter=$img_pos_counter+1;} while($img_pos_counter<count($menu_teaser_config_img_pos_r))?>
 					</select>
 				</div>
 				<script>
-					if(document.getElementById("elementsetup_<? echo $elem_id."_2";?>").checked==false){$("#img_pos_"+<? echo $elem_id;?>).hide();}
-					if($("#img_pos_sel_"+<? echo $elem_id;?>).val()!=1 && $("#img_pos_sel_"+<? echo $elem_id;?>).val()!=4){$("#textwrap_"+<? echo $elem_id;?>).hide();}
-					if($("#img_pos_sel_"+<? echo $elem_id;?>).val()==1 || $("#img_pos_sel_"+<? echo $elem_id;?>).val()==4){$("#textwrap_"+<? echo $elem_id;?>).show();}
+					if(document.getElementById("elementsetup_<?php echo $elem_id."_2";?>").checked==false){$("#img_pos_"+<?php echo $elem_id;?>).hide();}
+					if($("#img_pos_sel_"+<?php echo $elem_id;?>).val()!=1 && $("#img_pos_sel_"+<?php echo $elem_id;?>).val()!=4){$("#textwrap_"+<?php echo $elem_id;?>).hide();}
+					if($("#img_pos_sel_"+<?php echo $elem_id;?>).val()==1 || $("#img_pos_sel_"+<?php echo $elem_id;?>).val()==4){$("#textwrap_"+<?php echo $elem_id;?>).show();}
 				</script>
 				
-				<div id="truncate_<? echo $elem_id;?>" style="float:left; margin-top:8px;width:133px; text-align:right;" >
+				<div id="truncate_<?php echo $elem_id;?>" style="float:left; margin-top:8px;width:133px; text-align:right;" >
 					Truncating
-					<select id="tuncate_yn_<? echo $elem_id;?>" onchange="truncatechange('<? echo $teaser_setup_id[8]?>','<? echo $elem_id;?>');">
-						<option <? if ($teaser_setup[8]==0){echo "selected";} ?> value="0">no</option>
-						<option <? if ($teaser_setup[8]==1){echo "selected";} ?> value="1">yes</option>
+					<select id="tuncate_yn_<?php echo $elem_id;?>" onchange="truncatechange('<?php echo $teaser_setup_id[8]?>','<?php echo $elem_id;?>');">
+						<option <?php if ($teaser_setup[8]==0){echo "selected";} ?> value="0">no</option>
+						<option <?php if ($teaser_setup[8]==1){echo "selected";} ?> value="1">yes</option>
 					</select>
-					<div id="truncate_settings_<? echo $elem_id;?>">
-						Textl&auml;nge: <input id="truncate_length_<? echo $elem_id;?>" type="text" size="2" value="<? echo $teaser_setup[9];?>" onchange="update_setup('<? echo $teaser_setup_id[9]?>',$('#truncate_length_<? echo $elem_id;?>').val());">
+					<div id="truncate_settings_<?php echo $elem_id;?>">
+						Textl&auml;nge: <input id="truncate_length_<?php echo $elem_id;?>" type="text" size="2" value="<?php echo $teaser_setup[9];?>" onchange="update_setup('<?php echo $teaser_setup_id[9]?>',$('#truncate_length_<?php echo $elem_id;?>').val());">
 						Erzwungen:
-						<select id="forced_yn_<? echo $elem_id;?>" onchange="update_setup('<? echo $teaser_setup_id[10]?>',$('#forced_yn_<? echo $elem_id;?>').val());" title="Dann werden auch manuell erstellte Texte abgeschnitten.">
-							<option <? if ($teaser_setup[10]==0){echo "selected";} ?> value="0">no</option>
-							<option <? if ($teaser_setup[10]==1){echo "selected";} ?> value="1">yes</option>
+						<select id="forced_yn_<?php echo $elem_id;?>" onchange="update_setup('<?php echo $teaser_setup_id[10]?>',$('#forced_yn_<?php echo $elem_id;?>').val());" title="Dann werden auch manuell erstellte Texte abgeschnitten.">
+							<option <?php if ($teaser_setup[10]==0){echo "selected";} ?> value="0">no</option>
+							<option <?php if ($teaser_setup[10]==1){echo "selected";} ?> value="1">yes</option>
 						</select>
 					</div>
 				</div>
 				<script>
-					if(document.getElementById("elementsetup_<? echo $elem_id."_4";?>").checked==false){$("#truncate_"+<? echo $elem_id;?>).hide();}
-					if($("#tuncate_yn_<? echo $elem_id;?>").val()==0){$("#truncate_settings_"+<? echo $elem_id;?>).hide();}
+					if(document.getElementById("elementsetup_<?php echo $elem_id."_4";?>").checked==false){$("#truncate_"+<?php echo $elem_id;?>).hide();}
+					if($("#tuncate_yn_<?php echo $elem_id;?>").val()==0){$("#truncate_settings_"+<?php echo $elem_id;?>).hide();}
 				</script>
 				<div style="float:left; margin-top:8px;width:140px;">
-					<div id="such_tiefe_<? echo $elem_id;?>" style="width:140px;text-align:right;" >
-						Such-Tiefe: <input id="manual_depth_<? echo $elem_id;?>" type="text" size="2" value="<? echo $teaser_setup[14];?>" onchange="update_setup('<? echo $teaser_setup_id[14]?>',$('#manual_depth_<? echo $elem_id;?>').val());" style="text-align:right">
+					<div id="such_tiefe_<?php echo $elem_id;?>" style="width:140px;text-align:right;" >
+						Such-Tiefe: <input id="manual_depth_<?php echo $elem_id;?>" type="text" size="2" value="<?php echo $teaser_setup[14];?>" onchange="update_setup('<?php echo $teaser_setup_id[14]?>',$('#manual_depth_<?php echo $elem_id;?>').val());" style="text-align:right">
 					</div>
 					<script>
-						if($('#select_method_sel_<? echo $elem_id;?> option:selected').attr("manual_limitors") < 2){$("#such_tiefe_"+<? echo $elem_id;?>).hide();}
+						if($('#select_method_sel_<?php echo $elem_id;?> option:selected').attr("manual_limitors") < 2){$("#such_tiefe_"+<?php echo $elem_id;?>).hide();}
 					</script>
-					<div id="max_treffer_<? echo $elem_id;?>" style="width:140px;text-align:right;" >
-						Max Treffer: <input id="manual_max_len_<? echo $elem_id;?>" type="text" size="2" value="<? echo $teaser_setup[15];?>" onchange="update_setup('<? echo $teaser_setup_id[15]?>',$('#manual_max_len_<? echo $elem_id;?>').val());" style="text-align:right">
+					<div id="max_treffer_<?php echo $elem_id;?>" style="width:140px;text-align:right;" >
+						Max Treffer: <input id="manual_max_len_<?php echo $elem_id;?>" type="text" size="2" value="<?php echo $teaser_setup[15];?>" onchange="update_setup('<?php echo $teaser_setup_id[15]?>',$('#manual_max_len_<?php echo $elem_id;?>').val());" style="text-align:right">
 					</div>
 					<script>
-						if($('#select_method_sel_<? echo $elem_id;?> option:selected').attr("manual_limitors") == 0){$("#max_treffer_"+<? echo $elem_id;?>).hide();}
+						if($('#select_method_sel_<?php echo $elem_id;?> option:selected').attr("manual_limitors") == 0){$("#max_treffer_"+<?php echo $elem_id;?>).hide();}
 					</script>
 				</div>
 
 				<div style="text-align:right"><input type="submit" value="show current setup"/></div>
 			</form>
-			<div id="manual_select_box_<? echo $elem_id;?>">
-				<div id="manual_select_<? echo $elem_id;?>" style='width:100%;height:10px;'></div>
+			<div id="manual_select_box_<?php echo $elem_id;?>">
+				<div id="manual_select_<?php echo $elem_id;?>" style='width:100%;height:10px;'></div>
 				<div style="height:42px;width:28px;float:right"></div>
 				<div style="background-image:url(/site_12_1/css/Element_subcontent_rechts.png);width:4px;height:38px;float:right"></div>
 				<div style="background-image:url(/site_12_1/css/Element_subcontent_taste_Mitte.png);background-repeat:repeat-x;height:38px; float:right;">
 					 <div style="height:38px; float:left;">
-						<? if(test_right($_SESSION['user'],"call_menu_id_selector")=="true"){?>
-							  <input type="image" onclick="fenster=window.open('<? echo $admin_menu_id_selector; ?>','popUpWindow','width=1200,height=900,left=400,top=50,scrollbars=yes,statusbar=no,personalbar=no,locationbar=no,menubar=no,location=no')" src="/site_12_1/css/button_next.png">
-						<? } else{?><img border="0" src="/site_12_1/css/button_next_disabled.png" title="Sie haben nicht die erforderlichen Rechte um Menü-IDs auszuwählen."><? }?>
+						<?php if(test_right($_SESSION['user'],"call_menu_id_selector")=="true"){?>
+							  <input type="image" onclick="fenster=window.open('<?php echo $admin_menu_id_selector; ?>','popUpWindow','width=1200,height=900,left=400,top=50,scrollbars=yes,statusbar=no,personalbar=no,locationbar=no,menubar=no,location=no')" src="/site_12_1/css/button_next.png">
+						<?php } else{?><img border="0" src="/site_12_1/css/button_next_disabled.png" title="Sie haben nicht die erforderlichen Rechte um MenÃ¼-IDs auszuwÃ¤hlen."><?php }?>
 					 </div><!--,status=no,scrollbars=yes,toolbar=no,location=no,menubar=no,titlebar=no-->
 				</div>
 				<div style="background-image:url(/site_12_1/css/Element_subcontent_links.png);width:4px;height:38px;float:right"></div>
@@ -629,7 +649,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 				<div id="table_result_error_messages"></div>
 			</div>
 			<script>
-				if($('#select_method_sel_<? echo $elem_id;?> option:selected').attr("auto_manual")=="auto"){$("#manual_select_box_"+<? echo $elem_id;?>).hide();}
+				if($('#select_method_sel_<?php echo $elem_id;?> option:selected').attr("auto_manual")=="auto"){$("#manual_select_box_"+<?php echo $elem_id;?>).hide();}
 			</script>
 			<div style="clear:both; width:100%;height:5px;"></div>
 			<div style="clear:both; width:100%;height:1px;" class="trenner"></div>
@@ -645,46 +665,46 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		</a>
 		<div style="clear:both; width:100%;height:1px;" class="trenner"></div>
 		<div style="clear: both"></div>
-		<?
+		<?php
 		if ($auto_manual=="auto" && count($skipped)>0)
 		{?>
-			<div title="<? echo "Folgende Artikel werden nicht angezeigt: "; echo implode(',',$skipped);?>">
+			<div title="<?php echo "Folgende Artikel werden nicht angezeigt: "; echo implode(',',$skipped);?>">
 				<img src="/site_12_1/css/Attention_small.png" height="16px" style="margin-bottom:-2px;" />
-				<? echo count($skipped)." Einträge werden nicht gezeigt, weil sie die nötigen Elemente (Texte, Bild) nicht aufweisen, oder weil die Seiten nicht aktiv sind.";?>
+				<?php echo count($skipped)." EintrÃ¤ge werden nicht gezeigt, weil sie die nÃ¶tigen Elemente (Texte, Bild) nicht aufweisen, oder weil die Seiten nicht aktiv sind.";?>
 			</div>
 			<div style='width:100%;height:1px;'class='trenner'></div>
 			<div style="clear:both"></div>
-		<? }
+		<?php }
 		if (count($duplicate)>0)
 		{?>
-			<div title="<? echo "Folgende Artikel werden nicht angezeigt: "; echo implode(',',$duplicate);?>"><img src="/site_12_1/css/Attention_small.png" height="16px" style="margin-bottom:-2px;" /> <? echo count($duplicate)." Einträge werden nicht gezeigt, weil sie von einem anderen Teaser schon gezeigt werden.";?></div>
+			<div title="<?php echo "Folgende Artikel werden nicht angezeigt: "; echo implode(',',$duplicate);?>"><img src="/site_12_1/css/Attention_small.png" height="16px" style="margin-bottom:-2px;" /> <?php echo count($duplicate)." EintrÃ¤ge werden nicht gezeigt, weil sie von einem anderen Teaser schon gezeigt werden.";?></div>
 			<div style='width:100%;height:1px;'class='trenner'></div>
 			<div style="clear:both"></div>
-		<? }?>
+		<?php }?>
 		
 		<div style="clear:both"></div>
 		
 	</div>
-	<? if($scope=="seitencontent"){echo"<script>changecssproperty(document.getElementById('config_box_$elem_id'), shadowprop, '15px 15px 15px rgba(0,0,0,.5)');$('#config_box_$elem_id').css('margin','10px').css('padding','5px').css('border','thin solid rgb(170, 170, 170)'); $('#config_box_40336').find('.trenner').last().remove();</script>";}
+	<?php if($scope=="seitencontent"){echo"<script>changecssproperty(document.getElementById('config_box_$elem_id'), shadowprop, '15px 15px 15px rgba(0,0,0,.5)');$('#config_box_$elem_id').css('margin','10px').css('padding','5px').css('border','thin solid rgb(170, 170, 170)'); $('#config_box_40336').find('.trenner').last().remove();</script>";}
 }
 ?>
-<?
+<?php
 function create_menu_teaser($teaser_menu_id,$elem_id){
 	global $site_id;
 	$teaser_menu_teaser_q=mysql_query("select id from menu_teaser where menu_id='$teaser_menu_id' and element_id='$elem_id' and site_id=$site_id") or die ("2".mysql_error());
 	$teaser_menu_teaser_num_rows = mysql_num_rows($teaser_menu_teaser_q);
 
-	if($teaser_menu_teaser_num_rows==0) //hier wird gecheckt, ob schon ein Eintrag da ist. Wenn ja, bleibt er unverändert.
+	if($teaser_menu_teaser_num_rows==0) //hier wird gecheckt, ob schon ein Eintrag da ist. Wenn ja, bleibt er unverÃ¤ndert.
 	{ 
 		$default_prep_exists_query=mysql_query("select id from menu_teaser where menu_id='$teaser_menu_id' and element_id=0 and site_id=$site_id") or die ("2.1".mysql_error());
-		if(mysql_num_rows($default_prep_exists_query)==0) // wenn kein default Eintrag da ist, wird ein neuer Eintrag (nicht default, sondern spezifisch) angelegt und Werten befüllt. 
+		if(mysql_num_rows($default_prep_exists_query)==0) // wenn kein default Eintrag da ist, wird ein neuer Eintrag (nicht default, sondern spezifisch) angelegt und Werten befÃ¼llt. 
 		{
 			mysql_query("INSERT INTO menu_teaser(menu_id,element_id,site_id,editor,asset_h_offset,asset_v_offset,asset_h_offset_percent,asset_v_offset_percent) VALUES('$teaser_menu_id','$elem_id','$site_id','TXT','0','0','0','0')") or die(mysql_error());
-			$teaser_head_arr=teaser_text($teaser_menu_id,"Titel",0);$teaser_head=GetSQLValueString($teaser_head_arr[text],"text");
+			$teaser_head_arr=teaser_text($teaser_menu_id,"Titel",0);$teaser_head=GetSQLValueString($teaser_head_arr['text'],"text");
 			if($teaser_head!=""){mysql_query("update menu_teaser set teaser_head=$teaser_head where id=last_insert_id()");}
-			$teaser_copy_arr=teaser_text($teaser_menu_id,"Copy",0);$teaser_copy=GetSQLValueString($teaser_copy_arr[text],"text");
+			$teaser_copy_arr=teaser_text($teaser_menu_id,"Copy",0);$teaser_copy=GetSQLValueString($teaser_copy_arr['text'],"text");
 			if($teaser_head!=""){mysql_query("update menu_teaser set teaser_copy=$teaser_copy where id=last_insert_id()");}
-			$teaser_asset_arr=teaser_bild($teaser_menu_id,150,$elem_id);$teaser_asset_id=$teaser_asset_arr[asset_id];
+			$teaser_asset_arr=teaser_bild($teaser_menu_id,150,$elem_id);$teaser_asset_id=$teaser_asset_arr['asset_id'];
 			if($teaser_asset_id>0){mysql_query("update menu_teaser set teaser_asset_id=$teaser_asset_id where id=last_insert_id()");}
 		}
 		else // Wenn ein default Eintrag da ist, wird dieser kopiert. 
@@ -697,7 +717,7 @@ function create_menu_teaser($teaser_menu_id,$elem_id){
 
 <script src="/Connections/tablesorter/js/jquery.tablesorter.min.js"></script>
 <script src="/Connections/tablesorter/js/jquery.tablesorter.widgets.min.js"></script>
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 
 //AJAX Funktion, die das backend aufruft. 
 function display_data(url,wait) 
@@ -744,30 +764,12 @@ function display_data(url,wait)
 }
 
 
-//Funktion zum Zeichenencodieren von Werten, damit sie in einer URL übergeben werden können.
+//Funktion zum Zeichenencodieren von Werten, damit sie in einer URL Ã¼bergeben werden kÃ¶nnen.
 function URLencode(str,script)
 {	
-	str = escape(str);
-	str = str.replace(/[*+\/@&€]/g,
-	function (s) {
-		switch (s) {
-			case "*": s = "%2A"; break;
-			case "+": s = "%2B"; break;
-			case "/": s = "%2F"; break;
-			case "@": s = "%40"; break;
-			case "&": s = "%26"; break;
-			case "€": s = "%80"; break;
-			}
-		return s;
-		}
-	);
-str=str.replace(/\%u201E/g,"%84");
-str=str.replace(/\%u201C/g,"%93");
-str=str.replace(/\%u2013/g,"%96");
-str=str.replace(/\%u2019/g,"´");
-str=str.replace(/\%u20AC/g,"%80");
-str=secure_code(str,script);
-return str;
+	str = encodeURIComponent(str);
+	str=secure_code(str,script);
+	return str;
 }
 
 
@@ -791,9 +793,12 @@ function secure_code(str,script)
 
 ///FUnktion zum Zeichendecodieren - quasi der reverse-Teil von URLencode
 function URLdecode(str) {
-str = str.replace(/\+/g, ' ');
-str = unescape(str);
-return str;
+str = String(str).replace(/\+/g, ' ');
+try {
+	return decodeURIComponent(str);
+} catch (e) {
+	return unescape(str);
+}
 }
 
 
@@ -887,7 +892,7 @@ display_data(url);
 
 
 
-//Funktion zum Löschen von Zeilen
+//Funktion zum LÃ¶schen von Zeilen
 function deleteRow(what,tabelle,recordid){
 //delete from screen
 var oRow = what.parentNode.parentNode;
@@ -1002,15 +1007,15 @@ function update_auto_update_flag(user,set){
 	if(set==1){
 		$("#autoupdate").css("top","0px");
 		document.getElementById(elem_id).onclick = new Function("update_auto_update_flag('"+user+"',0)");
-		document.getElementById(elem_id).title="Die Menühierarhie wird automatisch bei jeder Veränderung aufgebaut (langsamer).";
+		document.getElementById(elem_id).title="Die MenÃ¼hierarchie wird automatisch bei jeder VerÃ¤nderung aufgebaut (langsamer).";
 		user_config_autoupdate=1;
 	}
 	else if(set==0){
 		$("#autoupdate").css("top","-20px");
 		document.getElementById(elem_id).onclick = new Function("update_auto_update_flag('"+user+"',1)");
-		document.getElementById(elem_id).title="Die Menühierarhie muss manuell nach allen Veränderungen aufgebaut werden (schneller).";
+		document.getElementById(elem_id).title="Die MenÃ¼hierarchie muss manuell nach allen VerÃ¤nderungen aufgebaut werden (schneller).";
 		user_config_autoupdate=0;
 	}
 }
 </script>
-<? 
+<?php 

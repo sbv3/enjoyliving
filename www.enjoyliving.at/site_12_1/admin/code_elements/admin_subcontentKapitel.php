@@ -1,9 +1,9 @@
-<?
+<?php
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
 $scope="subcontent";
 ?>
 <a name=subcontent_detail></a>
-<?
+<?php
 /////////////////////////////////////////// own location Funktion
 
 ###prepare for subpages
@@ -13,7 +13,7 @@ $url="$url?menu_id=$menu_id&subpage=";
 
 ###get list of menu_ids of all subpages
 $menu_ids_sub=menu_select($active_menu_id,"down",1,0,0,0);
-if($menu_ids_sub){$menu_ids_sub=implode(",",$menu_ids_sub[id]);
+if($menu_ids_sub){$menu_ids_sub=implode(",",$menu_ids_sub['id']);
 
 $menu_id_sub = mysql_query("select id from menu where id in ($menu_ids_sub) order by find_in_set(id,'$menu_ids_sub')")or die("subx3");
 $menu_id_sub_row_count=mysql_num_rows($menu_id_sub);
@@ -32,13 +32,13 @@ $menu_id_sub_return=find_parent($menu_id_sub);
 
 ?>
 
-<div style='float:left;width:100px;'><? echo "$prev &nbsp"; ?></div>
-<div style='float:left;width:400px;padding-top:15px;text-align:center'><? echo "$row_pointer von $menu_id_sub_row_count"; ?></div>
-<div style='float:left;width:100px;text-align:right'><? echo "$next &nbsp"; ?></div>
+<div style='float:left;width:100px;'><?php echo "$prev &nbsp"; ?></div>
+<div style='float:left;width:400px;padding-top:15px;text-align:center'><?php echo "$row_pointer von $menu_id_sub_row_count"; ?></div>
+<div style='float:left;width:100px;text-align:right'><?php echo "$next &nbsp"; ?></div>
 <div style="height:2px;clear:right;clear:left"></div>
 
 <img src="/site_12_1/css/subcontent_top.jpg" width="630" height="8" align="left"/>
-<?
+<?php
 
 /////////////////////////////////////////// Inhalte aufbereiten
 ###get elements of that sub-page
@@ -117,23 +117,23 @@ if($zeigex_sub->admin_url==""){array_push($codes,$_SERVER['DOCUMENT_ROOT']."site
 
 $php_snippet_sub = mysql_query("select php_admin_snippet,php_snippet from element_layout where id='$element_layout_id_sub'")or die("subx8");
 while ($zeiges_sub=mysql_fetch_object($php_snippet_sub)){
-if($zeiges_sub->php_admin_snippet!=""){include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges_sub->php_admin_snippet";} else {include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges_sub->php_snippet";} 
+$admin_include_rel = ($zeiges_sub->php_admin_snippet!="") ? $zeiges_sub->php_admin_snippet : $zeiges_sub->php_snippet; if ($admin_include_rel != "") { include $_SERVER['DOCUMENT_ROOT']."site_12_1/$admin_include_rel"; } 
 }
 ?>
 
-<? } ?>
+<?php } ?>
 <img src="/site_12_1/css/subcontent_bottom.jpg" width="630" height="8" align="left"/>
 
 <div style="height:2px;clear:right;clear:left"></div>
-<div style='float:left;width:100px;'><? echo "$prev &nbsp"; ?></div>
-<div style='float:left;width:400px;padding-top:15px;text-align:center'><? echo "$row_pointer von $menu_id_sub_row_count"; ?></div>
-<div style='float:left;width:100px;text-align:right'><? echo "$next &nbsp"; ?></div>
+<div style='float:left;width:100px;'><?php echo "$prev &nbsp"; ?></div>
+<div style='float:left;width:400px;padding-top:15px;text-align:center'><?php echo "$row_pointer von $menu_id_sub_row_count"; ?></div>
+<div style='float:left;width:100px;text-align:right'><?php echo "$next &nbsp"; ?></div>
 <div style='clear:left'></div>
 
 
-<?
-#####drop down menü für kapitel
-echo"<div style='font-weight:bold;padding-bottom:6px'>Artikeltitel: Kapitelübersicht</div>";
+<?php
+#####drop down menÃ¼ fÃ¼r kapitel
+echo"<div style='font-weight:bold;padding-bottom:6px'>Artikeltitel: KapitelÃ¼bersicht</div>";
 $cvs=0;
 $menu_id_sub_query = mysql_query("select description from menu, menu_hierarchy where site_id=$site_id and menu_hierarchy.parent_id='$active_menu_id' and menu.id=menu_hierarchy.menu_id order by menu_hierarchy.sort")or die("subx3");
 while ($zeige_menu_id_sub=mysql_fetch_object($menu_id_sub_query)){
@@ -144,7 +144,7 @@ echo"<div style='padding-left:8px;padding-bottom:6px'>&raquo; <a href='$url$cvs'
 
 
 
-<? echo "<br>";echo "<br>";echo "<br>";
+<?php echo "<br>";echo "<br>";echo "<br>";
 if(test_right($_SESSION['user'],"create_menu")=="true" and $menu_id_sub_row_count>0){?>
 
 	<div style='width:100%;height:1px;'class="trenner"></div>
@@ -152,36 +152,36 @@ if(test_right($_SESSION['user'],"create_menu")=="true" and $menu_id_sub_row_coun
 	<div style="background-image:url(/site_12_1/css/Element_subcontent_rechts.png);width:4px;height:38px;float:right"></div>
 	<div style="background-image:url(/site_12_1/css/Element_subcontent_taste_Mitte.png);background-repeat:repeat-x;height:38px; float:right;">
 		<div style="height:38px; float:left;">
-			<form action="admin_V1.php?menu_id=<? echo"$menu_id&subpage=$subpage";?>" method="post">
+			<form action="admin_V1.php?menu_id=<?php echo"$menu_id&subpage=$subpage";?>" method="post">
 				<div style="float:left; max-height:38px;">
 					<div style="float:left;height:38x;width:auto; padding-top:7px; padding-bottom:8px; padding-left:8px; padding-right:8px;">
 						Neuen subcontent anlegen: 
 						<input name = "titel2" type="text"  align="left" title="Name des neuen subcontents" value="">
-						<input type="hidden" name="menu_id_sub" value="<? echo $menu_id_sub ;?>">
+						<input type="hidden" name="menu_id_sub" value="<?php echo $menu_id_sub ;?>">
 						<input type="hidden" name="subcontent_anlegen" value="1">
-						<input type="hidden" name="menu_id" value="<? echo $menu_id;?>" />
+						<input type="hidden" name="menu_id" value="<?php echo $menu_id;?>" />
 					</div>
 					<div style="float:left;height:38px; width:36px;">
-						<input type="image" src="/site_12_1/css/button_add.png" title="Eine Subcontent-Seite vom gleichen Typ hinzufügen">
+						<input type="image" src="/site_12_1/css/button_add.png" title="Eine Subcontent-Seite vom gleichen Typ hinzufÃ¼gen">
 					</div>
 				 </div>
 			</form>
 		</div>
 		<div style="height:38px; float:left;">
 	
-			<!--zurück zum Menu-->          
-			<a href="papa/menu.php?men_id=<? echo $menu_id_sub_return; ?>">
-			<img style="position:relative; top:2px;" src="/site_12_1/css/button_menu.png" border="0" title="Zurück zur Menüverwaltung des Subcontents"/>
+			<!--zurÃ¼ck zum Menu-->          
+			<a href="papa/menu.php?men_id=<?php echo $menu_id_sub_return; ?>">
+			<img style="position:relative; top:2px;" src="/site_12_1/css/button_menu.png" border="0" title="ZurÃ¼ck zur MenÃ¼verwaltung des Subcontents"/>
 			</a> 
 		
 			<!--Subceontent Elemente editieren-->
-			<a href="/site_12_1/admin/admin_V1.php?menu_id=<? echo $menu_id_sub; ?>&return_to_subcontent=1">
+			<a href="/site_12_1/admin/admin_V1.php?menu_id=<?php echo $menu_id_sub; ?>&return_to_subcontent=1">
 			<img src="/site_12_1/css/button_next.png" border="0" title="Den Subcontent editieren"/>
 			</a> 
 		</div>
 	</div>
 	<div style="background-image:url(/site_12_1/css/Element_subcontent_links.png);width:4px;height:38px;float:right"></div>
 	<div style="clear:right"></div>
-<? }?>
+<?php }?>
 
 <a href="admin_subcontent.php" src="url(/site_12_1/css/button_detail.png)"></a>

@@ -1,5 +1,5 @@
 <div style="clear:right; height:10px;"></div>
-<?
+<?php
 if($zeige->id==""){$elem_id=$element_id_sub;}else{$elem_id=$zeige->id;}
 
 $clippingbox_breite=132;//70 f. den kleinen single

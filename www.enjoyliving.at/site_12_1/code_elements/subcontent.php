@@ -1,9 +1,9 @@
-<?
+<?php
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
 $scope="subcontent";
 ?>
 
-<?
+<?php
 ###prepare for subpages
 #$url = $_SERVER['PHP_SELF'];
 $url=find_googleurl($active_menu_id)."/";
@@ -11,7 +11,11 @@ $subpage = $_GET["subpage"];
 
 ###get list of menu_ids of all subpages
 $menu_ids_sub=menu_select($active_menu_id,"down",1,0,0,0);
-$menu_ids_sub=implode(",",$menu_ids_sub[id]);
+$sub_ids = (is_array($menu_ids_sub) && isset($menu_ids_sub['id']) && is_array($menu_ids_sub['id'])) ? $menu_ids_sub['id'] : array();
+if (count($sub_ids)==0) {
+	return;
+}
+$menu_ids_sub=implode(",",$sub_ids);
 
 $menu_id_sub = mysql_query("select id from menu where id in ($menu_ids_sub) order by find_in_set(id,'$menu_ids_sub')")or die("subx3");
 $menu_id_sub_row_count=mysql_num_rows($menu_id_sub);
@@ -33,7 +37,7 @@ echo $navi;
 echo "<div style='height:2px;clear:both'></div>";
 
 ?>
-	<?
+	<?php
 	
 	###get elements of that sub-page
 	$element_id_sub_query = mysql_query("SELECT element.id as element_id_sub, element_layout_id as element_layout_id_sub FROM element, element_layout WHERE menu_id='$menu_id_sub' and element_layout.id=element.element_layout_id and element_layout.type not like '%seitencontent%' and element_layout.type not like '%sponsorbanner%' order by sort")or die("subx4");
@@ -107,7 +111,7 @@ echo "<div style='height:2px;clear:both'></div>";
 		}
 	}
 	?><div id="xxx">
-<!--</div><img src="/site_12_1/css/subcontent_bottom.jpg" width="619" height="8" align="left"/>--><? 
+<!--</div><img src="/site_12_1/css/subcontent_bottom.jpg" width="619" height="8" align="left"/>--><?php 
 	
 $navi="<div style='float:left;width:100px;'>$prev &nbsp;</div><div style='float:left;width:400px;padding-top:15px;text-align:center'>$row_pointer von $menu_id_sub_row_count</div><div style='float:left;width:100px;text-align:right'>$next &nbsp;</div>";
 echo $navi;

@@ -1,10 +1,10 @@
 <div class='artikelbox' style="float:left">
 	<div style="width:200px; overflow: hidden;">
-		<? ###Advertorial
+		<?php ###Advertorial
 		if ($codes[2] !="" and $codes_active[2]==1){include $codes[2];}
 		?>
 	</div>
-	<?
+	<?php
 	
 ###Image	
 if($imgs_alt_tag[1]!="default"){

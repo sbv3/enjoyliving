@@ -1,4 +1,4 @@
-<? session_start();
+<?php session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 
 if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
@@ -11,7 +11,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 <div>
 	<div style='width:100%;background-image:url(/site_12_1/css/Element_Tops_Schatten.png);height:34px;background-repeat:repeat-x;'>
@@ -32,7 +32,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -80,12 +80,12 @@ $start=$page*100;
 if($start==0){$start=0;}
 $end=$start+100;
 
-$gesamteinträge_query=mysql_query("select count(1) as anz from $table where site_id=$site_id $where_clause");
-$gesamteinträge_result=mysql_fetch_assoc($gesamteinträge_query);
-$gesamteinträge=$gesamteinträge_result['anz'];
-$seitenzahl=ceil($gesamteinträge/100);
+$gesamteintrÃ¤ge_query=mysql_query("select count(1) as anz from $table where site_id=$site_id $where_clause");
+$gesamteintrÃ¤ge_result=mysql_fetch_assoc($gesamteintrÃ¤ge_query);
+$gesamteintrÃ¤ge=$gesamteintrÃ¤ge_result['anz'];
+$seitenzahl=ceil($gesamteintrÃ¤ge/100);
 
-if($gesamteinträge>0){
+if($gesamteintrÃ¤ge>0){
 
 	$query=mysql_query("select $wanted_fields from $table where site_id=$site_id $where_clause order by id limit $start, 100");
 	$totalRows_value = mysql_num_rows($query);
@@ -106,31 +106,31 @@ if($gesamteinträge>0){
 	?>
 	
 	<div id="table_result_error_messages"></div>
-	<? //Seitenselector
+	<?php //Seitenselector
 	$iip=1;
 	if($seitenzahl>1)
 	{
 		do{?>
-			<a href="newsletter_admin.php?page=<? echo $iip-1;?>" style="margin-left:10px;">S.<? echo $iip;?></a>
-			<? $iip=$iip+1;
+			<a href="newsletter_admin.php?page=<?php echo $iip-1;?>" style="margin-left:10px;">S.<?php echo $iip;?></a>
+			<?php $iip=$iip+1;
 		} while($iip <= $seitenzahl);
 	}
 	?>
 	<br />
 	<br />
-	<textarea cols="327" rows="3" id="emails" onFocus="this.select()" style="font-size:8px;"><? echo $emails;?></textarea>
+	<textarea cols="327" rows="3" id="emails" onFocus="this.select()" style="font-size:8px;"><?php echo $emails;?></textarea>
 	<br />
 	<br />
 	<table border="0" style="border-spacing:0px">
 		<tr>
 			<form target="_self" method="post">
-				<? $iis=0;/////////////Suchfelder
+				<?php $iis=0;/////////////Suchfelder
 				do {
 					$name="input_".$iis;?>
-					<td width="<? echo floor($culumn_width);?>">
-						<input type="text" style="width:<? echo floor($culumn_width)-5; ?>px; border-spacing:0px;" name="<? echo "input_".$iis;?>" value="<? echo ${$name};?>">
+					<td width="<?php echo floor($culumn_width);?>">
+						<input type="text" style="width:<?php echo floor($culumn_width)-5; ?>px; border-spacing:0px;" name="<?php echo "input_".$iis;?>" value="<?php echo ${$name};?>">
 					</td>
-				<? $iis=$iis+1;
+				<?php $iis=$iis+1;
 				} while ($iis<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
 				<td>
 					<input type="submit" value="suche"/>
@@ -139,52 +139,52 @@ if($gesamteinträge>0){
 		</tr>
 	</table>
 	<br />
-	<table id="<? echo $table;?>" width="<? echo $table_width; ?>" border="0" bgcolor="#FFFFFF" rules="all" frame=BOX class="fixed">
+	<table id="<?php echo $table;?>" width="<?php echo $table_width; ?>" border="0" bgcolor="#FFFFFF" rules="all" frame=BOX class="fixed">
 		<tr>
-			<? $iih=0;///////Header
+			<?php $iih=0;///////Header
 			do {?>
-				<th width="<? echo floor($culumn_width);?>">
-					<?
+				<th width="<?php echo floor($culumn_width);?>">
+					<?php
 					echo wordwrap($row_table_desc[$iih],5,"&#8203;",true); ## takes the first field of the description table and of the row pointed to.
 					?>
 				</th>
-			<? $iih=$iih+1;
+			<?php $iih=$iih+1;
 			} while ($iih<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
-			<th width="<? echo floor($culumn_width);?>"></th>
+			<th width="<?php echo floor($culumn_width);?>"></th>
 		</tr>
 		<?php
 		$i=0; ##set the row counter to zero
 		do { ?>
 			<tr>
 				<form id='$table' method="post">
-					<? $ii=0; ## set culumn counter to zero
+					<?php $ii=0; ## set culumn counter to zero
 					do { ?>
-						<td style="width:'<? echo floor($culumn_width);?>px'; text-align:center;">
-							<div style="width:'<? echo floor($culumn_width);?>px'; overflow:hidden;">
-								<?
+						<td style="width:'<?php echo floor($culumn_width);?>px'; text-align:center;">
+							<div style="width:'<?php echo floor($culumn_width);?>px'; overflow:hidden;">
+								<?php
 								$Field = $row_table_desc[$ii]; ## takes the first field of the description table and of the row pointed to.
 						
 								mysql_data_seek($query, $i); ## points to the value-query and gets the row.
 								$row_value = mysql_fetch_row($query);?>
 								
 								<!--create a div with a readonly element which has "_div" at the end-->
-								<div id="<? echo $Field;?>_<?php echo $row_value[0]; ?>_div"><?php echo $row_value[$ii];?></div>
+								<div id="<?php echo $Field;?>_<?php echo $row_value[0]; ?>_div"><?php echo $row_value[$ii];?></div>
 							</div>
 						</td>
-						<? $ii=$ii+1;
+						<?php $ii=$ii+1;
 					} while ($ii<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
 				
-					<td style="width:'<? echo floor($culumn_width);?>px'; text-align:center;">
-						<input name="delete" type="button" onClick="deleteRow(this,'<? echo $table;?>',<? echo $row_value[0]; ?>)" value="del"/>
+					<td style="width:'<?php echo floor($culumn_width);?>px'; text-align:center;">
+						<input name="delete" type="button" onClick="deleteRow(this,'<?php echo $table;?>',<?php echo $row_value[0]; ?>)" value="del"/>
 					</td>
 				</form>
 			</tr>
-			<? $i=$i+1; ## increase the counter to the next row.
+			<?php $i=$i+1; ## increase the counter to the next row.
 		} while ($i<$totalRows_value); ?>
 	</table>
-	<?  
+	<?php  
 	mysql_free_result($query);
-} 	else{echo "<br><b>Es wurden keine Newsletter-Empfänger gefunden.</b><br><br>";}
+} 	else{echo "<br><b>Es wurden keine Newsletter-EmpfÃ¤nger gefunden.</b><br><br>";}
 
 ?>
 <div id="table_result_error_messages" style="height:5px";></div>

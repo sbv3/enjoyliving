@@ -1,16 +1,16 @@
 <?php session_start();?>
-<?
+<?php
 echo $_POST["value"];
 $css_is_included=1;
 ?>
 <script>
 function jQuery(){}
 </script>
-<?
+<?php
 ini_set("include_path",ini_get("include_path").":/home/enjftfxb/www.enjoyliving.at/"); 
 require_once("Connections/usrdb_enjftfxb2_12_1.php");
 ?>
-<?
+<?php
 if($task=="update_task_prop")
 {
 	$prop=$_POST["name"];

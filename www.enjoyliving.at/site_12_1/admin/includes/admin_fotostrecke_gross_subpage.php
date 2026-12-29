@@ -1,4 +1,4 @@
-<?
+<?php
 $row_id=1;
 include("$adminpath/site_12_1/admin/admin_imageeditor.php");
 

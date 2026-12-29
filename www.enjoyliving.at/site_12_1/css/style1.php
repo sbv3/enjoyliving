@@ -44,16 +44,16 @@ body {margin-left: 0px;margin-top: 8px;margin-right: 0px;margin-bottom: 8px;back
 
 .banner {display: block;position: relative;text-align:center;}
 
-.register_schatten{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_Schatten_blau.png);background-size:contain;background-repeat:repeat-x;float:left;}
-.register_links{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_links_blau.png);background-size:contain;background-repeat:no-repeat;float:left;}
-.register:hover .register_links{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_links_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
-.register_links_selected{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_links_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
-.register_mitte{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_taste_Mitte_blau.png);background-size:contain;background-repeat:repeat-x;min-width:50px; float:left; text-align:left; padding-left:8px; padding-right:8px;float:left;}
-.register_mitte_selected{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_taste_Mitte_orange.png);background-size:contain;background-repeat:repeat-x;min-width:50px; float:left; text-align:left; padding-left:8px; padding-right:8px;float:left;}
-.register:hover .register_mitte{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_taste_Mitte_orange.png);background-size:contain;background-repeat:repeat-x;min-width:50px; float:left; text-align:left; padding-left:8px; padding-right:8px;float:left;}
-.register_rechts{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_rechts_blau.png);background-size:contain;background-repeat:no-repeat;float:left;}
-.register:hover .register_rechts{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_rechts_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
-.register_rechts_selected{background-image:url(<? echo $href_root;?>/site_12_1/css/Element_Tops_rechts_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
+.register_schatten{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_Schatten_blau.png);background-size:contain;background-repeat:repeat-x;float:left;}
+.register_links{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_links_blau.png);background-size:contain;background-repeat:no-repeat;float:left;}
+.register:hover .register_links{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_links_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
+.register_links_selected{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_links_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
+.register_mitte{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_taste_Mitte_blau.png);background-size:contain;background-repeat:repeat-x;min-width:50px; float:left; text-align:left; padding-left:8px; padding-right:8px;float:left;}
+.register_mitte_selected{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_taste_Mitte_orange.png);background-size:contain;background-repeat:repeat-x;min-width:50px; float:left; text-align:left; padding-left:8px; padding-right:8px;float:left;}
+.register:hover .register_mitte{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_taste_Mitte_orange.png);background-size:contain;background-repeat:repeat-x;min-width:50px; float:left; text-align:left; padding-left:8px; padding-right:8px;float:left;}
+.register_rechts{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_rechts_blau.png);background-size:contain;background-repeat:no-repeat;float:left;}
+.register:hover .register_rechts{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_rechts_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
+.register_rechts_selected{background-image:url(<?php echo $href_root;?>/site_12_1/css/Element_Tops_rechts_orange.png);background-size:contain;background-repeat:no-repeat;float:left;}
 .register_text{font-size:13px;font-weight:bold;color:#ffffff;text-decoration:none}
 .register:hover .register_text{font-size:13px;font-weight:bold;color:#ffffff;text-decoration:underline}
 
@@ -193,7 +193,7 @@ div#menu ul ul li:hover ul {
 }
 /*--bewirkt Hover-Effekt f&uuml;r IE &lt;7 auch f&uuml;r ul- und li-Elemente--*/
 *html body {
-	behavior:url(<? echo $_SERVER['DOCUMENT_ROOT']?>site_12_1/css/csshover3-source.htc);
+	behavior:url(<?php echo $_SERVER['DOCUMENT_ROOT']?>site_12_1/css/csshover3-source.htc);
 	font-size: 100%;
 }
 *html #menu ul li a {

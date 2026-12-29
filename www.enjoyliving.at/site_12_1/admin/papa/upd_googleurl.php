@@ -6,12 +6,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 <html>
 <head>
  <title>Google-URL</title>
- <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">				
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8">				
 
 </head>
 <body bgcolor="#FFFFFF" text="#000000">
 
-<?
+<?php
   $erf_date = date("Y-m-d");
 //  include ("kopf.php");
 ///		   echo "task: $task / formsok = $formsok ";
@@ -29,7 +29,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 	    or die ("Datenbank-Fehler beim update auf die Tabelle  --> $dbtable <-- ...")   ;
    }
    if ($task =="del"){
-///        					löschen aus der Tabelle googleurl
+///        					lÃ¶schen aus der Tabelle googleurl
       mysql_query("delete from  $dbtable 
   					where    `id` = '$id'  
 		       ")
@@ -40,12 +40,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 	<tr border="1" bordercolor="#00008B" bgcolor="#FFCC33">
 		<td width="132" align="left"><img src="/papa/admin_neu/img/logo_admin.gif" width="132" height="31"></td>
 		<td width="381" align="center" style="color:#000000; font-size:20px">Administrationsbereich</td>
-		<td width="128" align="left"><? echo "user: ".$user;?></td>
-		<? if(test_right($_SESSION['user'],"edit_users")=="true"){?>
+		<td width="128" align="left"><?php echo "user: ".$user;?></td>
+		<?php if(test_right($_SESSION['user'],"edit_users")=="true"){?>
 		<td width="116" align="right"><a href="/site_12_1/admin/user_admin_users.php">
 			<input type="button" value="Userverwaltung">
 		</a></td>
-		<? }?>
+		<?php }?>
 		<td width="59" align="right"><a href="menu.php?men_id=230">
 			<input type="button" value="Home">
 		</a></td>
@@ -82,7 +82,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 
     </tr>
     <tr border="1" bordercolor="#00008B" >
-    	<td colspan="4" bgcolor="#FFFFFF" type="text"><?
+    	<td colspan="4" bgcolor="#FFFFFF" type="text"><?php
 /// 								Select von der Tabelle  
  	 $dbtable="googleurl";                          		/// LOV f&uuml;r Ausgabe der Menu
      $result = mysql_query("SELECT * FROM $dbtable  where menu_id not in (select id from menu)"  )
@@ -92,12 +92,12 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 ?></td>
     	</tr><form name="anzeige" method="post" action="upd_googleurl.php">
     <tr border="1" bordercolor="#00008B" >
-    	<td height="40" bgcolor="#FFFFFF" type="text"><? echo "$ergebnis->googleurl"; ?></td>
+    	<td height="40" bgcolor="#FFFFFF" type="text"><?php echo "$ergebnis->googleurl"; ?></td>
     	<td height="40" bgcolor="#FFFFFF">
     		<select name="sel_menu" size="1" style="width:200px">
-    			<?
+    			<?php
 		 echo "<option value=''>  </option>";
-         $cmd_sql = "SELECT * FROM menu   where active = 'A' ORDER BY hierarchy_level " ;
+         $cmd_sql = "SELECT * FROM menu   where active = 'A' ORDER BY xxx_hierarchy_level " ;
          $recs = mysql_query($cmd_sql);
          $row_anz = mysql_num_rows($recs);
          for ($i=0; $i<$row_anz; $i++)
@@ -105,16 +105,16 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 	      $r = mysql_fetch_array($recs);
 	
          ///if ($ergebnis->element_layout_id=="$r[id]"){$xselect="selected";}else{$xselect="";}
-          echo "<option value='$r[id]'>$r[hierarchy_level]&nbsp; /  &nbsp;$r[description]&nbsp;&nbsp; / &nbsp;&nbsp; $r[sort]</option>";
+          echo "<option value='{$r['id']}'>{$r['xxx_hierarchy_level']}&nbsp; /  &nbsp;{$r['description']}&nbsp;&nbsp; / &nbsp;&nbsp; {$r['sort']}</option>";
          }
         ?>
     			</select>
     		<span class="feldrahmen_normal">
     		<input type="hidden" name="task" value="save">
-    		<input type="hidden" name="urlid"       value="<?echo "$ergebnis->id";?>">
-    		<input type="hidden" name="f_googleurl" value="<?echo "$ergebnis->googleurl";?>">
+    		<input type="hidden" name="urlid"       value="<?php echo "$ergebnis->id";?>">
+    		<input type="hidden" name="f_googleurl" value="<?php echo "$ergebnis->googleurl";?>">
     		</span></td>
-    	<td type="text"bgcolor="#FFFFFF" height="40"> <a href="upd_googleurl.php?task=del&id=<?echo"$ergebnis->id";?>">
+    	<td type="text"bgcolor="#FFFFFF" height="40"> <a href="upd_googleurl.php?task=del&id=<?php echo"$ergebnis->id";?>">
     		<input type="button" value="Delete">
     	</a>
     	<td type="text" bgcolor="#FFFFFF" height="40"><span class="feldrahmen_normal">
@@ -122,7 +122,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
     	</span>	
     	</tr></form>
     <tr border="1" bordercolor="#00008B" >
-    	<td colspan="4" bgcolor="#FFFFFF" type="text"><?
+    	<td colspan="4" bgcolor="#FFFFFF" type="text"><?php
 	}
 ?></td>
     	</tr>

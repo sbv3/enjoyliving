@@ -1,4 +1,4 @@
-<?
+<?php
 class Timer{
   public $timerStart;
   public $timerEnd;
@@ -17,7 +17,7 @@ class Timer{
   public function get(){
     if($this->timerEnd == 0) $this->stop();
       $duration = $this->timerEnd - $this->timerStart;
-	  ?><script>console.log("iterations: " + <? echo $this->iteration;?>); console.log("execution time: " + <? echo $duration ?> + ' seconds');</script><?
+	  ?><script>console.log("iterations: " + <?php echo $this->iteration;?>); console.log("execution time: " + <?php echo $duration ?> + ' seconds');</script><?php
   }
 }
 

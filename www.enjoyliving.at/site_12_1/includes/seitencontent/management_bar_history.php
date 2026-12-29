@@ -1,4 +1,4 @@
-<?
+<?php
 $visitor->load_visited_menu_ids();
 $menus=array_keys($visitor->visited_menu_ids);
 $menus=array_unique($menus);
@@ -18,7 +18,7 @@ if(typeof (jQuery_easing_loaded)=="undefined")
 function load_history()
 {
 	//$('#histroy_result').load("/site_12_1/includes/seitencontent/xxx.php"
-	$('#histroy_result').load("/site_12_1/includes/seitencontent/management_bar_history_backend.php?menu_ids=<? echo $menus;?>&elem_id=<? echo $elem_id;?>&used_menu_id=<? echo $active_menu_id?>&css_is_included=1"
+	$('#histroy_result').load("/site_12_1/includes/seitencontent/management_bar_history_backend.php?menu_ids=<?php echo $menus;?>&elem_id=<?php echo $elem_id;?>&used_menu_id=<?php echo $active_menu_id?>&css_is_included=1"
 	,function(){
 		$("[name='management_tab1_list']").slideToggle("fast");
 		$("[name='management_tab1_selected']").toggle();

@@ -1,13 +1,13 @@
 #!/usr/local/php5/bin/php-cli
 <?php session_start();?>
-<?
+<?php
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 
 $cache_sites_q=mysql_query("select id,top_menu_id,host_string from sites");
 while ($cache_sites_r=mysql_fetch_assoc($cache_sites_q))
 {
-	$cache_sites=$cache_sites_r[id];
-	$top_menu_id=$cache_sites_r[top_menu_id];
+	$cache_sites=$cache_sites_r['id'];
+	$top_menu_id=$cache_sites_r['top_menu_id'];
 	$host_string=$cache_sites_r['host_string'];
 	$href_root="http://".$host_string;
 

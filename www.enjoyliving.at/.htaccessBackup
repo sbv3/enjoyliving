@@ -1,0 +1,403 @@
+RewriteEngine On
+#####neue Variante site_11_1
+
+RewriteRule ^neuesmag/(.*).php$ /site_11_1/basislayout.php?googleurl=/$1.html [QSA]
+RewriteRule ^neuesmag/(.*).php/(.*)$ /site_11_1/basislayout.php?googleurl=/$1.html/$2 [QSA]
+
+RewriteRule ^neuesmag/(.*).html$ /site_11_1/basislayout.php?googleurl=/$1.html [QSA]
+RewriteRule ^neuesmag/(.*).html/([0-9]+)$ /site_11_1/basislayout.php?googleurl=/$1.html&subpage=$2 [QSA]
+RewriteRule ^neuesmag/(.*).html/(.*)$ /site_11_1/basislayout.php?googleurl=/$1.html/$2 [QSA]
+
+RewriteRule ^neuesmag/(.*),(.*)$ /site_11_1/basislayout.php?googleurl=/$1/&zodiacID=$2 [QSA]
+RewriteRule ^neuesmag/(.*)$ /site_11_1/basislayout.php?googleurl=/$1 [QSA]
+
+
+
+#####neue Variante 2011
+
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+).html$ /site_11_1/basislayout.php?googleurl=/$1.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+).html/$ /site_11_1/basislayout.php?googleurl=/$1.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1.html&subpage=$2
+RewriteRule ^neuesmagazin/([0-9a-z_-]+).html/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1.html&subpage=$2
+RewriteRule ^neuesmagazin/([0-9a-z_-]+).html/([0-9a-z_-]+),([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1.html&subpage=$2&getcode=$3
+
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).php$ /site_11_1/basislayout.php?googleurl=/$1/$2.php
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /site_11_1/basislayout.php?googleurl=/$1/$2.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2.html&subpage=$3
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2.html&subpage=$3/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+),([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2.html&subpage=$3&getcode=$4
+
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3.html&subpage=$4
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3.html&subpage=$4/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+),([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3.html&subpage=$4&getcode=$5
+
+
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4.html&subpage=$5
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4.html&subpage=$5/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+),([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4.html&subpage=$5&getcode=$6
+
+
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5.html&subpage=$6
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5.html&subpage=$6/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+),([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5.html&subpage=$6&getcode=$7
+
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5/$6.html
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5/$6.html&subpage=$7
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5/$6.html&subpage=$7/
+RewriteRule ^neuesmagazin/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+),([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/$1/$2/$3/$4/$5/$6.html&subpage=$7&getcode=$8
+
+
+###HOROSKOPE NEUESMAGAZIN
+#####Horoskope
+RewriteRule ^neuesmagazin/horoskope/$ /site_11_1/basislayout.php?googleurl=/horoskope.html
+RewriteRule ^neuesmagazin/horoskope$ /site_11_1/basislayout.php?googleurl=/horoskope.html
+RewriteRule ^neuesmagazin/horoskope/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/horoskope.html&horoskop=$1
+RewriteRule ^neuesmagazin/horoskope/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/horoskope.html&horoskop=$1
+RewriteRule ^neuesmagazin/horoskope/([0-9a-z_-]+)/([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/horoskope.html&horoskop=$1&horoskopID=$2
+RewriteRule ^neuesmagazin/horoskope/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/horoskope.html&horoskop=$1&horoskopID=$2
+RewriteRule ^neuesmagazin/horoskope/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)/$ /site_11_1/basislayout.php?googleurl=/horoskope.html&horoskop=$1&horoskopID=$2&zodiacID=$3
+RewriteRule ^neuesmagazin/horoskope/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)$ /site_11_1/basislayout.php?googleurl=/horoskope.html&horoskop=$1&horoskopID=$2&zodiacID=$3
+
+
+#####Horoskope
+RewriteRule ^horoskope/$ /page/site/horoskop/horoskop.php
+RewriteRule ^horoskope$ /page/site/horoskop/horoskop.php
+RewriteRule ^horoskope/([0-9a-z_-]+)$ /page/site/horoskop/horoskop.php?horoskop=$1
+RewriteRule ^horoskope/([0-9a-z_-]+)/$ /page/site/horoskop/horoskop.php?horoskop=$1
+RewriteRule ^horoskope/([0-9a-z_-]+)/([0-9a-z_-]+)$ /page/site/horoskop/horoskop.php?horoskop=$1&horoskopID=$2
+RewriteRule ^horoskope/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /page/site/horoskop/horoskop.php?horoskop=$1&horoskopID=$2
+RewriteRule ^horoskope/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)/$ /page/site/horoskop/horoskop.php?horoskop=$1&horoskopID=$2&zodiacID=$3
+RewriteRule ^horoskope/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)$ /page/site/horoskop/horoskop.php?horoskop=$1&horoskopID=$2&zodiacID=$3
+###korrektur
+RewriteRule ^ernaehrung-magazin/rezeptexxx/ /ernaehrung-magazin/rezepte/
+####forum
+RewriteRule ^forum/ /page/tools/forum.php
+RewriteRule ^forum /page/tools/forum.php
+####yakult
+RewriteRule ^ernaehrung-magazin/gesunder-darm/ernaehre-dich-gesund.html,([0-9a-z_-]+)$ /page/site/magazin_artikel.php?thema=gesunder-darm&artikel=ernaehre-dich-gesund&hauptkategorie=ernaehrung&getcard=$1
+###shoppingtipp
+RewriteRule ^shopping-tipp/$ /page/tools/geschenketipps.php
+RewriteRule ^shopping-tipp$ /page/tools/geschenketipps.php
+RewriteRule ^shopping-tipp/([0-9a-z_-]+).html$ /page/tools/geschenketipps.php?googleurl=$1
+RewriteRule ^shopping-tipp/([0-9a-z_-]+).html/$ /page/tools/geschenketipps.php?googleurl=$1
+#######################################Korrekturen und OLD
+RewriteRule ^anbieter/([0-9a-z_-]+),([0-9a-z_-]+)/$ /page/guide/basic.php?page=$1&fid=$2
+RewriteRule ^werben/([0-9a-z_-]+) /page/info2.php?id=enjoyliving
+RewriteRule ^presse/([0-9a-z_-]+)/$ /page/info2.php?id=presse&pid=$1
+RewriteRule ^page/eventSearch.php /page/eventSearch1.php
+RewriteRule ^page/offerSearch.php /page/offerSearch1.php
+RewriteRule ^page/quickSearch.php /page/verzeichnis.php
+RewriteRule ^page/searchResult.php /page/verzeichnis.php
+###VERZEICHNIs ALT
+RewriteRule ([0-9a-z_-]+)/anbietersuche/([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+) /page/verzeichnis.php?search=1&suchbegriff=$3&stadt=$4&bundesland=all&dosearch=all 
+RewriteRule ([0-9a-z_-]+)/anbietersuche/suche/([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+) /page/verzeichnis.php
+RewriteRule ([0-9a-z_-]+)/angebote/([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+) /page/offerSearch1.php?searcher=1&suchbegriff1=$3&stadt1=$4
+RewriteRule ([0-9a-z_-]+)/veranstaltungen/([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+) /page/eventSearch1.php?searcher=1&suchbegriff1=$3&stadt1=$4&DAY_DATE=$5&DAY_RDATE=$6&MONTH_DATE=$7&MONTH_RDATE=$8
+RewriteRule ^([0-9a-z_-]+)/anbietersuche/$ /page/verzeichnis.php
+RewriteRule ^([0-9a-z_-]+)/anbietersuche/suche/$ /page/verzeichnis.php
+RewriteRule ^([0-9a-z_-]+)/angebote/$ /page/offerSearch1.php
+RewriteRule ^([0-9a-z_-]+)/veranstaltungen/$ /page/eventSearch1.php
+
+####MAGAZIN
+RewriteRule ^magazin$ /page/site/magazin_overview.php?hauptkategorie=gesundheit
+RewriteRule ^magazin/$ /page/site/magazin_overview.php?hauptkategorie=gesundheit
+#helper für schreibfehler bei ernährung
+RewriteRule ^ernaherung-magazin$ /page/site/magazin_overview.php?hauptkategorie=ernaehrung
+RewriteRule ^ernaherung-magazin/$ /page/site/magazin_overview.php?hauptkategorie=ernaehrung
+RewriteRule ^ernaherung-magazin/([0-9a-z_-]+)$ /page/site/magazin_overview.php?hauptkategorie=ernaehrung&thema=$1
+RewriteRule ^ernaherung-magazin/([0-9a-z_-]+)/$ /page/site/magazin_overview.php?hauptkategorie=ernaehrung&thema=$1
+RewriteRule ^ernaherung-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /page/site/magazin_artikel.php?hauptkategorie=ernaehrung&thema=$1&artikel=$2
+
+#####Kapitel ernähtrung
+RewriteRule ^ernaherung-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /page/site/magazin_artikel.php?hauptkategorie=ernaehrung&thema=$1&artikel=$2&kapitel=$3
+#####Kapitel rest
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).html/([0-9a-z_-]+)$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3&kapitel=$4
+RewriteRule ^([0-9a-z_-]+)-magazin/(.)([0-9a-z_-]+).html/([0-9a-z_-]+)$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3&kapitel=$4
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).htm/([0-9a-z_-]+)$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3&kapitel=$4
+RewriteRule ^([0-9a-z_-]+)-magazin/(.)([0-9a-z_-]+).htm/([0-9a-z_-]+)$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3&kapitel=$4
+###Kapitel Korrekt
+RewriteRule ^([0-9a-z_-]+)-magazin//.html$ /page/site/magazin_overview.php?hauptkategorie=$1
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/html$ /page/news_liste.php?hauptkategorie=$1&buchstabe=$2
+RewriteRule ^([0-9a-z_-]+)-magazin/.html$ /page/site/magazin_overview.php?hauptkategorie=$1
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/.html$ /page/news_liste.php?hauptkategorie=$1&buchstabe=$2
+
+#
+RewriteRule ^page/([0-9a-z_-]+)-magazin$ /page/site/magazin_overview.php?hauptkategorie=$1
+RewriteRule ^page/([0-9a-z_-]+)-magazin/$ /page/site/magazin_overview.php?hauptkategorie=$1
+RewriteRule ^page/([0-9a-z_-]+)-magazin/([0-9a-z_-]+)$ /page/site/magazin_overview.php?hauptkategorie=$1&thema=$2
+RewriteRule ^page/([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/$ /page/site/magazin_overview.php?hauptkategorie=$1&thema=$2
+RewriteRule ^page/([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+RewriteRule ^page/([0-9a-z_-]+)-magazin/(.)([0-9a-z_-]+).html$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+RewriteRule ^page/([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).htm$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+RewriteRule ^page/([0-9a-z_-]+)-magazin/(.)([0-9a-z_-]+).htm$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+#
+RewriteRule ^([0-9a-z_-]+)-magazin$ /page/site/magazin_overview.php?hauptkategorie=$1
+RewriteRule ^([0-9a-z_-]+)-magazin/$ /page/site/magazin_overview.php?hauptkategorie=$1
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)$ /page/site/magazin_overview.php?hauptkategorie=$1&thema=$2
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/$ /page/site/magazin_overview.php?hauptkategorie=$1&thema=$2
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).html$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+RewriteRule ^([0-9a-z_-]+)-magazin/(.)([0-9a-z_-]+).html$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+RewriteRule ^([0-9a-z_-]+)-magazin/([0-9a-z_-]+)/([0-9a-z_-]+).htm$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+RewriteRule ^([0-9a-z_-]+)-magazin/(.)([0-9a-z_-]+).htm$ /page/site/magazin_artikel.php?hauptkategorie=$1&thema=$2&artikel=$3
+
+################buchtipp
+RewriteRule ^([0-9a-z_-]+)-buchtipp$ /page/buchtipp2.php?hauptkategorie=$1
+RewriteRule ^([0-9a-z_-]+)-buchtipp/$ /page/buchtipp2.php?hauptkategorie=$1
+RewriteRule ^([0-9a-z_-]+)-buchtipp/([0-9a-z_-]+)$ /page/buchtipp2.php?hauptkategorie=$1&buchtipp=$2
+RewriteRule ^([0-9a-z_-]+)-buchtipp/([0-9a-z_-]+)/$ /page/buchtipp2.php?hauptkategorie=$1&buchtipp=$2
+#################
+RewriteRule ^gesundheit/$ /page/gesundheit/index.php
+RewriteRule ^beauty/$ /page/gesundheit/index.php
+RewriteRule ^gewinnspiel/$ /page/gewinnspiel.php
+RewriteRule ^gewinnspiel$ /page/gewinnspiel.php
+RewriteRule ^ecards/$ /page/tools/ecard.php
+
+#################################################INFO
+##ALT Info SEITEN
+RewriteRule ^page/index.php$ /page/start.php
+
+####NEU INFO SEITEN
+RewriteRule ^kontakt/$ /page/info2.php?id=impressum
+RewriteRule ^impressum/$ /page/info2.php?id=impressum
+RewriteRule ^merkliste-anbieter/$ /page/verzeichnis.php?do=merkliste
+RewriteRule ^merkliste-angebote/$ /page/offerSearch1.php?do=merkliste
+RewriteRule ^merkliste-veranstaltungen/$ /page/eventSearch1.php?do=merkliste
+RewriteRule ^enjoyliving$ /page/info2.php?id=enjoyliving
+RewriteRule ^werbung/werbeformen$ /page/info2.php?id=werben
+RewriteRule ^werbung/werbeformen/$ /page/info2.php?id=werben
+RewriteRule ^werbung/$ /page/info2.php?id=werben
+
+RewriteRule ^werbung/produkte$ /page/info2.php?id=gesundheitsverzeichnis
+RewriteRule ^werbung/light-eintrag$ /page/info2.php?id=light
+RewriteRule ^werbung/basis-eintrag$ /page/info2.php?id=basis
+RewriteRule ^werbung/produktvergleich$ /page/info2.php?id=vergleich
+RewriteRule ^werbung/mediadaten$ /page/info2.php?id=mediadaten
+RewriteRule ^werbung/preiseformate$ /page/info2.php?id=preiseformate
+RewriteRule ^werbung/produkt-agb$ /page/info2.php?id=impressum
+RewriteRule ^werbung/produkte$ /page/info2.php?id=gesundheitsverzeichnis
+RewriteRule ^werbung/registrieren-1,$ /gesundeseiten/popup.php?code=registrieren-1
+RewriteRule ^werbung/registrieren-1$ /gesundeseiten/popup.php?code=registrieren-1
+
+RewriteRule ^gesundheitsverzeichnis/$ /page/info2.php?id=gesundheitsverzeichnis
+RewriteRule ^gesundheitsverzeichnis$ /page/info2.php?id=gesundheitsverzeichnis
+RewriteRule ^gesundheitsverzeichnis/([0-9a-z_-]+)$ /page/info2.php?id=$1
+
+RewriteRule ^unternehmen/$ /page/info2.php?id=unternehmen
+RewriteRule ^unternehmen$ /page/info2.php?id=unternehmen
+RewriteRule ^unternehmen/([0-9a-z_-]+)$ /page/info2.php?id=$1
+RewriteRule ^unternehmen/([0-9a-z_-]+)/$ /page/info2.php?id=$1
+RewriteRule ^rss/$ /page/info2.php?id=rss
+RewriteRule ^rss$ /page/info2.php?id=rss
+RewriteRule ^newsletter-abbestellen/$ /page/info2.php?id=newsletter-abbestellen
+RewriteRule ^newsletter/$ /page/info2.php?id=newsletter
+RewriteRule ^newsletter$ /page/info2.php?id=newsletter
+RewriteRule ^newsletter/newsletter-([0-9a-z_-]+)$ /page/newsletter/newsletter.php?nldatum=$1
+RewriteRule ^suche/$ /page/info2.php?id=suche
+RewriteRule ^sitemap/$ /page/info2.php?id=sitemap
+RewriteRule ^presse/$ /page/info2.php?id=presseintro
+RewriteRule ^presse$ /page/info2.php?id=presseintro
+RewriteRule ^presse/mitteilungen$ /page/info2.php?id=presse
+RewriteRule ^presse/mitteilungen/$ /page/info2.php?id=presse
+RewriteRule ^presse/mitteilungen/([0-9a-z_-]+)$ /page/info2.php?id=presse&pid=$1
+RewriteRule ^presse/mitteilungen/([0-9a-z_-]+)/$ /page/info2.php?id=presse&pid=$1
+RewriteRule ^presse/pressespiegel$ /page/info2.php?id=pressespiegel
+RewriteRule ^presse/listing$ /page/info2.php?id=listing
+RewriteRule ^presse/listing/$ /page/info2.php?id=listing
+RewriteRule ^presse/presseverteiler$ /page/info2.php?id=presseverteiler
+RewriteRule ^presse/presseverteiler/$ /page/info2.php?id=presseverteiler
+RewriteRule ^presse/pressekontakt$ /page/info2.php?id=pressekontakt
+RewriteRule ^presse/pressekontakt/$ /page/info2.php?id=pressekontakt
+RewriteRule ^anbieter-gesundheit/$ /page/info2.php?id=anbieter-gesundheit
+RewriteRule ^anbieter-natur_umwelt/$ /page/info2.php?id=anbieter-natur_umwelt
+RewriteRule ^anbieter-beauty/$ /page/info2.php?id=anbieter-beauty
+RewriteRule ^anbieter-ernaehrung/$ /page/info2.php?id=anbieter-ernaehrung
+RewriteRule ^anbieter-frau_familie/$ /page/info2.php?id=anbieter-frau_familie
+RewriteRule ^anbieter-geist_seele/$ /page/info2.php?id=anbieter-geist_seele
+RewriteRule ^anbieter-fit_vital/$ /page/info2.php?id=anbieter-fit_vital
+RewriteRule ^anbieter-home_living/$ /page/info2.php?id=anbieter-home_living
+###
+
+#############################################VERZEICHNIS NEU
+#############################################verzeichnis only
+##DE
+RewriteRule ^de/gesundeseiten/$ /gesundeseiten/index_de.php?land=de
+RewriteRule ^de/gesundeseiten/$ /gesundeseiten/index_de.php?land=de
+##AT
+RewriteRule ^verzeichnis/$ /page/verzeichnis.php
+RewriteRule ^gesundeseiten/$ /gesundeseiten/index.php
+
+RewriteRule ^verzeichnis$ /page/verzeichnis.php
+RewriteRule ^gesundeseiten$ /gesundeseiten/index.php
+
+RewriteRule ^verzeichnis,suchbegriffe$ /page/verzeichnis.php?do=suchbegriffe
+RewriteRule ^gesundeseiten,suchbegriffe$ /gesundeseiten/index.php?do=suchbegriffe
+
+RewriteRule ^verzeichnis,neue$ /page/verzeichnis.php?do=neue
+RewriteRule ^gesundeseiten,neue$ /gesundeseiten/index.php?do=neue
+
+RewriteRule ^verzeichnis,merkliste$ /page/verzeichnis.php?do=merkliste
+RewriteRule ^gesundeseiten,merkliste$ /gesundeseiten/index.php?do=merkliste
+
+RewriteRule ^verzeichnis,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?search=1&suchbegriff=$1&stadt=$2&bundesland=$3&dosearch=all
+RewriteRule ^verzeichnis,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?search=1&suchbegriff=$1&stadt=$2&bundesland=$3&dosearch=$4
+RewriteRule ^gesundeseiten,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?search=1&suchbegriff=$1&stadt=$2&bundesland=$3&dosearch=$4
+
+
+RewriteRule ^verzeichnis,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?search=1&suchbegriff=$1&stadt=$2&bundesland=$3&pos=$4&dosearch=all
+RewriteRule ^verzeichnis,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?search=1&suchbegriff=$1&stadt=$2&bundesland=$3&pos=$5&dosearch=$4
+RewriteRule ^gesundeseiten,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?search=1&suchbegriff=$1&stadt=$2&bundesland=$3&pos=$5&dosearch=$4
+#################################################Verzeichnis channel
+RewriteRule ^verzeichnis/([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/$ /page/verzeichnis.php?channelA=$1
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/$ /gesundeseiten/index.php?channelA=$1
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&search=1&suchbegriff=$2&stadt=$3&bundesland=$4&pos=$5&dosearch=select
+RewriteRule ^gesundeseiten/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&search=1&suchbegriff=$2&stadt=$3&bundesland=$4&pos=$5&dosearch=select
+RewriteRule ^verzeichnis/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&search=1&suchbegriff=$2&stadt=$3&bundesland=$4&pos=$6&dosearch=$5
+RewriteRule ^gesundeseiten/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&search=1&suchbegriff=$2&stadt=$3&bundesland=$4&pos=$6&dosearch=$5
+##################################################Verzeichnis maincat
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /page/verzeichnis.php?channelA=$1&maincatA=$2
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /gesundeseiten/index.php?channelA=$1&maincatA=$2
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2&pos=$3
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&pos=$3
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2&search=1&suchbegriff=$3&stadt=$4&bundesland=$5&pos=$6&dosearch=select
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&search=1&suchbegriff=$3&stadt=$4&bundesland=$5&pos=$6&dosearch=select
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2&search=1&suchbegriff=$3&stadt=$4&bundesland=$5&pos=$7&dosearch=$6
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&search=1&suchbegriff=$3&stadt=$4&bundesland=$5&pos=$7&dosearch=$6
+################################################Verzeichnis subcat
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2&subcatA=$3
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&subcatA=$3
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /page/verzeichnis.php?channelA=$1&maincatA=$2&subcatA=$3
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+)/$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&subcatA=$3
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2&subcatA=$3&pos=$4
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&subcatA=$3&pos=$4
+
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2&subcatA=$3&search=1&suchbegriff=$4&stadt=$5&bundesland=$6&pos=$7&dosearch=select
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&subcatA=$3&search=1&suchbegriff=$4&stadt=$5&bundesland=$6&pos=$7&dosearch=select
+RewriteRule ^verzeichnis/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /page/verzeichnis.php?channelA=$1&maincatA=$2&subcatA=$3&search=1&suchbegriff=$4&stadt=$5&bundesland=$6&pos=$8&dosearch=$7
+RewriteRule ^gesundeseiten/([0-9a-z_-]+)/([0-9a-z_-]+)/([0-9a-z_-]+),suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/index.php?channelA=$1&maincatA=$2&subcatA=$3&search=1&suchbegriff=$4&stadt=$5&bundesland=$6&pos=$8&dosearch=$7
+
+############################################KJALENDER
+RewriteRule ^gesundeseiten-kalender/$ /gesundeseiten/kalender.php
+RewriteRule ^kalender/$ /gesundeseiten/kalender.php
+
+RewriteRule ^gesundeseiten-kalender$ /gesundeseiten/kalender.php
+RewriteRule ^kalender$ /gesundeseiten/kalender.php
+
+RewriteRule ^gesundeseiten-kalender,merkliste$ /gesundeseiten/kalender.php?do=merkliste
+RewriteRule ^kalender,merkliste$ /gesundeseiten/kalender.php?do=merkliste
+
+RewriteRule ^page/gesundeseiten-kalender,([0-9a-z_-]+)$ /gesundeseiten/kalender.php?pos=$1
+RewriteRule ^gesundeseiten-kalender,([0-9a-z_-]+)$ /gesundeseiten/kalender.php?pos=$1
+RewriteRule ^kalender,([0-9a-z_-]+)$ /gesundeseiten/kalender.php?pos=$1
+
+RewriteRule ^page/gesundeseiten-kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6
+RewriteRule ^gesundeseiten-kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6
+RewriteRule ^page/kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6
+RewriteRule ^kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6
+
+RewriteRule ^page/gesundeseiten-kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6&pos=$7
+RewriteRule ^gesundeseiten-kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6&pos=$7
+RewriteRule ^page/kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6&pos=$7
+RewriteRule ^kalender,suche,([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/kalender.php?searcher=1&suchbegriff=$1&stadt=$2&DAY_DATE=$3&MONTH_DATE=$4&DAY_RDATE=$5&MONTH_RDATE=$6&pos=$7
+############################################## ANGEBOTE
+RewriteRule ^page/gesundeseiten-angebote/$ /gesundeseiten/angebote.php
+RewriteRule ^gesundeseiten-angebote/$ /gesundeseiten/angebote.php
+RewriteRule ^angebote/$ /gesundeseiten/angebote.php
+
+RewriteRule ^page/gesundeseiten-angebote$ /gesundeseiten/angebote.php
+RewriteRule ^gesundeseiten-angebote$ /gesundeseiten/angebote.php
+RewriteRule ^angebote$ /gesundeseiten/angebote.php
+RewriteRule ^angebote,merkliste$ /gesundeseiten/angebote.php?do=merkliste
+
+RewriteRule ^gesundeseiten-angebote,([0-9a-z_-]+)$ /gesundeseiten/angebote.php?pos=$1
+RewriteRule ^angebote,([0-9a-z_-]+)$ /gesundeseiten/angebote.php?pos=$1
+
+RewriteRule ^gesundeseiten-angebote,suche,([0-9a-z_-]+)$ /gesundeseiten/angebote.php?searcher=1&suchbegriff=$1
+RewriteRule ^angebote,suche,([0-9a-z_-]+)$ /gesundeseiten/angebote.php?searcher=1&suchbegriff=$1
+
+RewriteRule ^gesundeseiten-angebote,suche,([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/angebote.php?searcher=1&suchbegriff=$1&pos=$2
+RewriteRule ^angebote,suche,([0-9a-z_-]+),([0-9a-z_-]+)$ /gesundeseiten/angebote.php?searcher=1&suchbegriff=$1&pos=$2
+#############################################Visitenkarte NEU
+
+RewriteRule ^anbieter/([0-9]+)-([0-9]+),([0-9]+),$ /page/guide/basic.php?page=$1&fid=$3&evid=$2
+RewriteRule ^anbieter/([0-9]+)-([0-9]+),([0-9]+)$ /page/guide/basic.php?page=$1&fid=$3&evid=$2
+RewriteRule ^anbieter/([0-9]+)-([0-9]+),([0-9]+),([0-9]+)$ /page/guide/basic.php?page=$1&fid=$3&evid=$2&no=$4
+RewriteRule ^anbieter/([0-9]+)-([0-9]+),([0-9]+),([0-9]+),$ /page/guide/basic.php?page=$1&fid=$3&evid=$2&no=$4
+
+RewriteRule ^anbieter/([0-9]+)-1-([0-9]+),([0-9]+),$ /page/guide/basic.php?page=$1&fid=$3&evid=$2&eintrag=3
+RewriteRule ^anbieter/([0-9]+)-1-([0-9]+),([0-9]+)$ /page/guide/basic.php?page=$1&fid=$3&evid=$2&eintrag=3
+RewriteRule ^anbieter/([0-9]+)-1-([0-9]+),([0-9]+),([0-9]+)$ /page/guide/basic.php?page=$1&fid=$3&evid=$2&no=$4&eintrag=3
+RewriteRule ^anbieter/([0-9]+)-1-([0-9]+),([0-9]+),([0-9]+),$ /page/guide/basic.php?page=$1&fid=$3&evid=$2&no=$4&eintrag=3
+
+RewriteRule ^anbieter/([0-9]+),([0-9]+),([0-9]+)$ /page/guide/basic.php?page=$1&fid=$2&no=$3
+RewriteRule ^anbieter/([0-9]+),([0-9]+),([0-9]+),$ /page/guide/basic.php?page=$1&fid=$2&no=$3
+RewriteRule ^anbieter/([0-9]+),([0-9a-z_-]+)$ /page/guide/basic.php?page=$1&fid=$2
+RewriteRule ^anbieter/([0-9]+),([0-9a-z_-]+),$ /page/guide/basic.php?page=$1&fid=$2
+####anbieter subdomain
+RewriteRule ^([0-9a-z_-]+).enjoyliving.at$ /page/guide/basic.php?page=1&fid=$1
+
+RewriteRule ^anbieter/([0-9]+),([0-9]+),([0-9]+),angebot([0-9]+),$ /page/guide/basic.php?page=$1&fid=$2&no=$3&of_id=$4
+RewriteRule ^anbieter/([0-9]+),([0-9]+),([0-9]+),angebot([0-9]+)$ /page/guide/basic.php?page=$1&fid=$2&no=$3&of_id=$4
+RewriteRule ^anbieter/([0-9]+),([0-9]+),angebot([0-9]+),$ /page/guide/basic.php?page=$1&fid=$2&of_id=$3
+RewriteRule ^anbieter/([0-9]+),([0-9]+),angebot([0-9]+)$ /page/guide/basic.php?page=$1&fid=$2&of_id=$3
+
+RewriteRule ^anbieter/([0-9]+),([0-9]+),([0-9]+),veranstaltung([0-9]+),$ /page/guide/basic.php?page=$1&fid=$2&no=$3&eve_id=$4
+RewriteRule ^anbieter/([0-9]+),([0-9]+),([0-9]+),veranstaltung([0-9]+)$ /page/guide/basic.php?page=$1&fid=$2&no=$3&eve_id=$4
+RewriteRule ^anbieter/([0-9]+),([0-9]+),veranstaltung([0-9]+),$ /page/guide/basic.php?page=$1&fid=$2&eve_id=$3
+RewriteRule ^anbieter/([0-9]+),([0-9]+),veranstaltung([0-9]+)$ /page/guide/basic.php?page=$1&fid=$2&eve_id=$3
+RewriteRule ^anbieter/([0-9]+)/artikeldetail,([0-9a-z_-]+)$ /page/guide/basic.php?page=6&fid=$1&id=$2
+
+##############################PREMIUM EINTRAG
+RewriteRule ^web/([0-9a-z_-]+)$ /guide/var0/index.php?id=$1
+RewriteRule ^web/([0-9a-z_-]+)/$ /guide/var0/index.php?id=$1
+RewriteRule ^web/([0-9a-z_-]+)/offers.php /guide/var0/index.php?id=$1
+
+################webguide premium
+RewriteRule ^([0-9a-z_-]+)-web/$ /guide/var0/page.php?googleweburl=$1&page=content
+RewriteRule ^([0-9a-z_-]+)-web$ /guide/var0/page.php?googleweburl=$1&page=content
+RewriteRule ^([0-9a-z_-]+)-web/page$ /guide/var0/page.php?googleweburl=$1&page=content
+RewriteRule ^([0-9a-z_-]+)-web/page/$ /guide/var0/page.php?googleweburl=$1&page=content
+RewriteRule ^([0-9a-z_-]+)-web/page,([0-9a-z_-]+)$ /guide/var0/page.php?googleweburl=$1&page=content&code=$2
+RewriteRule ^([0-9a-z_-]+)-web/page,([0-9a-z_-]+),([0-9a-z_-]+)$ /guide/var0/page.php?googleweburl=$1&page=content&code=$2&sub=$3
+RewriteRule ^([0-9a-z_-]+)-web/angebote$ /guide/var0/page.php?googleweburl=$1&page=offer
+RewriteRule ^([0-9a-z_-]+)-web/angebote,([0-9a-z_-]+)$ /guide/var0/page.php?googleweburl=$1&page=offer&ang_id=$2
+RewriteRule ^([0-9a-z_-]+)-web/veranstaltungen$ /guide/var0/page.php?googleweburl=$1&page=event
+RewriteRule ^([0-9a-z_-]+)-web/veranstaltungen,([0-9a-z_-]+)$ /guide/var0/page.php?googleweburl=$1&page=event&eve_id=$2
+RewriteRule ^([0-9a-z_-]+)-web/veranstaltungen,([0-9a-z_-]+),anmelden$ /guide/var0/page.php?googleweburl=$1&page=event&eve_id=$2&anmelden=1
+RewriteRule ^([0-9a-z_-]+)-web/guestbook$ /guide/var0/page.php?googleweburl=$1&page=guestbook
+RewriteRule ^([0-9a-z_-]+)-web/guestbook,beitrag$ /guide/var0/page.php?googleweburl=$1&page=guestbook&write=1
+RewriteRule ^([0-9a-z_-]+)-web/branchen$ /guide/var0/page.php?googleweburl=$1&page=branchen
+RewriteRule ^([0-9a-z_-]+)-web/oeffnungszeiten$ /guide/var0/page.php?googleweburl=$1&page=open
+
+#######Neue rezepte kat
+RewriteRule ^page/tools/rezepte.php$ /ernaehrung-magazin/rezepte
+RewriteRule ^page/tools/rezepte.php?rid=1&kategorie=$ /ernaehrung-magazin/rezepte
+
+####error dok
+ErrorDocument 404 /page/start.php
+

@@ -3,7 +3,7 @@
 <br />
 <table width="98%" cellspacing="0" cellpadding="0">
 	<tr>
-		<td valign="top"><?
+		<td valign="top"><?php
 		
 		$email=GetSQLValueString($email,"text");
 			if ($abmelden=="2")
@@ -68,7 +68,7 @@
 										<tr>
 											<td width="150" height="25"><div align="left">Email-Adresse <b><font color="#FA7000">*</font></b></div></td>
 											<td width="200"><div align="left">
-													<input name="email" type="text" class="form-normal" id="email" style="font-family: Verdana; font-size: 7pt;" value="<?echo"$newsletter";?>" size="30">
+													<input name="email" type="text" class="form-normal" id="email" style="font-family: Verdana; font-size: 7pt;" value="<?php echo"$newsletter";?>" size="30">
 												</div>
 											</td>
 											<td><input type="submit" value="abbestellen" style="color:black;font-size:8pt;background-image:url(/well/guide/img/button_bg.gif);background-repeat:repeat-x;padding-left:8px;padding-right:8px;padding-top:1px;padding-bottom:1px;border:1px solid #999999;" name="Newsletter2">
@@ -86,7 +86,7 @@
 										<tr>
 											<td width="100" height="25"><div align="left">Email-Adresse <b><font color="#FA7000">*</font></b></div></td>
 											<td width="200"><div align="left">
-													<input type="text" name="email" value="<?echo"$newsletter";?>" class="form-normal" style="font-family: Verdana; font-size: 7pt;" size="30">
+													<input type="text" name="email" value="<?php echo"$newsletter";?>" class="form-normal" style="font-family: Verdana; font-size: 7pt;" size="30">
 												</div>
 											</td>
 											<td><input type="submit" value="abbestellen" style="color:black;font-size:8pt;background-image:url(/well/guide/img/button_bg.gif);background-repeat:repeat-x;padding-left:8px;padding-right:8px;padding-top:1px;padding-bottom:1px;border:1px solid #999999;" name="Newsletter">
@@ -102,7 +102,7 @@
 			</tr>
 			<tr>
 				<td valign="top">
-			<? }?>
+			<?php }?>
 		</td>
 	</tr>
 </table>

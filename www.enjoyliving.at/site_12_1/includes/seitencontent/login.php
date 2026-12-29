@@ -1,21 +1,21 @@
-<?
+<?php
 global $site_id;
 
 function set_login_cookies($crypttext,$keep_logged_in)
 {
 	?>
 	<script>
-		setCookie("login","<? echo $crypttext;?>",1);
+		setCookie("login","<?php echo $crypttext;?>",1);
 	</script>
-	<?
+	<?php
 	$_COOKIE["login"]=$crypttext;
 	
 	if($keep_logged_in!="")
 	{?>
 		<script>
-		setCookie("keep_logged_in","<? echo $crypttext;?>",365);
+		setCookie("keep_logged_in","<?php echo $crypttext;?>",365);
 		</script>
-		<? 
+		<?php 
 		$_COOKIE["keep_logged_in"]=$crypttext;
 	}
 }
@@ -25,7 +25,7 @@ function remove_login_cookies()
 	<script>
 		setCookie("login","",-1);
 	</script>
-    <?
+    <?php
 	unset ($_COOKIE["login"]);
 	
 	if($_COOKIE["keep_logged_in"])
@@ -34,7 +34,7 @@ function remove_login_cookies()
 		<script>
 			setCookie("keep_logged_in","",-1);
 		</script>
-		<?
+		<?php
 		unset ($_COOKIE["keep_logged_in"]);
 	}
 }
@@ -83,7 +83,7 @@ function register_user($username,$email,$password,$update_pwd)
 			if(mysql_num_rows($pc_id_q)>0)
 			{
 				$pc_id_r=mysql_fetch_assoc($pc_id_q);
-				$visitor_id=$pc_id_r[visitor_id];
+				$visitor_id=$pc_id_r['visitor_id'];
 				mysql_query("update visitor_credentials set visitor_id=$visitor_id where id=last_insert_id()");
 			}
 			return true;
@@ -113,7 +113,7 @@ function set_pwd_neu($email,$password)
 	$email_sql=GetSQLValueString($email, "text");
 	$user_exist_q=mysql_query("select * from visitor_credentials where user_email=$email_sql and site_id=$site_id limit 1");
 	$user_exist_r=mysql_fetch_assoc($user_exist_q);
-	$username=$user_exist_r[username];
+	$username=$user_exist_r['username'];
 	
 	if(!register_user($username,$email,$password,1)){echo "Beim setzen des neuen Passworts ist ein Fehler aufgetreten. Wir haben den link aus dem Email ungültig gesetzt. Bitte versuchen Sie es noch einmal.";}
 }		
@@ -133,7 +133,7 @@ function show_login_form($cookie_username)
 					Benutzer: 
 				</td>
 				<td align="left">
-					<input id="username" type="text" name="form_username" value="<? echo $cookie_username;?>">
+					<input id="username" type="text" name="form_username" value="<?php echo $cookie_username;?>">
 			</tr>
 			<tr>
 				<td align="right">
@@ -169,7 +169,7 @@ function show_login_form($cookie_username)
             </tr>
 		</table>
 	</form>
-<? 
+<?php 
 }
 function show_logoff_form($username)
 {?>
@@ -180,7 +180,7 @@ function show_logoff_form($username)
 					Eingelogged als:  
 				</td>
 				<td align="left">
-					<? echo $username;?>
+					<?php echo $username;?>
 			</tr>
             <tr>
                 <td>
@@ -192,7 +192,7 @@ function show_logoff_form($username)
             </tr>
 		</table>
 	</form>
-<? 	
+<?php 	
 }
 function reset_pwd($reset_string)
 {
@@ -245,13 +245,13 @@ function reset_pwd($reset_string)
 						</td>
 						<td align="right">
 						<input type="hidden" name="task" value="PWD_neu" />
-						<input type="hidden" name="form_email" value="<? echo $user_email;?>" />
+						<input type="hidden" name="form_email" value="<?php echo $user_email;?>" />
 						<input type="submit" value="Password setzen"/>
 						</td>
 					</tr>
 				</table>
 			</form>
-			<?
+			<?php
 		}
 		else{echo "Der angegebene Schlüssel ist leider abgelaufen";}
 	}
@@ -278,7 +278,7 @@ if($task=="register")
 					Benutzer: 
 				</td>
 				<td align="left">
-					<input id="username" type="text" name="form_username" value="<? echo $cookie_username;?>">
+					<input id="username" type="text" name="form_username" value="<?php echo $cookie_username;?>">
 			</tr>
 			<tr>
 				<td align="right">
@@ -315,7 +315,7 @@ if($task=="register")
             </tr>
 		</table>
 	</form>
-<? }
+<?php }
 
 if($task=="login" and $form_username!="" and $form_password!="")
 {
@@ -365,17 +365,17 @@ function test_username(googleurl)
 			<td>
 			</td>
 			<td align="right">
-				<input type="button" value="Password zur&uuml;cksetzen" onclick="test_username('<? echo $host_string.$googleurl;?>')"/>
+				<input type="button" value="Password zur&uuml;cksetzen" onclick="test_username('<?php echo $host_string.$googleurl;?>')"/>
 			</td>
 		</tr>
 	</table>
 </form>
 <div id="test_usermail2" class="trenner"></div>
-<? 
+<?php 
 }
 if($task=="pwd_reset")
 {
-	$reset_string=$_GET[reset_string];	
+	$reset_string=$_GET['reset_string'];	
 	$reset_string=rawurldecode($reset_string);	
 	if($reset_string!=""){reset_pwd($reset_string);}
 }
@@ -443,7 +443,7 @@ if(($_COOKIE["login"]!="" or $_COOKIE["keep_logged_in"]!="") and $task=="")
 				unset($this->pc_ids);
 				$this->pc_ids = array();
 				$visitor_pc_ids_q=mysql_query("select pc_id from visitor_pc_id where visitor_id in (select visitor_id from visitor_credentials where username='$this->username' and site_id='$site_id') ");
-				while($visitor_pc_ids_r=mysql_fetch_assoc($visitor_pc_ids_q)){$this->pc_ids[]=$visitor_pc_ids_r[pc_id];}
+				while($visitor_pc_ids_r=mysql_fetch_assoc($visitor_pc_ids_q)){$this->pc_ids[]=$visitor_pc_ids_r['pc_id'];}
 			}
 			
 			function load_visited_menu_ids()

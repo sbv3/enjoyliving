@@ -1,4 +1,4 @@
-<? session_start();
+<?php session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 
 if(test_right($_SESSION['user'],"edit_users")!="true")
@@ -10,7 +10,7 @@ if(test_right($_SESSION['user'],"edit_users")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 
 
@@ -61,7 +61,7 @@ if(test_right($_SESSION['user'],"edit_users")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<? echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<?php echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -72,7 +72,7 @@ if(test_right($_SESSION['user'],"edit_users")!="true")
 
 
 
-<?
+<?php
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 
 ### get all groups
@@ -91,30 +91,30 @@ $totalRows_groups_recordset = mysql_num_rows($groups);
 
 <table border=0>
 <tr>
-    <td><? if($usergroup and $usergroup!="unselected") {echo "Verfügbare User:";} else {echo "Zuerst Usergruppe auswählen";}?> </td>
+    <td><?php if($usergroup and $usergroup!="unselected") {echo "VerfÃ¼gbare User:";} else {echo "Zuerst Usergruppe auswÃ¤hlen";}?> </td>
     <td>
     </td>
     <td>
     <form method="post" name="form_usergroup">
 <select style="width:200px;" name="usergroup" onChange="document.forms['form_usergroup'].submit()">
-<option value="unselected">Usergruppe auswählen</option>
-<? if($totalRows_groups_recordset > 0)
+<option value="unselected">Usergruppe auswÃ¤hlen</option>
+<?php if($totalRows_groups_recordset > 0)
 {while($row = mysql_fetch_assoc($groups))
-	{if($row[ID]==$usergroup)
-	{echo "<option selected='selected' value=\"$row[ID]\">$row[description]</option>";}
-	else {echo "<option value=\"$row[ID]\">$row[description]</option>";}}} 
+	{if($row['ID']==$usergroup)
+	{echo "<option selected='selected' value=\"{$row['ID']}\">{$row['description']}</option>";}
+	else {echo "<option value=\"{$row['ID']}\">{$row['description']}</option>";}}} 
 else {echo "<option>Kein Element vorhanden</option>";}?>
 </select> 
 </form>
 
 
-<? if($usergroup and $usergroup!="unselected") {?>
+<?php if($usergroup and $usergroup!="unselected") {?>
 
 
-<? #### hier sind die beiden List-boxen. 
+<?php #### hier sind die beiden List-boxen. 
 if($usergroup){?>
 
-<? ### zuerst beide Listen abfragen
+<?php ### zuerst beide Listen abfragen
 $users_avail=mysql_query("SELECT username FROM user_users where ID not in (select users_ID from user_users_x_groups where groups_ID ='$usergroup')") or die (mysql_error());
 $totalRows_groups_recordset_avail = mysql_num_rows($users_avail);
 
@@ -129,9 +129,9 @@ $totalRows_groups_recordset_assign = mysql_num_rows($users_assign);
 <form>
 	<td>
 	<select style="width:200px;" name="list1" multiple size=10 ondblclick="opt.transferRight()">
-		<? if($totalRows_groups_recordset_avail > 0)
+		<?php if($totalRows_groups_recordset_avail > 0)
           {while($row = mysql_fetch_assoc($users_avail))
-     	echo "<option value=\"$row[username]\">$row[username]</option>";} 
+     	echo "<option value=\"{$row['username']}\">{$row['username']}</option>";} 
 		?>
 	</select>
 	</td>
@@ -144,9 +144,9 @@ $totalRows_groups_recordset_assign = mysql_num_rows($users_assign);
 	</td>
 	<td>
 	<select style="width:200px;" name="list2" multiple size=10 ondblclick="opt.transferLeft()">
-		<? if($totalRows_groups_recordset_assign > 0)
+		<?php if($totalRows_groups_recordset_assign > 0)
           {while($row = mysql_fetch_assoc($users_assign))
-     	echo "<option value=\"$row[username]\">$row[username]</option>";} 
+     	echo "<option value=\"{$row['username']}\">{$row['username']}</option>";} 
 		?>
 	</select>
 	</td>
@@ -195,12 +195,12 @@ opt.saveNewLeftOptions("newLeft");
 opt.saveNewRightOptions("newRight");
 opt.taskMoveRight="add_user";
 opt.taskMoveLeft="delete_user";
-opt.usergroup="<? echo $usergroup; ?>";
+opt.usergroup="<?php echo $usergroup; ?>";
 opt.init(document.forms[1]);
 </script>
 
 
-<? } } ?>
+<?php } } ?>
 
 </body>
 </html>

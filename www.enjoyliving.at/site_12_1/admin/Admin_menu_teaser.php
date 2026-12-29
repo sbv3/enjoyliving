@@ -1,6 +1,6 @@
-<? session_start();?>
+<?php session_start();?>
 
-<?
+<?php
 //$elem_id ist die Element_ID (entweder vom Haupt oder von subcontent
 //$clippingbox_breite ist die Clippingboxbreite vom Bild
 //clippingbox_hoehe ist die Clippingboxhöhe vom Bild
@@ -12,11 +12,11 @@
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
 /////////////////////////////////////////// POST Funktionen
 ##change sort order
-$task=$_POST[task];
-$swap_sort=$_POST[swap_sort];
-$own=$_POST[own];
-$own_sort=$_POST[own_sort];
-$swap=$_POST[swap];
+$task=$_POST['task'];
+$swap_sort=$_POST['swap_sort'];
+$own=$_POST['own'];
+$own_sort=$_POST['own_sort'];
+$swap=$_POST['swap'];
 
 if($task=="sort"){
 	###zuerst die eigene sort-order überschreiben
@@ -53,20 +53,20 @@ if($task=="remove"){
 /////////////////////////////Vorbereitende Queries f Menu_id_selector
 ?>
 
-<? ///Sammelt alle ausgewählten Menü-IDs, damit sie an den Menü-id-selector übergeben werden können.
+<?php ///Sammelt alle ausgewählten Menü-IDs, damit sie an den Menü-id-selector übergeben werden können.
 $menu_pfad_ids=array();
 if($menus[1]!=""){
 	$menu_parents=(menu_select($menus[1],"up",99,0,0,0));
-		if($menus[1]==0){break;}
+		if($menus[1]==0){}
 		elseif($menus[1]==$home_menu_id){array_push($menu_pfad_ids,$home_menu_id);}
-		else{$menu_pfad_ids=$menu_parents[id];
+		else{$menu_pfad_ids=$menu_parents['id'];
 		array_shift($menu_pfad_ids);}
 }
 array_push($menu_pfad_ids,"");
 $menu_pfad_ids=array_reverse($menu_pfad_ids);
 
 //print_r($menu_pfad_ids);
-//implode $menus führt dazu, dass alle ausgewählten Menu IDs an den Menu_id_selektor übergeben werden kÃ¶nnen.
+//implode $menus führt dazu, dass alle ausgewählten Menu IDs an den Menu_id_selektor übergeben werden können.
 
 $admin_menu_id_selector="admin_menu_id_selector.php?target=element_content_menu&selected_menu_ids_in_imploded=".implode("|",$menus)."&menu_pfad_ids_imploded=".implode("|",$menu_pfad_ids)."&element_id=".$elem_id
 ?>
@@ -77,15 +77,15 @@ $element_content_menu_sort = mysql_query("SELECT element_content_menu.id, elemen
 $element_content_menu_sort_num_rows = mysql_num_rows($element_content_menu_sort);
 
 ?>
-<!-- hier ist der Button, der den MenÃ¼-id-selektor aufruft -->
+<!-- hier ist der Button, der den Menü-id-selektor aufruft -->
 <div style='width:100%;height:10px;'></div>
 <div style="height:42px;width:28px;float:right"></div>
 <div style="background-image:url(/site_12_1/css/Element_subcontent_rechts.png);width:4px;height:38px;float:right"></div>
 <div style="background-image:url(/site_12_1/css/Element_subcontent_taste_Mitte.png);background-repeat:repeat-x;height:38px; float:right;">
      <div style="height:38px; float:left;">
- 		<? if(test_right($_SESSION['user'],"call_menu_id_selector")=="true"){?>
-         <input id="<? echo"img_$imgs_id";?>" type="image" onclick="fenster=window.open('<? echo $admin_menu_id_selector; ?>','popUpWindow','width=1200,height=900,left=400,top=50,scrollbars=yes,statusbar=no,personalbar=no,locationbar=no,menubar=no,location=no')" src="/site_12_1/css/button_next.png" class='$imgs_type'>
-		<? } else{?><img border="0" src="/site_12_1/css/button_next_disabled.png" title="Sie haben nicht die erforderlichen Rechte um Menü-IDs auszuwählen."><? }?>
+ 		<?php if(test_right($_SESSION['user'],"call_menu_id_selector")=="true"){?>
+         <input id="<?php echo"img_$imgs_id";?>" type="image" onclick="fenster=window.open('<?php echo $admin_menu_id_selector; ?>','popUpWindow','width=1200,height=900,left=400,top=50,scrollbars=yes,statusbar=no,personalbar=no,locationbar=no,menubar=no,location=no')" src="/site_12_1/css/button_next.png" class='$imgs_type'>
+		<?php } else{?><img border="0" src="/site_12_1/css/button_next_disabled.png" title="Sie haben nicht die erforderlichen Rechte um Menü-IDs auszuwählen."><?php }?>
      </div><!--,status=no,scrollbars=yes,toolbar=no,location=no,menubar=no,titlebar=no-->
 </div>
 <div style="background-image:url(/site_12_1/css/Element_subcontent_links.png);width:4px;height:38px;float:right"></div>
@@ -94,14 +94,14 @@ $element_content_menu_sort_num_rows = mysql_num_rows($element_content_menu_sort)
 <div id="table_result_error_messages"></div>
 
 
-<?
-// Für jeden MenÃ¼punkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, mÃ¼ssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befÃ¼llt.
+<?php
+// Für jeden Menüpunkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, müssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befüllt.
 for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 {
 ?>
 	
 	
-	<? //////////////////////////////////Anfang der Inhalteaufbereitung	
+	<?php //////////////////////////////////Anfang der Inhalteaufbereitung	
 	//Variablen, die vorher vorbereitet sein müssen: 
 	//Dieses Script wird in eine Schleife eingebaut. $anz ist die Variable, die durch die Schleife zählt. Verändert wird dadurch die jeweilige Zeile aus dem $Menus-Array, dass von Admin.php gebaut wird.
 	//weiters braucht man die $elem_id in der die Element-ID gespeichert wird. 
@@ -158,7 +158,7 @@ for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 	$menu_id_sub_teaser_asset_id = $menu_id_sub_result[3];
 	$menu_id_sub_teaser_editor = $menu_id_sub_result[4];
 	
-	// hier noch die Beschriftung der Parent_ID finden fÃ¼r die Anzeige...
+	// hier noch die Beschriftung der Parent_ID finden für die Anzeige...
 	$menu_master_sub=find_parent($menus[$anz]);
 	$menu_parent_googleurl=find_googleurl($menu_master_sub);
 	$menu_description_parent=find_description($menu_master_sub);
@@ -166,7 +166,7 @@ for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 	if($titel=="")
 	{
 		$titel=teaser_text($menus[$anz],"Titel",0,$elem_id);
-		$titel=$titel[text];
+		$titel=$titel['text'];
 		$titel2=GetSQLValueString($titel,"text");
 		$Result1=mysql_query("update menu_teaser SET teaser_head=$titel2 where menu_id=$menus[$anz] and element_id=$elem_id") or die ("head.1: ".mysql_error());
 		$titel2="";
@@ -175,7 +175,7 @@ for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 	if($copy=="")
 	{
 		$copy=teaser_text($menus[$anz],"Copy",$truncate_length,$elem_id);
-		$copy=$copy[text];
+		$copy=$copy['text'];
 		$copy2=GetSQLValueString($copy,"text");
 		$Result1=mysql_query("update menu_teaser SET teaser_copy=$copy2 where menu_id=$menus[$anz] and element_id=$elem_id") or die ("copy: ".mysql_error());
 		$copy2="";
@@ -212,9 +212,9 @@ for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 	//////////////////////////////////Ende der Inhalteaufbereitung
 	?>
 
-	<div style="width:<? echo $containerwidth;?>; padding-top:1px; margin-left:7px;float:left;"> 
+	<div style="width:<?php echo $containerwidth;?>; padding-top:1px; margin-left:7px;float:left;"> 
 		<div style="float:right">
-		<? //hier kommen die Sortierbuttons rein.
+		<?php //hier kommen die Sortierbuttons rein.
 		//zuerst die sort-Funktionen vorbereiten
 			$Anz2=$anz-1;
 			mysql_data_seek($element_content_menu_sort, $Anz2); 
@@ -240,45 +240,45 @@ for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 			<div style="float:right"><img src='/site_12_1/css/Element_subcontent_rechts.png' border='0' height='19px'></div>
 			<div style='height:19px; position:relative; z-index:1000; float:right;'><img class="bg_image_scale" src="/site_12_1/css/Element_subcontent_taste_Mitte.png"/>
 				<div style="height:17px; float:left;position:relative; z-index:2000;padding-top:2px;padding-left:2px; padding-right:2px;">
-					<? echo "ID: ".$menus[$anz];?>
+					<?php echo "ID: ".$menus[$anz];?>
 				</div>
-				<? if($menus_active[$anz]=="A" and (($menus_start[$anz]<$date or $menus_start[$anz]=="0000-00-00") and ($menus_end[$anz]>$date or $menus_end[$anz]=="0000-00-00"))){} 
+				<?php if($menus_active[$anz]=="A" and (($menus_start[$anz]<$date or $menus_start[$anz]=="0000-00-00") and ($menus_end[$anz]>$date or $menus_end[$anz]=="0000-00-00"))){} 
 				else {?>
-					<div style="height:17px; float:left; position:relative; z-index:2000; padding-top:1px;" title="ACHTUNG: Wird nicht angezeigt! Menüeintrag ist nicht aktiv, oder nicht im freigeschaltenen Datumsbereich."><a href="/site_12_1/admin/papa/menu.php?men_id=<? echo $menus_parent[$anz]?>"><img src="/site_12_1/css/Attention_small.png" height="16px"/></a></div>
-				<? }?>
+					<div style="height:17px; float:left; position:relative; z-index:2000; padding-top:1px;" title="ACHTUNG: Wird nicht angezeigt! Menüeintrag ist nicht aktiv, oder nicht im freigeschaltenen Datumsbereich."><a href="/site_12_1/admin/papa/menu.php?men_id=<?php echo $menus_parent[$anz]?>"><img src="/site_12_1/css/Attention_small.png" height="16px"/></a></div>
+				<?php }?>
 				
 				<div style="height:17px; float:left;">
-				<? if($Anz2 > 0 and $element_content_menu_sort_num_rows > 1)
+				<?php if($Anz2 > 0 and $element_content_menu_sort_num_rows > 1)
 					{?> <!-- SORT UP BUTTON bei allen, die nicht das oberste Element sind-->
-					<form action="<? echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
+					<form action="<?php echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
 						<input type="hidden" name="task" value="sort">
-						<input type="hidden" name="own" value="<? echo $element_content_menu_id_own ;?>">
-						<input type="hidden" name="own_sort" value="<? echo $element_content_menu_sort_own ;?>">
-						<input type="hidden" name="swap" value="<? echo $element_content_menu_id_prev ;?>">
-						<input type="hidden" name="swap_sort" value="<? echo $element_content_menu_sort_prev ;?>">
+						<input type="hidden" name="own" value="<?php echo $element_content_menu_id_own ;?>">
+						<input type="hidden" name="own_sort" value="<?php echo $element_content_menu_sort_own ;?>">
+						<input type="hidden" name="swap" value="<?php echo $element_content_menu_id_prev ;?>">
+						<input type="hidden" name="swap_sort" value="<?php echo $element_content_menu_sort_prev ;?>">
 						<input type="image" src="/site_12_1/css/button_up.png" style="height:17px; position:relative; z-index:2000;">
 					</form>
-				<? }?>
+				<?php }?>
 				</div>
 			
 				<div style="height:17px; float:left;">
-					<? if($Anz2 < $element_content_menu_sort_num_rows-1 and $element_content_menu_sort_num_rows > 1){?> <!-- SORT DOWN BUTTON bei allen, die nicht das letzte Element sind-->
-					<form action="<? echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
+					<?php if($Anz2 < $element_content_menu_sort_num_rows-1 and $element_content_menu_sort_num_rows > 1){?> <!-- SORT DOWN BUTTON bei allen, die nicht das letzte Element sind-->
+					<form action="<?php echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
 						<input type="hidden" name="task" value="sort">
-						<input type="hidden" name="own" value="<? echo $element_content_menu_id_own ;?>">
-						<input type="hidden" name="own_sort" value="<? echo $element_content_menu_sort_own ;?>">
-						<input type="hidden" name="swap" value="<? echo $element_content_menu_id_next ;?>">
-						<input type="hidden" name="swap_sort" value="<? echo $element_content_menu_sort_next ;?>">
+						<input type="hidden" name="own" value="<?php echo $element_content_menu_id_own ;?>">
+						<input type="hidden" name="own_sort" value="<?php echo $element_content_menu_sort_own ;?>">
+						<input type="hidden" name="swap" value="<?php echo $element_content_menu_id_next ;?>">
+						<input type="hidden" name="swap_sort" value="<?php echo $element_content_menu_sort_next ;?>">
 						<input type="image" src="/site_12_1/css/button_down.png" style="height:17px; position:relative; z-index:2000; ">
 					</form>	
-					<? }?>		     
+					<?php }?>		     
 				</div>
 					
 				<div style="height:17px; float:left;">
 					<!-- Eintrag löschen -->
-					<form action="<? echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
+					<form action="<?php echo $_SERVER['REQUEST_URI'];?>" method="post" target="_self">
 						<input type="hidden" name="task" value="remove">
-						<input type="hidden" name="own" value="<? echo $element_content_menu_id_own ;?>">
+						<input type="hidden" name="own" value="<?php echo $element_content_menu_id_own ;?>">
 						<input type="image" src="/site_12_1/css/button_delete.png" style="height:17px; position:relative; z-index:2000; ">
 					</form>	
 				</div>
@@ -286,11 +286,11 @@ for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 			<div style="float:right"><img src='/site_12_1/css/Element_subcontent_links.png' border='0' height='19px'></div>
 		</div>
 		<div style="clear:right"></div>
-		<? include("admin_menu_teaser_edit_contents.php");?>
+		<?php include("admin_menu_teaser_edit_contents.php");?>
      </div>
-     <? if($anz<count($menus)-1 and $col_nr==1){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
-     <? if(($anz/2)==(int)($anz/2) and $anz<count($menus)-1 and $col_nr==2){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
+     <?php if($anz<count($menus)-1 and $col_nr==1){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
+     <?php if(($anz/2)==(int)($anz/2) and $anz<count($menus)-1 and $col_nr==2){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
      
-	<?
+	<?php
 }//Schleife Ende for all Menu ids
 ?>

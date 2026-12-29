@@ -1,4 +1,4 @@
-<?
+<?php
 for ($anz=1;$anz<=count($menus)-1;$anz+=1)
 {
 
@@ -19,12 +19,12 @@ for ($anz=1;$anz<=count($menus)-1;$anz+=1)
 	
 	if($titel=="")
 	{
-		$titel=teaser_text($menus[$anz],"Titel",0,$elem_id);$titel=$titel[text];
+		$titel=teaser_text($menus[$anz],"Titel",0,$elem_id);$titel=$titel['text'];
 	}
 	
 	if($copy=="")
 	{
-		$copy=teaser_text($menus[$anz],"Copy",$truncate_length,$elem_id);$copy=$copy[text];
+		$copy=teaser_text($menus[$anz],"Copy",$truncate_length,$elem_id);$copy=$copy['text'];
 	}
 	
 	//Schleife für die asset_id
@@ -53,12 +53,12 @@ for ($anz=1;$anz<=count($menus)-1;$anz+=1)
 
 	?>
 	
-	<div style="width:<? echo $containerwidth;?>; padding-top:3px; margin-left:7px;float:left;"> 
-		<? include("menu_teaser_display_contents.php");?>
+	<div style="width:<?php echo $containerwidth;?>; padding-top:3px; margin-left:7px;float:left;"> 
+		<?php include("menu_teaser_display_contents.php");?>
 	</div>
-	 <? if($anz<count($menus)-1 and $col_nr==1){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
-     <? if(($anz/2)==(int)($anz/2) and $anz<count($menus)-1 and $col_nr==2){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
+	 <?php if($anz<count($menus)-1 and $col_nr==1){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
+     <?php if(($anz/2)==(int)($anz/2) and $anz<count($menus)-1 and $col_nr==2){echo "<div style='width:100%;height:1px;float:left'class='trenner'></div>"; }?>
      
-	<?
+	<?php
 }//Schleife Ende for all Menu ids
 ?>

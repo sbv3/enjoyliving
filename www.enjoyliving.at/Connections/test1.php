@@ -1,4 +1,4 @@
-<? 
+<?php 
 include("usrdb_enjftfxb2.php");
 $url_query=mysql_query("select concat('/neuesmag',googleurl) as googleurl from googleurl where create_date<'2011-11-01'") or die (mysql_error());
 //$url_query=mysql_query("select googleurl from googleurl where create_date='2011-01-01 00:00:00'") or die (mysql_error());

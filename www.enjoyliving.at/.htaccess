@@ -1,3 +1,8 @@
+AddHandler php-fastcgi8.2 .php .phtml
+
+# Use server default PHP (e.g. PHP 8). Was: AddHandler php-fastcgi5.6 .php .phtml
+# AddHandler php-fastcgi8 .php .phtml
+# Or leave unset to use server default (recommended on Profihost if PHP 8 is default)
 RewriteEngine On
 
 # Preview renderer for the new magazine layout. Production URLs stay on site_12_1.
@@ -6,7 +11,26 @@ RewriteRule ^vorschau/?$ /site_26_1/basislayout.php?googleurl=/home.html [L,QSA]
 RewriteRule ^vorschau/(.*)$ /site_26_1/basislayout.php?googleurl=/$1 [L,QSA]
 
 
+# ---------------------------------
+
+# Let PHP test files be served directly (no rewrite)
+RewriteRule ^site_12_1/php_test\.php$ - [L]
+RewriteRule ^php_test_root\.php$ - [L]
+
+# Purely Woman has no certificate on this server. The host sends HTTPS back to HTTP,
+# so forcing HTTPS here creates a redirect loop. Serve the magazine over HTTP until
+# a certificate is installed, and send the bare domain to www.
+RewriteCond %{HTTP_HOST} ^purelywoman\.at$ [NC]
+RewriteRule ^ http://www.purelywoman.at%{REQUEST_URI} [R=301,L]
+
+# Force HTTPS: redirect HTTP to HTTPS when certificate is available
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(www\.)?purelywoman\.at$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
 Options -Indexes
+
+
 
 ##RewriteCond %{HTTP_HOST} ^(www.gesundeseiten.at)$ [NC]
 ##RewriteRule ^.*stage1.*$ /Connections/xxx.php?stage=%1 [L]
@@ -14,10 +38,10 @@ Options -Indexes
 
 ## ACHTUNG: Funkt nicht bei WWW.virag-keg.com sondern nur bei virag-keg.com
 ##RewriteCond %{HTTP_HOST} ^(virag-keg.com)$ [NC]
-##RewriteRule ^(.*)$ http://www.enjoyliving.at/site_12_1/virag-keg/$1 [R=301,L]
+##RewriteRule ^(.*)$ http://www.enjoyliving.at/site_12_1/virag-keg/$1 [R=302,L]
 
 
-###Wenn die Seite keine www.gesundeseiten.at ist, dann schreib sie um.
+##Wenn die Seite keine www.gesundeseiten.at ist, dann schreib sie um.
 ##Wenn die Seite eine www.gesundeseiten.at/gesundheits-magazin ist, schreib sie auch um. 
 
 RewriteRule ^login.php$ /site_12_1/admin/Login.php [QSA,L]
@@ -29,25 +53,37 @@ RewriteCond %{HTTP_HOST} !^(www.gardenandliving.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.gardenandliving.de)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.enjoyliving.tv)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.purelywoman.at)$ [NC]
+RewriteCond %{HTTP_HOST} !^(purelywoman.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.purelywoman.de)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.gesundeseiten.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.tsm-law.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.tsm-law.eu)$ [NC]
+RewriteCond %{HTTP_HOST} !^(www.malvi.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.tsrm.at)$ [NC]
-RewriteRule ^(.*)$ http://www.enjoyliving.at/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} !^(www.genussmoment.at)$ [NC]
+RewriteCond %{HTTP_HOST} !^(www.enjoyliving.at/magazin/wordpress)$ [NC]
+RewriteCond %{HTTP_HOST} !^(www.myfairytale.at)$ [NC]
+RewriteRule ^(.*)$ https://www.enjoyliving.at/$1 [R=302,L]
 
 RewriteCond %{HTTP_HOST} ^(www.gesundeseiten.at)$ [NC]
-RewriteRule ^/([a-z0-9_-])-magazin(.*)$ http://www.enjoyliving.at/$1-magazin$2 [R=301,L]
+RewriteRule ^/([a-z0-9_-])-magazin(.*)$ http://www.enjoyliving.at/$1-magazin$2 [R=302,L]
 
 RewriteCond %{HTTP_HOST} ^(www.enjoyliving.at)$ [NC]
-RewriteRule ^anbieter/(.*)$ http://www.gesundeseiten.at/anbieter/$1 [R=301,L]
+RewriteRule ^anbieter/(.*)$ http://www.gesundeseiten.at/anbieter/$1 [R=302,L]
 
 RewriteCond %{HTTP_HOST} ^(www.tsm-law.at)$ [NC]
-RewriteRule ^(.*)$ http://www.tsrm.at/$1 [R=301,L]
+RewriteRule ^(.*)$ http://www.tsrm.at/$1 [R=302,L]
+
 
 RewriteCond %{HTTP_HOST} ^(www.tsm-law.eu)$ [NC]
-RewriteRule ^(.*)$ http://www.tsrm.at/$1 [R=301,L]
+RewriteRule ^(.*)$ http://www.tsrm.at/$1 [R=302,L]
 
+RewriteCond %{HTTP_HOST} ^(www.malvi.at)$ [NC]
+RewriteRule ^(.*)$ http://www.malvi.at/malvi/$1 [R=302,L]
+
+RewriteCond %{HTTP_HOST} ^(www.myfairytale.at)$ [NC]
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
+RewriteRule ^(.*)$ http://www.myfairytale.at/escape/$1 [R=302,L]
 
 #############################################VERZEICHNIS NEU
 #############################################verzeichnis only
@@ -245,6 +281,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*).php$ /site_12_1/basislayout.php?googleurl=/$1.php [QSA,L]
 
 RewriteCond %{HTTP_HOST} !^www.gesundeseiten.at$ [NC]
@@ -262,6 +301,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*).php/(.*)$ /site_12_1/basislayout.php?googleurl=/$1.php/$2 [QSA,L]
 
 
@@ -281,6 +323,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*).html$ /site_12_1/basislayout.php?googleurl=/$1.html [QSA,L]
 
 RewriteCond %{HTTP_HOST} !^www.gesundeseiten.at$ [NC]
@@ -298,6 +343,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*).html/([0-9]+)$ /site_12_1/basislayout.php?googleurl=/$1.html&subpage=$2 [QSA,L]
 
 RewriteCond %{HTTP_HOST} !^www.gesundeseiten.at$ [NC]
@@ -315,6 +363,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*).html/([0-9]+),([0-9]+)$ /site_12_1/basislayout.php?googleurl=/$1.html&subpage=$2&getcode=$3 [QSA,L]
 
 RewriteCond %{HTTP_HOST} !^www.gesundeseiten.at$ [NC]
@@ -332,6 +383,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*).html/(.*)$ /site_12_1/basislayout.php?googleurl=/$1.html/$2 [QSA,L]
 
 
@@ -351,6 +405,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*),(.*)$ /site_12_1/basislayout.php?googleurl=/$1/&zodiacID=$2 [QSA,L]
 
 RewriteCond %{HTTP_HOST} !^www.gesundeseiten.at$ [NC]
@@ -368,6 +425,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*)horoskope/(.*)$ /site_12_1/basislayout.php?googleurl=/$1horoskope/$2 [QSA,L]
 
 
@@ -388,6 +448,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*)/([0-9]+)$ /site_12_1/basislayout.php?googleurl=/$1.html&subpage=$2 [QSA,L]
 
 RewriteCond %{HTTP_HOST} !^www.gesundeseiten.at$ [NC]
@@ -405,6 +468,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*)/(.*)$ /site_12_1/basislayout.php?googleurl=/$1/$2 [QSA,L]
 
 RewriteCond %{HTTP_HOST} !^www.gesundeseiten.at$ [NC]
@@ -422,6 +488,9 @@ RewriteCond %{REQUEST_FILENAME} !/private.*
 RewriteCond %{REQUEST_FILENAME} !/SpryAssets.*
 RewriteCond %{REQUEST_FILENAME} !/web.*
 RewriteCond %{REQUEST_FILENAME} !/well.*
+RewriteCond %{REQUEST_FILENAME} !/magazin/wordpress/.*
+RewriteCond %{REQUEST_FILENAME} !/Erwin/.*
+RewriteCond %{REQUEST_FILENAME} !/escape/.*
 RewriteRule ^(.*)$ /site_12_1/basislayout.php?googleurl=/$1 [QSA,L]
 
 

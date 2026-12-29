@@ -1,4 +1,4 @@
-<? session_start();
+<?php session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 
 if(test_right($_SESSION['user'],"edit_kopf_fuss")!="true")
@@ -10,7 +10,7 @@ if(test_right($_SESSION['user'],"edit_kopf_fuss")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 
 
@@ -26,7 +26,7 @@ if(test_right($_SESSION['user'],"edit_kopf_fuss")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<? echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<?php echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -66,7 +66,7 @@ $totalRows_value = mysql_num_rows($query);
 ?>
 <div id="table_result_error_messages"></div>
 <br />
-<table id=<? echo $table;?> width=<? echo $table_width; ?> border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
+<table id=<?php echo $table;?> width=<?php echo $table_width; ?> border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
 
 <?php
 if($totalRows_value>0)
@@ -75,51 +75,51 @@ if($totalRows_value>0)
 	 do { ?>
 			<tr>
 			<form id='$table' method="post">
-			  <? $ii=0; ## set culumn counter to zero
+			  <?php $ii=0; ## set culumn counter to zero
 			do { ?>
-			   <td width=<? echo $culumn_width;?> >
-			   <? mysql_data_seek($query_table, $ii); ## points to the description-query of the table and takes row $ii
+			   <td width=<?php echo $culumn_width;?> >
+			   <?php mysql_data_seek($query_table, $ii); ## points to the description-query of the table and takes row $ii
 			 $row_table_desc=mysql_fetch_row($query_table); 
 			 $Field = $row_table_desc[0]; ## takes the first field of the description table and of the row pointed to.
 			 
 			 mysql_data_seek($query, $i); ## points to the value-query and gets the row.
 			 $row_value = mysql_fetch_row($query);?>
 			   <!--create a div with a readonly element which has "_div" at the end-->
-			   <div id="<? echo $Field;?>_<?php echo $row_value[0]; ?>_div" 
-			   <? if($Field != "id" and $Field != "site_id"){?>
-				   onClick="editField(this,'<?php echo urlencode($row_value[$ii]); ?>')"<? }?>><?php echo $row_value[$ii]; ?></div>
-			   <? if($Field != "id" and $Field != "site_id"){?>
+			   <div id="<?php echo $Field;?>_<?php echo $row_value[0]; ?>_div" 
+			   <?php if($Field != "id" and $Field != "site_id"){?>
+				   onClick="editField(this,'<?php echo urlencode($row_value[$ii]); ?>')"<?php }?>><?php echo $row_value[$ii]; ?></div>
+			   <?php if($Field != "id" and $Field != "site_id"){?>
 				   <!--create a field and call it the same as above-->
-				   <input name="<? echo $Field;?>" 
+				   <input name="<?php echo $Field;?>" 
 				   type="text" 
 				   class="hiddenField" 
-				   id="<? echo $Field;?>_<?php echo $row_value[0]; ?>" 
-				   onBlur="updateField(this,'<? echo $table; ?>',<?php echo $row_value[0]; ?>)" 
+				   id="<?php echo $Field;?>_<?php echo $row_value[0]; ?>" 
+				   onBlur="updateField(this,'<?php echo $table; ?>',<?php echo $row_value[0]; ?>)" 
 				   value="<?php echo $row_value[$ii]; ?>" />
-			   <? }?>
+			   <?php }?>
 			   </td>
-			<? $ii=$ii+1;} while ($ii<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
+			<?php $ii=$ii+1;} while ($ii<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
 	
-			<td width=<? echo $culumn_width;?>>
+			<td width=<?php echo $culumn_width;?>>
 	
 			  <input name="delete" 
 			  type="button" 
-			  onClick="deleteRow(this,'<? echo $table;?>',<? echo $row_value[0]; ?>)" 
+			  onClick="deleteRow(this,'<?php echo $table;?>',<?php echo $row_value[0]; ?>)" 
 			  value="delete"/></td> 
 	 
 		   </form>
 		   </tr>
-	  <? $i=$i+1; ## increase the counter to the next row.
+	  <?php $i=$i+1; ## increase the counter to the next row.
 	  } while ($i<$totalRows_value); 
 }?>
 </table>
 
-      <?  mysql_free_result($query);?>
+      <?php  mysql_free_result($query);?>
 <div id="table_result_error_messages" style="height:5px";></div>
 <br />
       <table id="add" width="600px" border="0" bgcolor="#FFFFFF" rules=ROWS frame=BOX>
       <tr>
-      <form name="addRecord" method="post" action="<? echo $URL; ?>">
+      <form name="addRecord" method="post" action="<?php echo $URL; ?>">
       	<td width="150px"></td>
       	<td width="150px"></td>
       	<td width="150px"></td>

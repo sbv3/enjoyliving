@@ -1,5 +1,5 @@
 <?php header ('Content-type: text/html; charset=iso-8859-1'); ?>
-<?
+<?php
 ini_set("include_path",ini_get("include_path").":/home/enjftfxb/www.enjoyliving.at/"); 
 require_once("Connections/usrdb_enjftfxb2_12_1.php");
 
@@ -110,14 +110,14 @@ if($mgt_bar_task=="show_mgt_menu_id" && $mgt_bar_menu_id!="")
 			{ 
 				if($counter==0){echo "<div id='outsidebox_$elem_id' class='content_v1'>";$counter=1;}
 				?>
-				<div class="content_v1_elements"><? include $_SERVER['DOCUMENT_ROOT']."site_12_1/$php_snippet";?></div>
-			<? }
+				<div class="content_v1_elements"><?php include $_SERVER['DOCUMENT_ROOT']."site_12_1/$php_snippet";?></div>
+			<?php }
 			elseif(strchr($this->type,"break padding"))
 			{
 				if($counter>0){echo "</div>";}
 				$counter=0;?>
-				<div class="content_v1_elements_break_padding"><? include $_SERVER['DOCUMENT_ROOT']."site_12_1/$php_snippet";?></div>
-			<? } 
+				<div class="content_v1_elements_break_padding"><?php include $_SERVER['DOCUMENT_ROOT']."site_12_1/$php_snippet";?></div>
+			<?php } 
 	
 		}
 	}
@@ -129,7 +129,7 @@ if($mgt_bar_task=="show_mgt_menu_id" && $mgt_bar_menu_id!="")
 	$x->menu_id=$mgt_bar_menu_id;
 	
 	?>
-	<? $x->display();?>
-<?
+	<?php $x->display();?>
+<?php
 }
 ?>

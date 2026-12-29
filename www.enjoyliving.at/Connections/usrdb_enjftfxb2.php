@@ -1,7 +1,7 @@
 <?php session_start();?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-<?
+<?php
 //$testpfad="/neuesmag";
 # FileName="Connection_php_mysql.htm"
 # Type="MYSQL"
@@ -17,7 +17,7 @@ $password_usrdb_enjftfxb2 = $db_pwd;
 $usrdb_enjftfxb2 = mysql_pconnect($hostname_usrdb_enjftfxb2, $username_usrdb_enjftfxb2, $password_usrdb_enjftfxb2) or trigger_error(mysql_error(),E_USER_ERROR); 
 mysql_select_db($database_usrdb_enjftfxb2, $usrdb_enjftfxb2);
 ?>
-<? /////Bots identifizieren
+<?php /////Bots identifizieren
 function checkBot($string) {
 	$bots = array(	
 	'bot','altaVista intranet','beholder','fido','gazz','scan','medicalmatrix','ultraseek','ezresult','ask jeeves/teoma','looksmart','Ask Jeeves','crawler','msnbot','Baiduspider','Mediapartners-Google','bumblebee','crescent','gigabaz','fireball','mercator','quosa','piranha','informant','libwww','url_spider_sql','TECNOSEEK','www.galaxy.com','appie','Feedfetcher-Google','Sogou web spider','java','arachnoidea','cherrypicker','emailsiphon','gulliver','link','larbin','miixpc','t-h-u-n-d-e-r-s-t-o-n-e','swisssearch','teoma','firefly','InfoSeek','Googlebot','FAST','TechnoratiSnoop','WebAlta Crawler','alexa','froogle','gigabot','girafabot','inktomi','nationaldirectory','rabaz','Rankivabot','Scooter','Slurp','Spade','WebBug','WebFindBot','ZyBorg','agentname','asterias','cosmos','crawl','emailwolf','extractorpro','hcat','hloader','incywincy','indy library','internetami','internetseer','libweb','mata hari','moget','muscatferret','openxxx','robo','search','sly','spider','spy','spyder','sqworm','trivial','webbandit','wisewire','jeeves','yandex','google','yahoo','archiver','curl','python','nambu','twitt','perl','shpere','PEAR','wordpress','radian','eventbox','monitor','mechanize','facebookexternal','mj12','google','robot','Magpie','spider','bbot'
@@ -33,7 +33,7 @@ function checkBot($string) {
 	return false;
 }
 ?>
-<?
+<?php
 function find_googleurl($menu_id)
 {
 	global $testpfad;
@@ -43,16 +43,16 @@ function find_googleurl($menu_id)
 	return($testpfad.$googleurl);
 }
 ?>
-<?
+<?php
 function find_parent($menu_id)
 {
 	$parent_query=mysql_query("select parent_id from menu where id='$menu_id'") or die ("parent_query failed");
 	$result=mysql_fetch_assoc($parent_query);
-	$result=$result[parent_id];
+	$result=$result['parent_id'];
 	return $result;
 	}
 ?>
-<?
+<?php
 function _Strip_Tag($Str_Input)
 {
 	@settype($Str_Input, 'string');
@@ -63,7 +63,7 @@ function _Strip_Tag($Str_Input)
 	return((string)$Str_Input);
 }
 ?>
-<?
+<?php
 function menu_select($start_id,$direction,$number_levels,$only_active,$menu_only,$exclude_subseiten)
 {
  //function to select parent_ids or daughter_ids of the menu.
@@ -75,7 +75,7 @@ function menu_select($start_id,$direction,$number_levels,$only_active,$menu_only
 //Aufrufen durch: print_r(menu_select('46','down','1','',''));
 	unset($GLOBALS['menu_select_siblings']);
 	unset($GLOBALS['menu_select_parent']);
-	if($only_active=="1"){$search_append_string="and (active_startdate<=now() or active_startdate='0000-00-00') and (active_enddate>=now() or active_enddate='0000-00-00') and active='A'";}
+	if($only_active=="1"){$search_append_string="and (active_startdate<=now() or active_startdate<'1902-01-01') and (active_enddate>=now() or active_enddate<'1902-01-01') and active='A'";}
 	if($menu_only=="1"){$search_append_string=$search_append_string." and display='1'";}
 	if($exclude_subseiten=="1"){$search_append_string=$search_append_string." and search_type not like '%Subseiten%'";}
 
@@ -116,11 +116,11 @@ function menu_select($start_id,$direction,$number_levels,$only_active,$menu_only
 				$parent_query=mysql_query("select id, parent_id, description from menu where id=$sibling_id $search_append_string order by sort") or die ("parent_query: ".mysql_error());
 				while($parent_query_result=mysql_fetch_assoc($parent_query))
 				{
-					if($parent_query_result[id]==0){break;}
+					if($parent_query_result['id']==0){break;}
 					$menu_select_parent['id'][] = $parent_query_result['id'];
 					$menu_select_parent['description'][] = $parent_query_result['description'];
 					$menu_select_parent['googleurl'][] = find_googleurl($parent_query_result['id']);			
-					menu_select_parents($parent_query_result[parent_id],$search_append_string);
+					menu_select_parents($parent_query_result['parent_id'],$search_append_string);
 				}
 				return($menu_select_parent);
 			}
@@ -131,7 +131,7 @@ function menu_select($start_id,$direction,$number_levels,$only_active,$menu_only
 	elseif($direction=="down"){return(menu_select_siblings($start_id,$number_levels,$i,$search_append_string,$menu_only));}
 }
 ?>
-<? //function to replace special characters
+<?php //function to replace special characters
 function replace($x) {
 	$k1=array(' - ','ß','ä','ö','ü','Ä','Ö','Ü',' ',':','&','?','!','"',',','.',"\'","/");
 	$k2=array('-','ss','ae','oe','ue','ae','oe','ue','-','-','und','','','','','',"","-");
@@ -139,7 +139,7 @@ function replace($x) {
 	return $x;
 }
 ?>
-<? ///////////Function to identify which file has included another
+<?php ///////////Function to identify which file has included another
 function trace()
 	{$trace=debug_backtrace();
 	foreach($trace as $t)
@@ -160,7 +160,7 @@ function trace()
 	return ($filename);
 }
 ?>
-<? ///////function whereami -- braucht layout (="content" oder "admin") und $menu_id als input. Von dieser ID weg wird nach oben zurückgearbeitet und ein echo-fertiges statement zurück gegeben.
+<?php ///////function whereami -- braucht layout (="content" oder "admin") und $menu_id als input. Von dieser ID weg wird nach oben zurückgearbeitet und ein echo-fertiges statement zurück gegeben.
 function whereami($layout,$menu_id){
 	global $testpfad;
 	###Ausgabe des aktuellen Menüs
@@ -206,7 +206,7 @@ function whereami($layout,$menu_id){
 	return($whereamihref);
 } 
 ?>
-<? //////Function to truncate text to the maximum of characters
+<?php //////Function to truncate text to the maximum of characters
 // Original PHP code by Chirp Internet: www.chirp.com.au (http://www.the-art-of-web.com/php/truncate/)
 // Please acknowledge use of this code by including this header. 
 function truncate_max($string, $limit, $break=" ", $pad="...") { // return with no change if string is shorter than $limit 
@@ -217,7 +217,7 @@ function truncate_max($string, $limit, $break=" ", $pad="...") { // return with 
 	return $string . $pad; 
 }
 ?>
-<? ///die Funktion NewMenu legt einen neuen Menüpunkt, inkl. Google-URL. Es werden doppelte Google-URLs vermieden. Benötigt werden Menü-hierarchy, sort, parent_id, description,display (0/1), active (Y/N),startdatum, enddatum und seitentyp. Die Funktion ruft danach die Element-Anlage auf.
+<?php ///die Funktion NewMenu legt einen neuen Menüpunkt, inkl. Google-URL. Es werden doppelte Google-URLs vermieden. Benötigt werden Menü-hierarchy, sort, parent_id, description,display (0/1), active (Y/N),startdatum, enddatum und seitentyp. Die Funktion ruft danach die Element-Anlage auf.
 
 function newmenu($menu_ordering2,$parent_id,$titel2,$display,$active,$active_startdate,$active_enddate,$seitentyp,$search_type) 
 {
@@ -238,7 +238,7 @@ function newmenu($menu_ordering2,$parent_id,$titel2,$display,$active,$active_sta
 	return;
 } //ende funktion
 ?>
-<?
+<?php
 function create_googleurl($titel_neu,$menuid)
 {
 	global $testpfad;
@@ -279,7 +279,7 @@ function create_googleurl($titel_neu,$menuid)
 	mysql_query("insert into googleurl (menu_id, googleurl, appendix_counter) values ('$menuid',$final_url_sql,$appendix_counter)") or die ("insert into googleurl (menu_id, googleurl, appendix_counter) values ('$menuid',$final_url,$appendix_counter)"." | ".mysql_error());
 }
 ?>
-<?
+<?php
 function update_googleurl($menuid)//Funktion zum aktualisieren einer Googleurl + allen anderen darunter in der Hierarchie.
 {
 	$upd_siblings_arr=menu_select($menuid,"down",99,'','','');
@@ -290,7 +290,7 @@ function update_googleurl($menuid)//Funktion zum aktualisieren einer Googleurl +
 	} while ($i<count($upd_siblings_arr['id']));
 }
 ?>
-<? ///new_element erstellt ein neues element und auch die entsprechenden element_content einträge (text, image und code). Benötigt werden nur die menu_id, die element_layout_id, und die sort_order.
+<?php ///new_element erstellt ein neues element und auch die entsprechenden element_content einträge (text, image und code). Benötigt werden nur die menu_id, die element_layout_id, und die sort_order.
 function new_element ($f_menu_id,$f_element_layout_id,$f_sort){
 	mysql_query("INSERT INTO element (menu_id,element_layout_id, sort) 
 	VALUES ('$f_menu_id','$f_element_layout_id','$f_sort')")or die("xxx");
@@ -381,7 +381,7 @@ return $theValue;
 }
 }
 ?>
-<?
+<?php
 function test_login($user,$password,$site_id)
 {
 	$users_pwd_query=mysql_query("select id from user_sites_x_groups where groups_id in (select groups_ID from user_users_x_groups where users_id=(select id from user_users where username='$user' and password='$password')) and sites_ID='$site_id'") or die (mysql_error());
@@ -396,7 +396,7 @@ function test_login($user,$password,$site_id)
 	return $result;
 }
 ?>
-<?
+<?php
 function test_right($logged_user,$request){
 	$site_id=$_SESSION['site_id'];
 	if(!$password){$logged_password=$_SESSION['password'];} else{$logged_password=$password;}
@@ -418,7 +418,7 @@ function test_right($logged_user,$request){
 	else {$result = "false";}
 return $result;}
 ?>
-<?
+<?php
 function capture()
 {
 	if (isset($_SESSION['captcha_spam']) AND $_POST["sicherheitscode"] == $_SESSION['captcha_spam'])
@@ -431,7 +431,7 @@ function capture()
 }
 
 ?>
-<? /////////////////Unterdrücke alles JavaSCript für alle Seiten die in /site_11_1/admin stehen & teste Login-Status.
+<?php /////////////////Unterdrücke alles JavaSCript für alle Seiten die in /site_11_1/admin stehen & teste Login-Status.
 if (substr($_SERVER['PHP_SELF'],0,16)=="/site_11_1/admin"){
 	if(!$_SESSION['user']){
 		if(test_login($user,$password,$site_id)!="true")
@@ -741,4 +741,4 @@ if (substr($_SERVER['PHP_SELF'],0,16)=="/site_11_1/admin"){
 
 
 	</script>
-<? }?>
+<?php }?>

@@ -1,5 +1,7 @@
-<?
- ///Abfrage der einzelnen Elemente des Content mit der Menü (Schleife)
+<?php
+ ///Abfrage der einzelnen Elemente des Content mit der Menï¿½ (Schleife)
+ $counter = 0;
+ 
  $element_id = mysql_query("SELECT element.id, element.element_layout_id FROM element, element_layout WHERE menu_id='$active_menu_id' and element_layout.id=element.element_layout_id and element_layout.type not like '%seitencontent%' and element_layout.type not like '%sponsorbanner%' order by sort")or die("x4");
  while ($zeige=mysql_fetch_object($element_id)){
 	$elem_id=$zeige->id;
@@ -36,7 +38,7 @@
 	  }
 	}
 	
-	$menu_abfrage= mysql_query("select element_content_menu.menu_id from element_content_menu,menu_hierarchy where element_id='$zeige->id' and element_content_menu.menu_id=menu_hierarchy.menu_id and site_id=$site_id and menu_hierarchy.active='A' and menu_hierarchy.active_startdate<='$date' and (menu_hierarchy.active_enddate>='$date' or menu_hierarchy.active_enddate='0000-00-00') order by element_content_menu.sort")or die("x7");
+	$menu_abfrage= mysql_query("select element_content_menu.menu_id from element_content_menu,menu_hierarchy where element_id='$zeige->id' and element_content_menu.menu_id=menu_hierarchy.menu_id and site_id=$site_id and menu_hierarchy.active='A' and menu_hierarchy.active_startdate<='$date' and (menu_hierarchy.active_enddate>='$date' or menu_hierarchy.active_enddate<'1902-01-01') order by element_content_menu.sort")or die("x7");
 	$menus=array("");
 	while ($zeigex=mysql_fetch_object($menu_abfrage)){
 	array_push($menus,"$zeigex->menu_id");
@@ -54,18 +56,23 @@
 	$php_snippet = mysql_query("select type, php_snippet from element_layout where id='$zeige->element_layout_id'")or die("x8");
 	while ($zeiges=mysql_fetch_object($php_snippet)){
 		$scope="main";
+		$snippet_path = $zeiges->php_snippet;
+		if ($snippet_path !== '' && $snippet_path[0] !== '/' && strpos($snippet_path, ':') === false) {
+			$resolved = $adminpath . 'site_12_1/' . ltrim($snippet_path, '/');
+			$snippet_path = file_exists($resolved) ? $resolved : $zeiges->php_snippet;
+		}
 		if(strchr($zeiges->type,"in padding"))
 		{ 
 			if($counter==0){echo "<div id='outsidebox_$elem_id' class='content_v1'>";$counter=1;}
 			?>
-			<div class="content_v1_elements"><? include $zeiges->php_snippet;?></div>
-		<? }
+			<div class="content_v1_elements"><?php include $snippet_path; ?></div>
+		<?php }
 		elseif(strchr($zeiges->type,"break padding"))
 		{
 			if($counter>0){echo "</div>";}
 			$counter=0;?>
-			<div class="content_v1_elements_break_padding"><? include $zeiges->php_snippet;?></div>
-		<? }
+			<div class="content_v1_elements_break_padding"><?php include $snippet_path; ?></div>
+		<?php }
 	}
 }
 if($counter>0){echo "</div>";$counter=1;}?>

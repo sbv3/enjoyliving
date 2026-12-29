@@ -1,7 +1,7 @@
 <a name="gewinnspiele" id="gewinnspiele"></a>
 <h1>Gewinnspiele</h1>
 
-<?
+<?php
 ####Übersicht
 $heute = date("Y-m-d");
 $self=find_googleurl($active_menu_id);
@@ -17,20 +17,20 @@ if ($subpage=="")
 	{
 		?>
 		<div style='float:left;width:200px;'>
-			<a href="<? echo $self.'/'.$showx->id; ?>">
-				<img src='<? echo $showx->bild?>' border='0' style="margin-left:5px;">
+			<a href="<?php echo $self.'/'.$showx->id; ?>">
+				<img src='<?php echo $showx->bild?>' border='0' style="margin-left:5px;">
 			</a>
 		</div>
 		<div style='float:left;width:300px;padding-left:5px'>
-			<a href="<? echo $self.'/'.$showx->id; ?>" style='font-weight:bold;font-size:12px;color:#F4AF08'>
-				<? echo $showx->titel;?>
+			<a href="<?php echo $self.'/'.$showx->id; ?>" style='font-weight:bold;font-size:12px;color:#F4AF08'>
+				<?php echo $showx->titel;?>
 			</a>
-			<br/><br/><? echo $showx->shorttext;?><br/><br/>
-			<a href="<? echo $self.'/'.$showx->id; ?>">mehr...</a>
+			<br/><br/><?php echo $showx->shorttext;?><br/><br/>
+			<a href="<?php echo $self.'/'.$showx->id; ?>">mehr...</a>
 		</div>
 		<div style='clear:left;height:8px'></div>
 		<div class="trenner"></div>
-		<?
+		<?php
 	}
 
 	####Detail
@@ -152,7 +152,7 @@ else
 			<tr>
 				<td>
 					Bitte f&uuml;llen Sie unten  unten stehendes Teilnahmeformular aus, um sich so f&uuml;r die Teilnahme am Gewinnspiel zu registrieren
-					<?
+					<?php
 					$Codetext="";
 					$pool="";
 					$pool .= "123456789";
@@ -166,7 +166,7 @@ else
 						<table width="100%" border="0" cellspacing="0" cellpadding="0">
 							<tr>
 								<td width="19%" height="25">Antwort<b><font color="#FA7000">*</font></b></td>
-								<td width="81%" height="25"><input name="antwort" type="text" class="form-normal" id="antwort" style="font-family: Verdana; font-size: 8pt;" value="<? echo"$antwort";?>" size="43" maxlength="50" /></td>
+								<td width="81%" height="25"><input name="antwort" type="text" class="form-normal" id="antwort" style="font-family: Verdana; font-size: 8pt;" value="<?php echo"$antwort";?>" size="43" maxlength="50" /></td>
 							</tr>
 							<tr>
 							  <td width="19%" height="25">Anrede<b><font color="#FA7000">*</font></b></td>
@@ -178,31 +178,31 @@ else
 							</tr>
 							<tr>
 								<td width="19%" height="25">Vorname<b><font color="#FA7000">*</font></b></td>
-								<td width="81%" height="25"><input name="vorname" type="text" class="form-normal" id="vorname" style="font-family: Verdana; font-size: 8pt;" value="<? echo"$vorname";?>" size="43" maxlength="50" /></td>
+								<td width="81%" height="25"><input name="vorname" type="text" class="form-normal" id="vorname" style="font-family: Verdana; font-size: 8pt;" value="<?php echo"$vorname";?>" size="43" maxlength="50" /></td>
 							</tr>
 							<tr>
 								<td height="25">Nachname<b><font color="#FA7000">*</font></b></td>
 								<td height="25">
-									<input name="nachname" type="text" class="form-normal" id="nachname" style="font-family: Verdana; font-size: 8pt;" value="<? echo"$nachname";?>" size="43" maxlength="50" />
+									<input name="nachname" type="text" class="form-normal" id="nachname" style="font-family: Verdana; font-size: 8pt;" value="<?php echo"$nachname";?>" size="43" maxlength="50" />
 								</td>
 							</tr>
 							<tr>
 								<td height="25">Strasse<b><font color="#FA7000">*</font></b></td>
 								<td height="25">
-									<input name="strasse" type="text" class="form-normal" id="strasse" style="font-family: Verdana; font-size: 8pt;" value="<? echo"$strasse";?>" size="43" maxlength="50" />
+									<input name="strasse" type="text" class="form-normal" id="strasse" style="font-family: Verdana; font-size: 8pt;" value="<?php echo"$strasse";?>" size="43" maxlength="50" />
 								</td>
 							</tr>
 							<tr>
 								<td height="25">PLZ/Ort<b><font color="#FA7000">*</font></b></td>
 								<td height="25">
-									<input name="plz" type="text" class="form-normal" id="plz" style="font-family: Verdana; font-size: 8pt;" value="<? echo"$plz";?>" size="10" maxlength="50" />
-									<input name="ort" type="text" class="form-normal" id="ort" style="font-family: Verdana; font-size: 8pt;" value="<? echo"$ort";?>" size="32" maxlength="50" />
+									<input name="plz" type="text" class="form-normal" id="plz" style="font-family: Verdana; font-size: 8pt;" value="<?php echo"$plz";?>" size="10" maxlength="50" />
+									<input name="ort" type="text" class="form-normal" id="ort" style="font-family: Verdana; font-size: 8pt;" value="<?php echo"$ort";?>" size="32" maxlength="50" />
 								</td>
 							</tr>
 							<tr>
 								<td height="25">E-Mail-Adresse<b><font color="#FA7000">*</font></b></td>
 								<td height="25">
-									<input type="text" class="form-normal" name="email" style="font-family: Verdana; font-size: 8pt;" size="43" maxlength="50" value="<? echo"$email";?>" />
+									<input type="text" class="form-normal" name="email" style="font-family: Verdana; font-size: 8pt;" size="43" maxlength="50" value="<?php echo"$email";?>" />
 							</tr>
 							<tr>
 								<td height="25">Land<b><font color="#FA7000">*</font></b></td>
@@ -219,7 +219,7 @@ else
 							</tr>
 							<tr>
 								<td valign="top">Anmerkung:</td>
-								<td><textarea name="anmerkung" cols="40" rows="6" class="form-normal" id="anmerkung" style="font-family: Verdana; font-size: 8pt;"><? echo"$anmerkung";?></textarea></td>
+								<td><textarea name="anmerkung" cols="40" rows="6" class="form-normal" id="anmerkung" style="font-family: Verdana; font-size: 8pt;"><?php echo"$anmerkung";?></textarea></td>
 							</tr>
 							<tr>
 								<td colspan="2"><br />
@@ -231,11 +231,11 @@ else
 								</td>
 							</tr>
 							<tr>
-								<td><img src="/page/image.php?Codetext=<?echo"$Codetext";?>" /></td>
+								<td><img src="/page/image.php?Codetext=<?php echo"$Codetext";?>" /></td>
 								<td>
 									<input type="text" class="form-normal" name="securecode" style="font-family: Verdana; font-size: 8pt;" size="20" maxlength="50" id="securecode" />
-									<input name="Codetext1" type="hidden" id="Codetext1" value="<?echo"$Codetext1";?>" />
-									<input name="gewinnspiel" type="hidden" id="gewinnspiel" value="<? echo"$showx->id";?>" />
+									<input name="Codetext1" type="hidden" id="Codetext1" value="<?php echo"$Codetext1";?>" />
+									<input name="gewinnspiel" type="hidden" id="gewinnspiel" value="<?php echo"$showx->id";?>" />
 									<input type="hidden" name="eintrag" value="1" />
 								</td>
 							</tr>
@@ -254,7 +254,7 @@ else
 									Das Einverst&auml;ndnis kann ich jederzeit und 
 									ohne Angabe von Gr&uuml;nden widerrufen.<br />
 									<br />
-									<span class="smallfont"><b>Teilnahmebedingungen</b>: <? echo"$showx->teilnahmebe";?></span>
+									<span class="smallfont"><b>Teilnahmebedingungen</b>: <?php echo"$showx->teilnahmebe";?></span>
 								</td>
 							</tr>
 							<tr>
@@ -272,7 +272,7 @@ else
 				</td>
 			</tr>
 		</table>
-		<? 
+		<?php 
 		}  
 	} 
 }

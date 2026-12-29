@@ -1,4 +1,4 @@
-<? $adminpath=$_SERVER['DOCUMENT_ROOT'];
+<?php $adminpath=$_SERVER['DOCUMENT_ROOT'];
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 ?>
 <script>
@@ -30,7 +30,17 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 }
 </style>
 
-<?
+<?php
+// Accumulators for teasers on this page; init empty on first use (PHP 8).
+if (!isset($teaser_menu_ids_global)) {
+	$teaser_menu_ids_global = array();
+}
+if (!isset($mru)) {
+	$mru = array();
+}
+if (!isset($imgrandom)) {
+	$imgrandom = rand(1, 999999);
+}
 ///////////////////////////////////Prep Queries
 
 ////load current settings
@@ -56,7 +66,7 @@ if($texts[18]==""){$texts[18]="false";}//rollup
 if($texts[19]==""){$texts[19]="false";}//thin separator
 
 if($used_menu_id!=""){$auto_menu_id=$used_menu_id;}else{$auto_menu_id=$active_menu_id;}//to cater for the "Seitencontent"
-if($texts[20]==""){$texts[20]=$auto_menu_id;}//Menu-ID für auto-selections
+if($texts[20]==""){$texts[20]=$auto_menu_id;}//Menu-ID fÃ¼r auto-selections
 $auto_menu_id=$texts[20];
 
 $img_needed=$texts[2];
@@ -73,21 +83,21 @@ $default_only="no";
 ##rowsetup
 $teaser_rowsetup_q=mysql_query("select * from menu_teaser_config_rowsetup where id=$texts[1] order by sort") or die ("rowsetup".mysql_error());
 $teaser_rowsetup_r=mysql_fetch_assoc($teaser_rowsetup_q);
-$teaser_col_nr[$elem_id]=$teaser_rowsetup_r[col_nr]; //vormals $col_nr
-$teaser_teasercopycols[$elem_id]=$teaser_rowsetup_r[teasercopycols];//vormals $teasercopycols
-$teaser_containerwidth[$elem_id]=$teaser_rowsetup_r[containerwidth];//vormals $containerwidth
+$teaser_col_nr[$elem_id]=$teaser_rowsetup_r['col_nr']; //vormals $col_nr
+$teaser_teasercopycols[$elem_id]=$teaser_rowsetup_r['teasercopycols'];//vormals $teasercopycols
+$teaser_containerwidth[$elem_id]=$teaser_rowsetup_r['containerwidth'];//vormals $containerwidth
 $teaser_siblings_depth=$texts[14];
 $teaser_count_entries=$texts[15];
 
 ##layout setup
 $menu_teaser_layout_q=mysql_query("select * from menu_teaser_config_layout where id='$texts[17]'") or die ("teaser layouts".mysql_error());
 $menu_teaser_layout_r=mysql_fetch_assoc($menu_teaser_layout_q);
-$menu_teaser_layout_is_slider=$menu_teaser_layout_r[slider_mode];
+$menu_teaser_layout_is_slider=$menu_teaser_layout_r['slider_mode'];
 
 if($menu_teaser_layout_is_slider==2){$menu_teaser_layout_is_slider=1;}
 
 ?>
-<?
+<?php
 //selection & sorting
 /*if($pc_id="5388324293308" and $elem_id==40985)
 {
@@ -123,21 +133,21 @@ if(is_array($mru_new) and count($mru_new)>0 and $texts[7]=="6" and $scope=="seit
 	}
 	?>
 	<script>
-		var mru_ids=new Array(<? if(is_array($mru)){echo "'".implode("','",$mru)."'";}else{}?>);
-		var texts=new Array(<? echo "'".implode("','",$texts)."'";?>);
+		var mru_ids=new Array(<?php if(is_array($mru)){echo "'".implode("','",$mru)."'";}else{}?>);
+		var texts=new Array(<?php echo "'".implode("','",$texts)."'";?>);
 		var texts_id=new Array();// brauchen wir im public nicht...
-		var used_menu_id="<? echo $auto_menu_id;?>";
-		var menus=new Array(<? echo "'".implode("','",$menus)."'";?>);
-		var elem_id="<? echo $elem_id;?>";
+		var used_menu_id="<?php echo $auto_menu_id;?>";
+		var menus=new Array(<?php echo "'".implode("','",$menus)."'";?>);
+		var elem_id="<?php echo $elem_id;?>";
 	</script>
-<? }
+<?php }
 
 if($texts[7]=="6"){$texts[11]=0;$texts[12]=0;$texts[13]=0;}//wenn "recent" als Auswahl verwendet wurde, dann ist die Sortierreihenfolge fix "keep".
 
 list($teaser_menu_ids[$elem_id],$teaser_sorting[$elem_id],$teaser_element_content_menu_id[$elem_id]) = sort_teaser_ids($teaser_menu_ids[$elem_id],$elem_id,$texts[11],$texts[12],$texts[13],$teaser_select_auto_manual);
 $teaser_number_menus[$elem_id]=count($teaser_menu_ids[$elem_id]);
 ?>
-<?
+<?php
 $clipping_box_q=mysql_query("select * from menu_teaser_config_rowsetup_X_img_pos where img_pos_id='$texts[6]' and rowsetup_id='$texts[1]'");
 $clipping_box_r=mysql_fetch_assoc($clipping_box_q);
 
@@ -146,21 +156,21 @@ $teaser_img_pos_r=mysql_fetch_assoc($teaser_img_pos_q);
 
 if($menu_teaser_layout_is_slider!=0)//Wenn es ein slider ist wird die angegebene clipping-box und die teaser_containerwidth um 48px reduziert. 
 {
-	$clipping_box_r[width]=$clipping_box_r[width]-(48/$teaser_col_nr[$elem_id]);//48px is die Breite der beiden Tasten
+	$clipping_box_r['width']=$clipping_box_r['width']-(48/$teaser_col_nr[$elem_id]);//48px is die Breite der beiden Tasten
 	$teaser_containerwidth[$elem_id]=$teaser_containerwidth[$elem_id]-(48/$teaser_col_nr[$elem_id]);
 }
 
-if($clipping_box_r[width]>0){$teaser_clipping_width=$clipping_box_r[width];}else{$teaser_clipping_width=$teaser_containerwidth[$elem_id];} // die clipping box hat entweder eine eigene Angabe oder ist so groß wir die containerbreite.
-if($clipping_box_r[height]>0){$teaser_clipping_height=$clipping_box_r[height];}else{$teaser_clipping_height=$teaser_clipping_width/7*4;} // die clipping box hat entweder eine eigene Angabe oder ist so groß wir die containerbreite/7*4.
+if($clipping_box_r['width']>0){$teaser_clipping_width=$clipping_box_r['width'];}else{$teaser_clipping_width=$teaser_containerwidth[$elem_id];} // die clipping box hat entweder eine eigene Angabe oder ist so gro? wir die containerbreite.
+if($clipping_box_r['height']>0){$teaser_clipping_height=$clipping_box_r['height'];}else{$teaser_clipping_height=$teaser_clipping_width/7*4;} // die clipping box hat entweder eine eigene Angabe oder ist so gro? wir die containerbreite/7*4.
 
 
 if($texts[16]=="false")//textwrap=false
 {	
 	if($img_needed==1)
 	{
-		$imgspacer=$teaser_img_pos_r[textbox_distance]+max($clipping_box_r[width],0);//85
+		$imgspacer=$teaser_img_pos_r['textbox_distance']+max($clipping_box_r['width'],0);//85
 		$texte_container_width=$teaser_containerwidth[$elem_id]-$imgspacer;
-		$texte_container_style="width:".$texte_container_width."px;float:$teaser_img_pos_r[textbox_float];";
+		$texte_container_style="width:".$texte_container_width."px;float:".$teaser_img_pos_r['textbox_float'].";";
 	}
 	else
 	{
@@ -169,7 +179,7 @@ if($texts[16]=="false")//textwrap=false
 	}
 }
 
-if($teaser_img_pos_r[text_overlaps]==1){$img_needed=1;$parent_needed=0;$einleitung_needed=0;$lesen_flag_needed=0;}
+if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einleitung_needed=0;$lesen_flag_needed=0;}
 ?>
 <style>
 		#container {
@@ -259,35 +269,35 @@ if($teaser_img_pos_r[text_overlaps]==1){$img_needed=1;$parent_needed=0;$einleitu
 			background-position:0 -12px;
 		}
 	</style>
-<div id="teaser_content_<? echo $elem_id;?>">
-	<?
+<div id="teaser_content_<?php echo $elem_id;?>">
+	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>
-		<div id="container" name="overall_container_<? echo $elem_id;?>" style="float:left;">
-			<div class="slides" id="slides_<? echo $elem_id;?>">
-			<div name="leftnavi_<? echo $elem_id;?>" style="width:23px; float: left; position: relative;right:4px;overflow:hidden;"></div>
-				<div name="container_<? echo $elem_id;?>" class="slides_container"><?
+		<div id="container" name="overall_container_<?php echo $elem_id;?>" style="float:left;">
+			<div class="slides" id="slides_<?php echo $elem_id;?>">
+			<div name="leftnavi_<?php echo $elem_id;?>" style="width:23px; float: left; position: relative;right:4px;overflow:hidden;"></div>
+				<div name="container_<?php echo $elem_id;?>" class="slides_container"><?php
 	} 
 	else 
 	{?>
-		<div name="overall_container_<? echo $elem_id;?>">
+		<div name="overall_container_<?php echo $elem_id;?>">
 			<div>
 				<div>
-			<? }//Ende des obersetn slide setups. ?>
-			<?
+			<?php }//Ende des obersetn slide setups. ?>
+			<?php
 			for ($anz=0,$anz_limit=count($teaser_menu_ids[$elem_id]);$anz<$anz_limit;$anz++)
 			{
 				$teaser_counter[$elem_id]=0;
 			
-			?><div class="slide_<? echo $elem_id;?>">
-					<? do
+			?><div class="slide_<?php echo $elem_id;?>">
+					<?php do
 					{
 						$teaser_counter[$elem_id]=$teaser_counter[$elem_id]+1;
 					
 						$teaser_head_arr=teaser_text($teaser_menu_ids[$elem_id][$anz],"Titel",0,$elem_id);
-						$teaser_head=$teaser_head_arr[text];
-						$teaser_menu_teaser_id=$teaser_head_arr[id];
-						$teaser_editor=$teaser_head_arr[editor];
+						$teaser_head=$teaser_head_arr['text'];
+						$teaser_menu_teaser_id=$teaser_head_arr['id'];
+						$teaser_editor=$teaser_head_arr['editor'];
 						
 						if($einleitung_needed==1)
 						{
@@ -295,22 +305,22 @@ if($teaser_img_pos_r[text_overlaps]==1){$img_needed=1;$parent_needed=0;$einleitu
 							elseif($content_editing_mode=="edit_entry" && $truncate_forced==0){$truncate_length=0;}
 							
 							$teaser_copy_arr=teaser_text($teaser_menu_ids[$elem_id][$anz],"Copy",$truncate_length,$elem_id);
-							$teaser_copy=$teaser_copy_arr[text];
+							$teaser_copy=$teaser_copy_arr['text'];
 						}
 						
 						if($img_needed==1)
 						{
 							$teaser_asset_arr=teaser_bild($teaser_menu_ids[$elem_id][$anz],$teaser_clipping_width,$elem_id);
-							$teaser_asset_id=$teaser_asset_arr[asset_id];//assets.ID
-							$teaser_category=$teaser_asset_arr[category];//category
+							$teaser_asset_id=$teaser_asset_arr['asset_id'];//assets.ID
+							$teaser_category=$teaser_asset_arr['category'];//category
 							$teaser_class=$teaser_asset_arr['class'];//class
-							$teaser_path=$teaser_asset_arr[path];//path
-							$teaser_filename=$teaser_asset_arr[filename];//filename
-							$teaser_imgs_url=$teaser_asset_arr[imgs_url];//imgs_url
-							$teaser_imgs_breite=$teaser_asset_arr[imgs_breite];//breite
-							$teaser_imgs_hoehe=$teaser_asset_arr[imgs_hoehe];//hoehe
-							$teaser_alt_tag=$teaser_asset_arr[alt_tag];//alt_tag
-							$teaser_imgs_type=$teaser_asset_arr[type];
+							$teaser_path=$teaser_asset_arr['path'];//path
+							$teaser_filename=$teaser_asset_arr['filename'];//filename
+							$teaser_imgs_url=$teaser_asset_arr['imgs_url'];//imgs_url
+							$teaser_imgs_breite=$teaser_asset_arr['imgs_breite'];//breite
+							$teaser_imgs_hoehe=$teaser_asset_arr['imgs_hoehe'];//hoehe
+							$teaser_alt_tag=$teaser_asset_arr['alt_tag'];//alt_tag
+							$teaser_imgs_type=$teaser_asset_arr['type'];
 							$teaser_menu_teaser_id_img=$teaser_asset_arr['menu_teaser_id'];
 		
 							$teaser_h_offset_percent=$teaser_asset_arr['asset_h_offset_percent'];
@@ -333,121 +343,121 @@ if($teaser_img_pos_r[text_overlaps]==1){$img_needed=1;$parent_needed=0;$einleitu
 						$teaser_url = find_googleurl($teaser_menu_ids[$elem_id][$anz]);
 						
 						?>
-						<div class="teaser_management_box_<? echo $elem_id;?>" style="width:<? echo $teaser_containerwidth[$elem_id]."px";?>; float:left;"> 
-							<div class="teaser_box" style="width:<? echo $teaser_containerwidth[$elem_id];?>px; position:relative; background-color:<? echo $teaser_backgroundcolor;?>; <? if($teaser_img_pos_r[text_overlaps]==1){echo "height:".$teaser_clipping_height."px;";} ?>">
-								<?
+						<div class="teaser_management_box_<?php echo $elem_id;?>" style="width:<?php echo $teaser_containerwidth[$elem_id]."px";?>; float:left;"> 
+							<div class="teaser_box" style="width:<?php echo $teaser_containerwidth[$elem_id];?>px; position:relative; background-color:<?php echo $teaser_backgroundcolor;?>; <?php if($teaser_img_pos_r['text_overlaps']==1){echo "height:".$teaser_clipping_height."px;";} ?>">
+								<?php
 									if($img_needed=="1")
 									{
 										$clipping_aspect=$teaser_clipping_width/$teaser_clipping_height;
 										$imgs_aspect=$teaser_imgs_breite/$teaser_imgs_hoehe;
 										$slider_name="slider_".$teaser_menu_ids[$elem_id][$anz]."_".$imgrandom;
 										if($imgs_aspect<=$clipping_aspect)
-										{//Bild ist länglicher als clipping box
+										{//Bild ist l?nglicher als clipping box
 											$output_hoehe=$teaser_clipping_width/$teaser_imgs_breite*$teaser_imgs_hoehe;
 											$top_crop=($teaser_clipping_height-$output_hoehe)/2;
 											?>
-											<div class="textbox_distance" style="float:left;width:<? echo $teaser_clipping_width+$teaser_img_pos_r[textbox_distance]; ?>px;height:<? echo $teaser_clipping_height?>px;"> <!--container box1-->
-												<div class="teaser_clipping_width" style="width:<? echo $teaser_clipping_width?>px; float:left;"> <!--image-->
-													<div class="teaser_clipping_width_hight" style='float:left;width:<? echo $teaser_clipping_width?>px; height:<? echo $teaser_clipping_height?>px;overflow:hidden'>
-														<div id="img_vertical_<?php echo $slider_name?>" style="position:relative; top:<? echo $teaser_v_offset;?>px;"> 
-															<div class="output_hoehe" style="height:<? echo $output_hoehe;?>px">
-																<a href='<? echo $teaser_url;?>'>
-																	<img title='<? echo $teaser_alt_tag;?>' alt='<? echo $teaser_alt_tag;?>' src='<? echo $teaser_imgs_url;?>' border='0' height='<? echo $output_hoehe;?>px'> 
+											<div class="textbox_distance" style="float:left;width:<?php echo $teaser_clipping_width+$teaser_img_pos_r['textbox_distance']; ?>px;height:<?php echo $teaser_clipping_height?>px;"> <!--container box1-->
+												<div class="teaser_clipping_width" style="width:<?php echo $teaser_clipping_width?>px; float:left;"> <!--image-->
+													<div class="teaser_clipping_width_hight" style='float:left;width:<?php echo $teaser_clipping_width?>px; height:<?php echo $teaser_clipping_height?>px;overflow:hidden'>
+														<div id="img_vertical_<?php echo $slider_name?>" style="position:relative; top:<?php echo $teaser_v_offset;?>px;"> 
+															<div class="output_hoehe" style="height:<?php echo $output_hoehe;?>px">
+																<a href='<?php echo $teaser_url;?>'>
+																	<img title='<?php echo $teaser_alt_tag;?>' alt='<?php echo $teaser_alt_tag;?>' src='<?php echo $teaser_imgs_url;?>' border='0' height='<?php echo $output_hoehe;?>px'> 
 																</a>
 															</div>
 														</div>
 													</div>      
 												</div>
 											</div>
-											<? 
+											<?php 
 										}
 										elseif($imgs_aspect>$clipping_aspect)
 										{//Bild ist hochformatiger als clipping box
 											$output_breite=$teaser_clipping_height/$teaser_imgs_hoehe*$teaser_imgs_breite;
 											$left_crop=($teaser_clipping_width-$output_breite)/2;
 											?>
-											<div class="textbox_distance" style="float:left;width:<? echo $teaser_clipping_width+$teaser_img_pos_r[textbox_distance]?>px;height:<? echo $teaser_clipping_height?>px;"> <!--container box-->
-												<div class="teaser_clipping_width" style="height:<? echo $teaser_clipping_height?>px; float:left;"> <!--image-->
-													<div class="teaser_clipping_width_hight" style='float:left;width:<? echo $teaser_clipping_width?>px; height:<? echo $teaser_clipping_height?>px;overflow:hidden'>
-														<div id="img_horizontal_<?php echo $slider_name?>" style="position:relative; left:<? echo $teaser_h_offset;?>px;"> 
-															<div class="output_hoehe" style="width:<? echo $output_breite;?>px">
-																<a href='<? echo $teaser_url;?>'>
-																	<img title='<? echo $teaser_alt_tag;?>' alt='<? echo $teaser_alt_tag;?>' src='<? echo $teaser_imgs_url;?>' border='0' width='<? echo $output_breite;?>px'> 
+											<div class="textbox_distance" style="float:left;width:<?php echo $teaser_clipping_width+$teaser_img_pos_r['textbox_distance']?>px;height:<?php echo $teaser_clipping_height?>px;"> <!--container box-->
+												<div class="teaser_clipping_width" style="height:<?php echo $teaser_clipping_height?>px; float:left;"> <!--image-->
+													<div class="teaser_clipping_width_hight" style='float:left;width:<?php echo $teaser_clipping_width?>px; height:<?php echo $teaser_clipping_height?>px;overflow:hidden'>
+														<div id="img_horizontal_<?php echo $slider_name?>" style="position:relative; left:<?php echo $teaser_h_offset;?>px;"> 
+															<div class="output_hoehe" style="width:<?php echo $output_breite;?>px">
+																<a href='<?php echo $teaser_url;?>'>
+																	<img title='<?php echo $teaser_alt_tag;?>' alt='<?php echo $teaser_alt_tag;?>' src='<?php echo $teaser_imgs_url;?>' border='0' width='<?php echo $output_breite;?>px'> 
 																</a>
 															</div>
 														</div>
 													</div>      
 												</div>
 											</div>
-											<? 
+											<?php 
 										}
 									}?>
 									
-										<div id="texte_container" style=' <? echo $texte_container_style;?>'>
-											<? if($teaser_img_pos_r[text_overlaps]==1){?>
-												<div name="grey"style="position:absolute;bottom:0px;padding-bottom:5px;padding-right:5px; padding-left:5px; padding-top:2px; width:<? echo $teaser_containerwidth[$elem_id]-10;?>px">
+										<div id="texte_container" style=' <?php echo $texte_container_style;?>'>
+											<?php if($teaser_img_pos_r['text_overlaps']==1){?>
+												<div name="grey"style="position:absolute;bottom:0px;padding-bottom:5px;padding-right:5px; padding-left:5px; padding-top:2px; width:<?php echo $teaser_containerwidth[$elem_id]-10;?>px">
 												<div class="grey"></div>
-											<? }?>
-											<div style="z-index:1;<? if($teaser_img_pos_r[text_overlaps]==1){echo "position:relative;";}?>">
-												<? if($teaser_head!="")
+											<?php }?>
+											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1){echo "position:relative;";}?>">
+												<?php if($teaser_head!="")
 												{?>
-													<? if($parent_needed==1){?>
-														<a href='<? echo $teaser_parent_url;?>'class="teaser_parent"><? echo $teaser_parent_description;?></a>
+													<?php if($parent_needed==1){?>
+														<a href='<?php echo $teaser_parent_url;?>'class="teaser_parent"><?php echo $teaser_parent_description;?></a>
 														<br>
-													<? }?>
+													<?php }?>
 													
-													<a href='<? echo $teaser_url;?>' <? if($teaser_img_pos_r[text_overlaps]==1){echo "class='$clipping_box_r[textbox_style_head_grey]'";}else{echo "class='$clipping_box_r[textbox_style_head]'";}?>><? echo $teaser_head;?></a>
+													<a href='<?php echo $teaser_url;?>' <?php if($teaser_img_pos_r['text_overlaps']==1){echo "class='".$clipping_box_r['textbox_style_head_grey']."'";}else{echo "class='".$clipping_box_r['textbox_style_head']."'";}?>><?php echo $teaser_head;?></a>
 													
-													<? if($einleitung_needed==1){?>
+													<?php if($einleitung_needed==1){?>
 														<div style='height:1px;'>&nbsp;</div>
-														<a href='<? echo $teaser_url;?>' class='teasertext'><? echo $teaser_copy;?></a>
-													<? }?>
+														<a href='<?php echo $teaser_url;?>' class='teasertext'><?php echo $teaser_copy;?></a>
+													<?php }?>
 													
-													<? if($lesen_flag_needed==1){?>
+													<?php if($lesen_flag_needed==1){?>
 														<div style='height:8px;'>&nbsp;</div>
-														<a href='<? echo $teaser_url;?>' class='teasertext'>&raquo; Artikel lesen</a>
-													<? }?>
-												<? } 
+														<a href='<?php echo $teaser_url;?>' class='teasertext'>&raquo; Artikel lesen</a>
+													<?php }?>
+												<?php } 
 												else {
-													if(substr(trace(),0,5)=="admin"){echo "Weder Titel-Element noch Metatag Title für Menu_ID $teaser_test_menu_id gefunden.";}
+													if(substr(trace(),0,5)=="admin"){echo "Weder Titel-Element noch Metatag Title f?r Menu_ID $teaser_test_menu_id gefunden.";}
 												}?>
 											</div>
 										</div>
-									<? if($teaser_img_pos_r[text_overlaps]==1){?></div><? }?>
+									<?php if($teaser_img_pos_r['text_overlaps']==1){?></div><?php }?>
 									<div style='clear:left'></div>
 							</div>
 						</div>
 						<div id='spacer'  class='teaser_spacer'></div>
-						<? 
+						<?php 
 						$anz=$anz+1;
 					} while ($teaser_counter[$elem_id]<$teaser_col_nr[$elem_id] and $anz<$anz_limit);//hier wird die Schleife der Zeile geschlossen.
 					$anz=$anz-1;
 		
-					if($menu_teaser_layout_is_slider!=1 && $anz<$anz_limit){?><div style="clear:both;"></div><? }?>
+					if($menu_teaser_layout_is_slider!=1 && $anz<$anz_limit){?><div style="clear:both;"></div><?php }?>
 				</div>
-				<? if($menu_teaser_layout_is_slider!=1 && $anz<$anz_limit-1){?><div name="teaser_trenner" style='width:100%;height:1px;float:left;'class='trenner'></div><? }?>
-			<?
+				<?php if($menu_teaser_layout_is_slider!=1 && $anz<$anz_limit-1){?><div name="teaser_trenner" style='width:100%;height:1px;float:left;'class='trenner'></div><?php }?>
+			<?php
 			}//Schleife Ende for all Menu ids
 			?>
 			
 		</div>
-		<?	if($menu_teaser_layout_is_slider>0)
-			{?><div name="leftnavi_<? echo $elem_id;?>" style="width:23px; float: left; position: relative;left:4px;overflow:hidden;"></div><? }?>
+		<?php	if($menu_teaser_layout_is_slider>0)
+			{?><div name="leftnavi_<?php echo $elem_id;?>" style="width:23px; float: left; position: relative;left:4px;overflow:hidden;"></div><?php }?>
 		</div>
 	</div>
 </div>
 
 
 <div style="clear:both"></div>
-<div id="rollup_<? echo $elem_id;?>"></div> 
+<div id="rollup_<?php echo $elem_id;?>"></div> 
 
-<?
+<?php
 if($texts[7]=="6" and $scope=="seitencontent"){
 	//Auswahl = recent, es wird immer aktualisiert. 
 	?>
 	<div id="mru_response_hidden" style="display:none"></div>
 	<script>
-		var max_count="<? echo $teaser_count_entries;?>";
+		var max_count="<?php echo $teaser_count_entries;?>";
 	
 		function refresh_mru(mru_ids,texts,texts_id,used_menu_id,menus,elem_id,initiate)
 		{
@@ -466,14 +476,14 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 					menu_id:used_menu_id,
 					initiate:initiate,
 					css_is_included:"1",
-					scope:"<? echo $scope;?>"
+					scope:"<?php echo $scope;?>"
 					},
 				success: function(result)
 				{
 				   	$('#mru_response_hidden').html(result);
 					$(document).ready(function(e) {
-						count_new=$('#mru_response_hidden').find('.slide_<? echo $elem_id;?>').length;
-						existing=$('#teaser_content_<? echo $elem_id;?>').find('.slide_<? echo $elem_id;?>');
+						count_new=$('#mru_response_hidden').find('.slide_<?php echo $elem_id;?>').length;
+						existing=$('#teaser_content_<?php echo $elem_id;?>').find('.slide_<?php echo $elem_id;?>');
 						count_existing=existing.length;
 						
 						count_delete=Math.max(0,count_new+count_existing-max_count);
@@ -481,14 +491,14 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 						count_delete_overhang=Math.max(0,count_delete-count_new);
 						count_both=count_new-count_add_overhang;
 						
-						var	add_target=$('#teaser_content_<? echo $elem_id;?>  > > >');
+						var	add_target=$('#teaser_content_<?php echo $elem_id;?>  > > >');
 
 						if(count_add_overhang>0)
 						{
 							for(var neu=1;neu<=count_add_overhang;neu++)
 							{alert("wrong1");
 								step=count_add_overhang-neu;
-								add_entry=$('#mru_response_hidden .slide_<? echo $elem_id;?>').eq(step);
+								add_entry=$('#mru_response_hidden .slide_<?php echo $elem_id;?>').eq(step);
 								add_entry.hide();
 								add_target.prepend($("<div name='teaser_trenner' style='width:100%;height:1px;float:left;'class='trenner'></div>"));
 								add_entry.prependTo(add_target);
@@ -499,7 +509,7 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 						for(var both=1;both<=count_both;both++)
 						{
 							step=count_both-both;
-							add_entry=$('#mru_response_hidden .slide_<? echo $elem_id;?>').eq(step);
+							add_entry=$('#mru_response_hidden .slide_<?php echo $elem_id;?>').eq(step);
 							add_entry.hide();
 							add_target.prepend($("<div name='teaser_trenner' style='width:100%;height:1px;float:left;'class='trenner'></div>"));
 							add_entry.prependTo(add_target);
@@ -516,7 +526,7 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 							theQueue.dequeue("both_"+both); 
 						}
 												
-						if("<? echo $texts[19]?>"=="true"){thin_separator();}
+						if("<?php echo $texts[19]?>"=="true"){thin_separator();}
 						
 						$('#mru_response_hidden').html("")	
 					});
@@ -524,16 +534,16 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 			});
 		}
 	</script>
-	<?
+	<?php
 	if($initiate ==""){?>
 	<script>
 		setInterval(function(){refresh_mru(mru_ids,texts,texts_id,used_menu_id,menus,elem_id,"1");},5000);
 	</script>
-	<? };
+	<?php };
 
 }
 ?>
-<? if($texts[19]=="true"){//thin separator?>
+<?php if($texts[19]=="true"){//thin separator?>
 <script>
 	function thin_separator()
 	{
@@ -541,32 +551,33 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 	}
 	thin_separator();
 </script>
-<? }?>
+<?php }?>
 
-<? if($menu_teaser_layout_is_slider==1){//slider setup?>
+<?php if($menu_teaser_layout_is_slider==1){//slider setup?>
 	<script>
 		$(document).ready(function () {
-			$("[name='leftnavi_<? echo $elem_id;?>']").first().append("<a href='#' class='prev'><img src='/site_12_1/css/arrow-prev.png' width='24' height='43' alt='Arrow Prev'></a>");
-			$("[name='leftnavi_<? echo $elem_id;?>']").last().append("<a href='#' class='next'><img src='/site_12_1/css/arrow-next.png' width='24' height='43' alt='Arrow Next'></a>");
-			if($(".slide_<? echo $elem_id;?>").length<2)
-			{maxHeight=<? echo $teaser_clipping_height;?>}
+			$("[name='leftnavi_<?php echo $elem_id;?>']").first().append("<a href='#' class='prev'><img src='/site_12_1/css/arrow-prev.png' width='24' height='43' alt='Arrow Prev'></a>");
+			$("[name='leftnavi_<?php echo $elem_id;?>']").last().append("<a href='#' class='next'><img src='/site_12_1/css/arrow-next.png' width='24' height='43' alt='Arrow Next'></a>");
+			if($(".slide_<?php echo $elem_id;?>").length<2)
+			{maxHeight=<?php echo $teaser_clipping_height;?>}
 			else
 			{
-				$("[name='teaser_management_box_<? echo $elem_id;?>']").css("height","auto");
-				var maxHeight = Math.max.apply(null, $("[name='teaser_management_box_<? echo $elem_id;?>']").map(function ()
+				$(".teaser_management_box_<?php echo $elem_id;?>").css("height","auto");
+				var maxHeight = Math.max.apply(null, $(".teaser_management_box_<?php echo $elem_id;?>").map(function ()
 				{
 					return Math.max(43,$(this).height());
 				}).get());
 			}
-			$("#slides_<? echo $elem_id;?> .slide_<? echo $elem_id;?>").css("height",maxHeight);//setzt die Höhe des Banners, so dass alle Bilder gleich sind.
-			$("#slides_<? echo $elem_id;?> .slides_container").css("height",(maxHeight));//setzt die Höhe des Containers
+			if(!maxHeight || maxHeight<43){maxHeight=<?php echo (int)$teaser_clipping_height;?>;}
+			$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").css("height",maxHeight);//setzt die H?he des Banners, so dass alle Bilder gleich sind.
+			$("#slides_<?php echo $elem_id;?> .slides_container").css("height",(maxHeight));//setzt die H?he des Containers
 			
-			$("[name='leftnavi_<? echo $elem_id;?>']").css("height",$("[name='overall_container_<? echo $elem_id;?>']").height());
-			$("[name='leftnavi_<? echo $elem_id;?>'] img").css("position","relative").css("top",$("[name='overall_container_<? echo $elem_id;?>']").height()/2-28);
-			$("[name='overall_container_<? echo $elem_id;?>']").css("height",(maxHeight)+22);//setzt die Höhe des Containers inkl. den Navi-Punkten
+			$("[name='leftnavi_<?php echo $elem_id;?>']").css("height",$("[name='overall_container_<?php echo $elem_id;?>']").height());
+			$("[name='leftnavi_<?php echo $elem_id;?>'] img").css("position","relative").css("top",$("[name='overall_container_<?php echo $elem_id;?>']").height()/2-28);
+			$("[name='overall_container_<?php echo $elem_id;?>']").css("height",(maxHeight)+22);//setzt die H?he des Containers inkl. den Navi-Punkten
 		});
 		$(function(){
-			$('#slides_<? echo $elem_id;?>').slides({
+			$('#slides_<?php echo $elem_id;?>').slides({
 				preload: true,
 				preloadImage: '/site_12_1/css/wait.gif',
 				play: 5000,
@@ -574,46 +585,48 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 				hoverPause: true,
 				generatePagination: true,
 			});
+			var slideHeight=$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").first().height() || <?php echo (int)$teaser_clipping_height;?>;
+			$("#slides_<?php echo $elem_id;?> .slides_container, #slides_<?php echo $elem_id;?> .slides_control").css("height", slideHeight);
 			$('.pagination').css("width",$('.pagination').children().length*14).css("position","relative").css("top","8px");//zentriert die Navipunkte in die Mitte
 		});	
 	</script>
-<? }?>
-<? if($menu_teaser_layout_is_slider==2){//slider-preview setup?>
+<?php }?>
+<?php if($menu_teaser_layout_is_slider==2){//slider-preview setup?>
 	<script>
 		$(document).ready(function () {
-			$("[name='leftnavi_<? echo $elem_id;?>']").first().css("border-right-style","dashed").css("border-right-color","#999999").css("border-right-width","thin").css("background-color","#eeeeee")
-			$("[name='leftnavi_<? echo $elem_id;?>']").first().append("<img src='/site_12_1/css/arrow-prev.png' width='24' height='43' alt='Arrow Prev'>");
-			$("[name='leftnavi_<? echo $elem_id;?>']").last().css("border-left-style","dashed").css("border-left-color","#999999").css("border-left-width","thin").css("background-color","#eeeeee")
-			$("[name='leftnavi_<? echo $elem_id;?>']").last().append("<img src='/site_12_1/css/arrow-next.png' width='24' height='43' alt='Arrow Next'>");
-			if($(".slide_<? echo $elem_id;?>").length<2)
-			{maxHeight=<? echo $teaser_clipping_height;?>}
+			$("[name='leftnavi_<?php echo $elem_id;?>']").first().css("border-right-style","dashed").css("border-right-color","#999999").css("border-right-width","thin").css("background-color","#eeeeee")
+			$("[name='leftnavi_<?php echo $elem_id;?>']").first().append("<img src='/site_12_1/css/arrow-prev.png' width='24' height='43' alt='Arrow Prev'>");
+			$("[name='leftnavi_<?php echo $elem_id;?>']").last().css("border-left-style","dashed").css("border-left-color","#999999").css("border-left-width","thin").css("background-color","#eeeeee")
+			$("[name='leftnavi_<?php echo $elem_id;?>']").last().append("<img src='/site_12_1/css/arrow-next.png' width='24' height='43' alt='Arrow Next'>");
+			if($(".slide_<?php echo $elem_id;?>").length<2)
+			{maxHeight=<?php echo $teaser_clipping_height;?>}
 			else
 			{
-				var maxHeight = Math.max.apply(null, $("[name='teaser_management_box_<? echo $elem_id;?>']").map(function ()
+				var maxHeight = Math.max.apply(null, $(".teaser_management_box_<?php echo $elem_id;?>").map(function ()
 				{
 					return Math.max(43,$(this).height());
 				}).get());
 			}
-			$("#slides_<? echo $elem_id;?> .slide").css("height",maxHeight);//setzt die Höhe des Banners, so dass alle Bilder gleich sind.
-			$("[name='leftnavi_<? echo $elem_id;?>']").css("height",$("[name='overall_container_<? echo $elem_id;?>']").height());
-			$("[name='leftnavi_<? echo $elem_id;?>'] img").css("position","relative").css("top",$("[name='overall_container_<? echo $elem_id;?>']").height()/2-28);
+			$("#slides_<?php echo $elem_id;?> .slide").css("height",maxHeight);//setzt die H?he des Banners, so dass alle Bilder gleich sind.
+			$("[name='leftnavi_<?php echo $elem_id;?>']").css("height",$("[name='overall_container_<?php echo $elem_id;?>']").height());
+			$("[name='leftnavi_<?php echo $elem_id;?>'] img").css("position","relative").css("top",$("[name='overall_container_<?php echo $elem_id;?>']").height()/2-28);
 		});
 	</script>
-<? }?>
+<?php }?>
 
-<? if($texts[18]=="true"){//rollup?>
+<?php if($texts[18]=="true"){//rollup?>
 <script>
 		
 	$(document).ready(function () {
-		$('#rollup_<? echo $elem_id;?>').html("<div id='rollup_controller' style='margin-top:5px; background-color: #eeeeee; text-align:center;font-size: 9px;color: #666666;height:14px;cursor:pointer;'><img style='vertical-align:bottom;' src='/site_12_1/css/aufklappen.png'> Hier gibt's noch mehr...</div>")
-		$('#teaser_content_<? echo $elem_id;?>').hide();
-		$('#rollup_<? echo $elem_id;?>').toggle(
-				function(){$('#teaser_content_<? echo $elem_id;?>').slideDown("slow");$('#rollup_<? echo $elem_id;?>').html("<div id='rollup_controller' style='margin-top:5px; background-color: #eeeeee; text-align:center;font-size: 9px;color: #666666;height:14px;cursor:pointer;'><img style='vertical-align:bottom;' src='/site_12_1/css/zuklappen.png'> Zuklappen...</div>");}
-				,function(){$('#teaser_content_<? echo $elem_id;?>').slideUp("slow");$('#rollup_<? echo $elem_id;?>').html("<div id='rollup_controller' style='margin-top:5px; background-color: #eeeeee; text-align:center;font-size: 9px;color: #666666;height:14px;cursor:pointer;'><img style='vertical-align:bottom;' src='/site_12_1/css/aufklappen.png'> Hier gibt's noch mehr...</div>");}
+		$('#rollup_<?php echo $elem_id;?>').html("<div id='rollup_controller' style='margin-top:5px; background-color: #eeeeee; text-align:center;font-size: 9px;color: #666666;height:14px;cursor:pointer;'><img style='vertical-align:bottom;' src='/site_12_1/css/aufklappen.png'> Hier gibt's noch mehr...</div>")
+		$('#teaser_content_<?php echo $elem_id;?>').hide();
+		$('#rollup_<?php echo $elem_id;?>').toggle(
+				function(){$('#teaser_content_<?php echo $elem_id;?>').slideDown("slow");$('#rollup_<?php echo $elem_id;?>').html("<div id='rollup_controller' style='margin-top:5px; background-color: #eeeeee; text-align:center;font-size: 9px;color: #666666;height:14px;cursor:pointer;'><img style='vertical-align:bottom;' src='/site_12_1/css/zuklappen.png'> Zuklappen...</div>");}
+				,function(){$('#teaser_content_<?php echo $elem_id;?>').slideUp("slow");$('#rollup_<?php echo $elem_id;?>').html("<div id='rollup_controller' style='margin-top:5px; background-color: #eeeeee; text-align:center;font-size: 9px;color: #666666;height:14px;cursor:pointer;'><img style='vertical-align:bottom;' src='/site_12_1/css/aufklappen.png'> Hier gibt's noch mehr...</div>");}
 				)
 		  });
 </script>
-<? }?>
+<?php }?>
 <script>
 function adjust_grey_teaser_bars()
 {

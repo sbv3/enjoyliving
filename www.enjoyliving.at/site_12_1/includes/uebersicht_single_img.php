@@ -1,4 +1,4 @@
-<? //echo trace();
+<?php //echo trace();
 if($zeige->id==""){$elem_id=$element_id_sub;}else{$elem_id=$zeige->id;}
 
 $clippingbox_breite=150;

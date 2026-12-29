@@ -4,7 +4,11 @@
 OAS_url ='http://austria1.adverserve.net/RealMedia/ads/';
 OAS_listpos = 'Middle1,Middle2,Right1,Right2,x01,Top';
 OAS_query = '';
-<?
+<?php
+if ($werbungaktiv=="1"){
+?>
+
+<?php
 if ($thema=="urlaub-und-reisen" or $thema=="urlaub-trotz-krise" or $thema=="radtouren" or $thema=="burgwanderungen"){
 echo"OAS_sitepage = 'www.enjoyliving.at/urlaub';";
 }else{
@@ -60,4 +64,11 @@ OAS_NORMAL(pos);
 	var nuggrid= encodeURIComponent(top.location.href);
 	nuggCall.src = "http://styria.nuggad.net/bk?nuggn=1995838100&nuggsid=1265610032&nuggrid="+nuggrid+"&nuggl="+adserverurl+"&random="+Math.random();
 // ]]>
+<?php 
+}
+//Werbungaktiv eende
+else{
+	echo"No code";
+	}
+?>
 </script>

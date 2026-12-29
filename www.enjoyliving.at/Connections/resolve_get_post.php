@@ -1,4 +1,4 @@
-<?
+<?php
 foreach($_POST as $field => $value)
 {
 	global $$field;

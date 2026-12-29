@@ -1,8 +1,8 @@
-<?
+<?php
 session_start();
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
-$user_email=$_POST[user_email];
-$googleurl=$_POST[googleurl];
+$user_email=$_POST['user_email'];
+$googleurl=$_POST['googleurl'];
 
 if($user_email!=""){validate_username($user_email,$googleurl);}
 

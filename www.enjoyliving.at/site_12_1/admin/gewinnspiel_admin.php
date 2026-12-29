@@ -10,7 +10,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 <div>
 	<div style='width:100%;background-image:url(/site_12_1/css/Element_Tops_Schatten.png);height:34px;background-repeat:repeat-x;'>
@@ -31,7 +31,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -47,20 +47,20 @@ $Gewinnspiel_total_rows = mysql_num_rows($Gewinnspiel_query);
 ?>
 <table border=0>
 	<tr>
-		<td><? if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?> </td>
+		<td><?php if($kampagne!="" and $kampagne!="unselected") {echo "VerfÃ¼gbare Kampagnen:";} else {echo "Zuerst Kampagne auswÃ¤hlen";}?> </td>
 		<td></td>
 		<td>
 			<form method="post" name="form_gewinnspiel">
 				<select name="gewinnspiel" onChange="document.forms['form_gewinnspiel'].submit()">
-					<option value="unselected">Gewinnspiel auswählen</option>
-					<? if($Gewinnspiel_total_rows > 0)
+					<option value="unselected">Gewinnspiel auswÃ¤hlen</option>
+					<?php if($Gewinnspiel_total_rows > 0)
 					{
 						while($row = mysql_fetch_assoc($Gewinnspiel_query))
 						{
-							if($row[id]==$gewinnspiel)
-							{echo "<option selected='selected' value=\"$row[id]\">$row[titel] ($row[von] - $row[bis])</option>";}
+							if($row['id']==$gewinnspiel)
+							{echo "<option selected='selected' value=\"{$row['id']}\">{$row['titel']} ({$row['von']} - {$row['bis']})</option>";}
 							else
-							{echo "<option value=\"$row[id]\">$row[titel] ($row[von] - $row[bis])</option>";}
+							{echo "<option value=\"{$row['id']}\">{$row['titel']} ({$row['von']} - {$row['bis']})</option>";}
 						}
 					} 
 					else 
@@ -71,7 +71,7 @@ $Gewinnspiel_total_rows = mysql_num_rows($Gewinnspiel_query);
 	</tr>
 </table>
 
-<?
+<?php
 if($gewinnspiel!="" and $gewinnspiel!="unselected")
 {
 	$table="gewinnspiel_teilnehmer";
@@ -113,10 +113,10 @@ if($gewinnspiel!="" and $gewinnspiel!="unselected")
 	if($start==0){$start=0;}
 	$end=$start+100;
 	
-	$gesamteinträge_query=mysql_query("select count(1) as anz from $table where gewinnspiel_id=$gewinnspiel $where_clause");
-	$gesamteinträge_result=mysql_fetch_assoc($gesamteinträge_query);
-	$gesamteinträge=$gesamteinträge_result['anz'];
-	$seitenzahl=ceil($gesamteinträge/100);
+	$gesamteintrÃ¤ge_query=mysql_query("select count(1) as anz from $table where gewinnspiel_id=$gewinnspiel $where_clause");
+	$gesamteintrÃ¤ge_result=mysql_fetch_assoc($gesamteintrÃ¤ge_query);
+	$gesamteintrÃ¤ge=$gesamteintrÃ¤ge_result['anz'];
+	$seitenzahl=ceil($gesamteintrÃ¤ge/100);
 	
 	$query=mysql_query("select $wanted_fields from $table where gewinnspiel_id=$gewinnspiel $where_clause order by id limit $start, $end");
 	$totalRows_value = mysql_num_rows($query);
@@ -133,76 +133,76 @@ if($gewinnspiel!="" and $gewinnspiel!="unselected")
 		<table border="0" style="border-spacing:0px">
 			<tr>
 				<form target="_self" method="post">
-					<? $iis=0;
+					<?php $iis=0;
 					do {
 						$name="input_".$iis;?>
-						<td width="<? echo floor($culumn_width);?>">
-							<input type="text" style="width:<? echo floor($culumn_width)-5; ?>px; border-spacing:0px;" name="<? echo "input_".$iis;?>" value="<? echo ${$name};?>">
+						<td width="<?php echo floor($culumn_width);?>">
+							<input type="text" style="width:<?php echo floor($culumn_width)-5; ?>px; border-spacing:0px;" name="<?php echo "input_".$iis;?>" value="<?php echo ${$name};?>">
 						</td>
-					<? $iis=$iis+1;
+					<?php $iis=$iis+1;
 					} while ($iis<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
 					<td>
-						<input type="hidden" name="gewinnspiel" value="<? echo $gewinnspiel;?>" />
+						<input type="hidden" name="gewinnspiel" value="<?php echo $gewinnspiel;?>" />
 						<input type="submit" value="suche"/>
 					</td>
 				</form>
 			</tr>
 		</table>
 		<br />
-		<?
+		<?php
 		$iip=1;
 		if($seitenzahl>1)
 		{
 			do{?>
-				<a href="newsletter_admin.php?page=<? echo $iip-1;?>" style="margin-left:10px;">Seite <? echo $iip;?></a>
-				<? $iip=$iip+1;
+				<a href="newsletter_admin.php?page=<?php echo $iip-1;?>" style="margin-left:10px;">Seite <?php echo $iip;?></a>
+				<?php $iip=$iip+1;
 			} while($iip <= $seitenzahl);
 		}
 		?>
-		<table id="<? echo $table;?>" width="<? echo $table_width; ?>" border="0" bgcolor="#FFFFFF" rules="all" frame=BOX class="fixed">
+		<table id="<?php echo $table;?>" width="<?php echo $table_width; ?>" border="0" bgcolor="#FFFFFF" rules="all" frame=BOX class="fixed">
 			<tr>
-				<? $iih=0;
+				<?php $iih=0;
 				do {?>
-					<th width="<? echo floor($culumn_width);?>">
-						<?
+					<th width="<?php echo floor($culumn_width);?>">
+						<?php
 						echo wordwrap($row_table_desc[$iih],5,"&#8203;",true); ## takes the first field of the description table and of the row pointed to.
 						?>
 					</th>
-				<? $iih=$iih+1;
+				<?php $iih=$iih+1;
 				} while ($iih<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
-				<th width="<? echo floor($culumn_width);?>"></th>
+				<th width="<?php echo floor($culumn_width);?>"></th>
 			</tr>
 			<?php
 			$i=0; ##set the row counter to zero
 			do { ?>
 				<tr>
 					<form id='$table' method="post">
-						<? $ii=0; ## set culumn counter to zero
+						<?php $ii=0; ## set culumn counter to zero
 						do { ?>
-							<td style="width:'<? echo floor($culumn_width);?>px'; text-align:center;">
-								<div style="width:'<? echo floor($culumn_width);?>px'; overflow:hidden;">
-									<?
+							<td style="width:'<?php echo floor($culumn_width);?>px'; text-align:center;">
+								<div style="width:'<?php echo floor($culumn_width);?>px'; overflow:hidden;">
+									<?php
 									$Field = $row_table_desc[$ii]; ## takes the first field of the description table and of the row pointed to.
 							
 									mysql_data_seek($query, $i); ## points to the value-query and gets the row.
 									$row_value = mysql_fetch_row($query);?>
 									
 									<!--create a div with a readonly element which has "_div" at the end-->
-									<div id="<? echo $Field;?>_<?php echo $row_value[0]; ?>_div"><?php echo $row_value[$ii];?></div>
+									<div id="<?php echo $Field;?>_<?php echo $row_value[0]; ?>_div"><?php echo $row_value[$ii];?></div>
 								</div>
 							</td>
-							<? $ii=$ii+1;
+							<?php $ii=$ii+1;
 						} while ($ii<$totalRows_table_desc); ##increase the counter of the culumn to the next one?>  
 					
-						<td style="width:'<? echo floor($culumn_width);?>px'; text-align:center;">
-							<input name="delete" type="button" onClick="deleteRow(this,'<? echo $table;?>',<? echo $row_value[0]; ?>)" value="del"/>
+						<td style="width:'<?php echo floor($culumn_width);?>px'; text-align:center;">
+							<input name="delete" type="button" onClick="deleteRow(this,'<?php echo $table;?>',<?php echo $row_value[0]; ?>)" value="del"/>
 						</td>
 					</form>
 				</tr>
-				<? $i=$i+1; ## increase the counter to the next row.
+				<?php $i=$i+1; ## increase the counter to the next row.
 			} while ($i<$totalRows_value); ?>
 		</table>
-	<?  
+	<?php  
 	}
 	
 	mysql_free_result($query);

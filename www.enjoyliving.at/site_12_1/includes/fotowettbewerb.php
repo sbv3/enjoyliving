@@ -1,8 +1,8 @@
-<? 
+<?php 
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 ?> 
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-<?
+<?php
 $max_pictures_on_overview_page=12;
 $max_pictures_on_page=1; 
 
@@ -10,7 +10,7 @@ if(trace()=="content_V1.php"){$own_url=find_googleurl($menu_id)."?";}
 if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$active_menu_id."&";}
 ?>
 <div style="min-height: 300px; background-color:#ffffff;">
-	<?
+	<?php
 	/////////////////////////////////////POST f den Gewinnspielselektor
 	if($Gewinnspiel_eintragen[$elem_id]==1)
 	{ 
@@ -28,13 +28,13 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 	{
 		$avail_gewinnspiele_query=mysql_query("select * from gewinnspiele where now()>=von and now()<=bis and aktiv='1' and gewinnspiel_typ='Fotowettbewerb' and site_id=$site_id") or die ("1.1");
 		?>
-		<form name="gewinnspielauswahl_<? echo $elem_id?>" method="post" target="_self" style="margin-right:10px;float:left;">
-			<select name="gewinnspiel_id[<? echo $elem_id?>]" style="width:200px" onChange="if(this.value == 'Gewinnspiel ausw.'){} else {document.forms['gewinnspielauswahl_<? echo $elem_id?>'].submit()}">
-				<? if(mysql_num_rows($avail_gewinnspiele_query)>0){ ?>
+		<form name="gewinnspielauswahl_<?php echo $elem_id?>" method="post" target="_self" style="margin-right:10px;float:left;">
+			<select name="gewinnspiel_id[<?php echo $elem_id?>]" style="width:200px" onChange="if(this.value == 'Gewinnspiel ausw.'){} else {document.forms['gewinnspielauswahl_<?php echo $elem_id?>'].submit()}">
+				<?php if(mysql_num_rows($avail_gewinnspiele_query)>0){ ?>
 					<option value="Gewinnspiel ausw.">Gewinnspiel ausw.</option>
-					<? while($avail_gewinnspiele_result=mysql_fetch_assoc($avail_gewinnspiele_query))
+					<?php while($avail_gewinnspiele_result=mysql_fetch_assoc($avail_gewinnspiele_query))
 					{
-						if ($avail_gewinnspiele_result[id]==$selected_gewinnspiel_id['elem_id'])
+						if ($avail_gewinnspiele_result['id']==$selected_gewinnspiel_id['elem_id'])
 						{echo "<option selected value='$avail_gewinnspiele_result[id]'>$avail_gewinnspiele_result[titel]</option>";}
 						else {echo "<option value='$avail_gewinnspiele_result[id]'>$avail_gewinnspiele_result[titel]</option>";}
 					}
@@ -42,11 +42,11 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 				else{echo "<option value='Gewinnspiel ausw.'>Kein Gewinnspiel aktiv</option>";}
 				?>
 			</select>
-			<input name="selected_gewinnspiel_zeile[<? echo $elem_id?>]" type="hidden" value="<? echo $selected_gewinnspiel_zeile['elem_id'];?>">
-			<input name="Gewinnspiel_eintragen[<? echo $elem_id?>]" type="hidden" value="1" />
+			<input name="selected_gewinnspiel_zeile[<?php echo $elem_id?>]" type="hidden" value="<?php echo $selected_gewinnspiel_zeile['elem_id'];?>">
+			<input name="Gewinnspiel_eintragen[<?php echo $elem_id?>]" type="hidden" value="1" />
 		</form>
 		<div class="trenner"></div>
-		<? 
+		<?php 
 	}
 	if($selected_gewinnspiel_id['elem_id']!=""){//////////Wenn ein Gewinnspiel ausgewählt wurde, dann...
 		///////////////////POST Aufgaben für den Eintrag.
@@ -64,75 +64,75 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 		if($gewinnspiel['von']>=date('Y-m-d') or $gewinnspiel['bis']<=date('Y-m-d') or $gewinnspiel['aktiv']!=1){$gewinnspiel_active=0;}else{$gewinnspiel_active=1;}
 		/////////////////Dann zeige die Registerreiter & content an: 
 		?>
-		<? $row_id=1;
+		<?php $row_id=1;
 		$imgs_scale_to_fit[$row_id]='true';
 		if (substr($_SERVER['PHP_SELF'],0,16)=="/site_12_1/admin"){include("$adminpath/site_12_1/admin/admin_imageeditor.php");}
 		else{if($imgs_alt_tag[1]!="default"){echo "<img title='$imgs_alt_tag[1]' alt='$imgs_alt_tag[1]' src='$imgs[1]' style='width:100%'>";}}		
 		?>
 
-		<div style='width:100%;background-image:url(<? echo $href_root; ?>/site_12_1/css/Element_Tops_Schatten.png);background-size:contain;height:26px;background-repeat:repeat-x;'>
+		<div style='width:100%;background-image:url(<?php echo $href_root; ?>/site_12_1/css/Element_Tops_Schatten.png);background-size:contain;height:26px;background-repeat:repeat-x;'>
 			<!--Taste-->
 			<div class="register_schatten" style="height:25px; width:5px;"></div>
 			<div class="register">
-				<div class="register_links<? if($gewinnspielmodus=='Fotowettbewerb'){echo "_selected";}?>"></div>
-				<div class="register_mitte<? if($gewinnspielmodus=='Fotowettbewerb'){echo "_selected";}?>" style="height:25px;">
-					<div style="padding-top:5px;"><a class="register_text" href="<? echo $own_url."gewinnspielmodus=Fotowettbewerb";?>">Fotowettbewerb</a></div>
+				<div class="register_links<?php if($gewinnspielmodus=='Fotowettbewerb'){echo "_selected";}?>"></div>
+				<div class="register_mitte<?php if($gewinnspielmodus=='Fotowettbewerb'){echo "_selected";}?>" style="height:25px;">
+					<div style="padding-top:5px;"><a class="register_text" href="<?php echo $own_url."gewinnspielmodus=Fotowettbewerb";?>">Fotowettbewerb</a></div>
 				</div>
-				<div class="register_rechts<? if($gewinnspielmodus=='Fotowettbewerb'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
+				<div class="register_rechts<?php if($gewinnspielmodus=='Fotowettbewerb'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
 			</div>
 			<div style="clear:right"></div>
 			<!--Taste Ende-->
 			<!--Taste-->
 			<div class="register_schatten" style="height:25px; width:5px;"></div>
 			<div class="register">
-				<div class="register_links<? if($gewinnspielmodus=='Preise'){echo "_selected";}?>"></div>
-				<div class="register_mitte<? if($gewinnspielmodus=='Preise'){echo "_selected";}?>" style="height:25px;">
-					<div style="padding-top:5px;"><a class="register_text" href="<? echo $own_url."gewinnspielmodus=Preise";?>">Preise</a></div>
+				<div class="register_links<?php if($gewinnspielmodus=='Preise'){echo "_selected";}?>"></div>
+				<div class="register_mitte<?php if($gewinnspielmodus=='Preise'){echo "_selected";}?>" style="height:25px;">
+					<div style="padding-top:5px;"><a class="register_text" href="<?php echo $own_url."gewinnspielmodus=Preise";?>">Preise</a></div>
 				</div>
-				<div class="register_rechts<? if($gewinnspielmodus=='Preise'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
+				<div class="register_rechts<?php if($gewinnspielmodus=='Preise'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
 			</div>
 			<div style="clear:right"></div>
 			<!--Taste Ende-->
-			<? if($gewinnspiel_active!=1){} else
+			<?php if($gewinnspiel_active!=1){} else
 			{?>
 				<!--Taste-->
 				<div class="register_schatten" style="height:25px; width:5px;"></div>
 				<div class="register">
-					<div class="register_links<? if($gewinnspielmodus=='Teilnehmen'){echo "_selected";}?>"></div>
-					<div class="register_mitte<? if($gewinnspielmodus=='Teilnehmen'){echo "_selected";}?>" style="height:25px;">
-						<div style="padding-top:5px;"><a class="register_text" href="<? echo $own_url."gewinnspielmodus=Teilnehmen";?>">Teilnehmen</a></div>
+					<div class="register_links<?php if($gewinnspielmodus=='Teilnehmen'){echo "_selected";}?>"></div>
+					<div class="register_mitte<?php if($gewinnspielmodus=='Teilnehmen'){echo "_selected";}?>" style="height:25px;">
+						<div style="padding-top:5px;"><a class="register_text" href="<?php echo $own_url."gewinnspielmodus=Teilnehmen";?>">Teilnehmen</a></div>
 					</div>
-					<div class="register_rechts<? if($gewinnspielmodus=='Teilnehmen'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
+					<div class="register_rechts<?php if($gewinnspielmodus=='Teilnehmen'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
 				</div>
 				<div style="clear:right"></div>
 				<!--Taste Ende-->
-			<? }?>
+			<?php }?>
 			<!--Taste-->
 			<div class="register_schatten" style="height:25px; width:5px;"></div>
 			<div class="register">
-				<div class="register_links<? if($gewinnspielmodus=='Galerie' or $gewinnspielmodus=='Galeriedetail'){echo "_selected";}?>"></div>
-				<div class="register_mitte<? if($gewinnspielmodus=='Galerie' or $gewinnspielmodus=='Galeriedetail'){echo "_selected";}?>" style="height:25px;">
-					<div style="padding-top:5px;"><a class="register_text" href="<? echo $own_url."gewinnspielmodus=Galerie";?>">Galerie</a></div>
+				<div class="register_links<?php if($gewinnspielmodus=='Galerie' or $gewinnspielmodus=='Galeriedetail'){echo "_selected";}?>"></div>
+				<div class="register_mitte<?php if($gewinnspielmodus=='Galerie' or $gewinnspielmodus=='Galeriedetail'){echo "_selected";}?>" style="height:25px;">
+					<div style="padding-top:5px;"><a class="register_text" href="<?php echo $own_url."gewinnspielmodus=Galerie";?>">Galerie</a></div>
 				</div>
-				<div class="register_rechts<? if($gewinnspielmodus=='Galerie' or $gewinnspielmodus=='Galeriedetail'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
+				<div class="register_rechts<?php if($gewinnspielmodus=='Galerie' or $gewinnspielmodus=='Galeriedetail'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
 			</div>
 			<div style="clear:right"></div>
 			<!--Taste Ende-->
 			<!--Taste-->
 			<div class="register_schatten" style="height:25px; width:5px;"></div>
 			<div class="register">
-				<div class="register_links<? if($gewinnspielmodus=='Gewinner'){echo "_selected";}?>"></div>
-				<div class="register_mitte<? if($gewinnspielmodus=='Gewinner'){echo "_selected";}?>" style="height:25px;">
-					<div style="padding-top:5px;"><a class="register_text" href="<? echo $own_url."gewinnspielmodus=Gewinner";?>">Gewinner</a></div>
+				<div class="register_links<?php if($gewinnspielmodus=='Gewinner'){echo "_selected";}?>"></div>
+				<div class="register_mitte<?php if($gewinnspielmodus=='Gewinner'){echo "_selected";}?>" style="height:25px;">
+					<div style="padding-top:5px;"><a class="register_text" href="<?php echo $own_url."gewinnspielmodus=Gewinner";?>">Gewinner</a></div>
 				</div>
-				<div class="register_rechts<? if($gewinnspielmodus=='Gewinner'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
+				<div class="register_rechts<?php if($gewinnspielmodus=='Gewinner'){echo "_selected";}?>" style="height:25px;width:5px;"></div>
 			</div>
 			<div style="clear:right"></div>
 			<!--Taste Ende-->
 		</div>
 		<div style="clear:left;"></div>
 	
-		<?
+		<?php
 		if($gewinnspielmodus=="Fotowettbewerb" or $gewinnspielmodus=="")
 		{	
 			$field="text"; $table="element_content_text"; $row_id="2"; $TXT_breite="616"; $rows="30"; $FCK_breite="616";
@@ -140,7 +140,7 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 			else{echo "<div class='$texts_style[$row_id]'>$texts[$row_id]</div>";}
 		}
 		?>
-		<?
+		<?php
 		if($gewinnspielmodus=="Preise")
 		{
 			$field="text"; $table="element_content_text"; $row_id="3"; $TXT_breite="616"; $rows="30"; $FCK_breite="616";
@@ -148,11 +148,11 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 			else{echo "<div class='$texts_style[$row_id]'>$texts[$row_id]</div>";}
 		}
 		?>
-		<?
+		<?php
 		if($gewinnspielmodus=="Teilnehmen")
 		{
 			if($gewinnspiel_active!=1){echo "<br>Dieses Gewinnspiel ist bereits abgelaufen. Es ist keine weitere Teilnahme mehr möglich.";} else
-			{?><div style="margin-top:10px;"></div><?
+			{?><div style="margin-top:10px;"></div><?php
 				/////////////////////Post Funktionen für Teilnehmen:
 				### Eintrag aufnehmen:
 				if ($eintrag=="1"){
@@ -382,7 +382,7 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 						  </tr>
 						<tr>
 						  <td height="20">E-Mail Adresse*</td>
-						  <td width="393" height="20" colspan="2"><input name="email" type="text" class="input" id="email" value="<? echo"$email";?>" size="40" /></td>
+						  <td width="393" height="20" colspan="2"><input name="email" type="text" class="input" id="email" value="<?php echo"$email";?>" size="40" /></td>
 						</tr>
 						<tr>
 						  <td height="20">&nbsp;</td>
@@ -398,20 +398,20 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 						</tr>
 						<tr>
 						  <td height="20">Vorname*</td>
-						  <td height="20" colspan="2"><input name="vorname" type="text" class="input" id="vorname" value="<? echo"$vorname";?>" size="40" /></td>
+						  <td height="20" colspan="2"><input name="vorname" type="text" class="input" id="vorname" value="<?php echo"$vorname";?>" size="40" /></td>
 						</tr>
 						<tr>
 						  <td height="20">Nachname*</td>
-						  <td height="20" colspan="2"><input name="nachname" type="text" class="input" id="nachname" value="<? echo"$nachname";?>" size="40" /></td>
+						  <td height="20" colspan="2"><input name="nachname" type="text" class="input" id="nachname" value="<?php echo"$nachname";?>" size="40" /></td>
 						</tr>
 						<tr>
 						  <td height="20">Strasse/Nr*</td>
-						  <td height="20" colspan="2"><input name="strasse" type="text" class="input" id="strasse" value="<? echo"$strasse";?>" size="40" /></td>
+						  <td height="20" colspan="2"><input name="strasse" type="text" class="input" id="strasse" value="<?php echo"$strasse";?>" size="40" /></td>
 						</tr>
 						<tr>
 						  <td height="20">PLZ/Ort*</td>
-						  <td height="20" colspan="2"><input name="plz" type="text" class="input" id="plz" value="<? echo "$plz";?>" size="10" />
-							  <input name="ort" type="text" class="input" id="ort" value="<? echo"$ort";?>" size="27" /></td>
+						  <td height="20" colspan="2"><input name="plz" type="text" class="input" id="plz" value="<?php echo "$plz";?>" size="10" />
+							  <input name="ort" type="text" class="input" id="ort" value="<?php echo"$ort";?>" size="27" /></td>
 						</tr>
 						<tr>
 						  <td height="20">Land*</td>
@@ -431,11 +431,11 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 						</tr>
 						<tr>
 						  <td height="20">Fototitel*</td>
-						  <td height="20" colspan="2"><input name="titel" type="text" class="input" id="titel" value="<? echo"$titel";?>" size="40" maxlength="19" /></td>
+						  <td height="20" colspan="2"><input name="titel" type="text" class="input" id="titel" value="<?php echo"$titel";?>" size="40" maxlength="19" /></td>
 						</tr>
 						<tr>
 						  <td height="20" valign="top">Kurzkommentar zum Foto<br>(bitte maximal 190 Zeichen)</td>
-						  <td height="20" colspan="2"><textarea name="kommentar" maxlength="200"  cols="38" rows="5" class="input" id="kommentar"><? echo"$kommentar";?></textarea></td>
+						  <td height="20" colspan="2"><textarea name="kommentar" maxlength="200"  cols="38" rows="5" class="input" id="kommentar"><?php echo"$kommentar";?></textarea></td>
 						</tr>
 						<tr>
 						  <td height="20">Foto*</td>
@@ -449,9 +449,9 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 						</tr>
 						<tr>
 							<td valign="middle" height="35">Sicherheitsabfrage</td>
-							<td><span style="height:140px;"><? echo"$zahla + $zahlb =";?>
+							<td><span style="height:140px;"><?php echo"$zahla + $zahlb =";?>
 								<input name="ergebnis" id="ergebnis" size="3" maxlength="2" />
-									<input name="ergebnischeck" type="hidden" id="ergebnischeck" value="<? echo"$zahlc";?>" />
+									<input name="ergebnischeck" type="hidden" id="ergebnischeck" value="<?php echo"$zahlc";?>" />
 							</span></td>
 						</tr>
 						<tr>
@@ -476,20 +476,20 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 					  <input name="eintrag" type="hidden" value="1" />
 					  </p>
 </form>
-				<?
+				<?php
 				}?>
 				<div class="trenner"></div>
 				<div class="einleitung">Teilnahmebedingungen</div>
-				<?
+				<?php
 				$field="text"; $table="element_content_text"; $row_id="6"; $TXT_breite="616"; $rows="30"; $FCK_breite="616";
 				if (substr($_SERVER['PHP_SELF'],0,16)=="/site_12_1/admin"){include("$adminpath/site_12_1/admin/admin_editor.php");}
 				else{echo "<div class='$texts_style[$row_id]'>$texts[$row_id]</div>";}
 			}
 		}?>
-		<?
+		<?php
 		if($gewinnspielmodus=="Galerie")
 		{?>
-			<?
+			<?php
 			
 			$field="text"; $table="element_content_text"; $row_id="4"; $TXT_breite="616"; $rows="30"; $FCK_breite="616";
 			if (substr($_SERVER['PHP_SELF'],0,16)=="/site_12_1/admin"){include("$adminpath/site_12_1/admin/admin_editor.php");}
@@ -554,8 +554,8 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 							</td>
 							<td width="160px" align="left">
 								<select name="order" id="order" style="font-size:11px; width:150px;">
-									<option value="datum" <? if ($order=="datum"){echo"selected=\"selected\"";}?>>Einstelldatum</option>
-									<option value="anz" <? if ($order=="anz"){echo"selected=\"selected\"";}?>>Stimmen gesamt</option>
+									<option value="datum" <?php if ($order=="datum"){echo"selected=\"selected\"";}?>>Einstelldatum</option>
+									<option value="anz" <?php if ($order=="anz"){echo"selected=\"selected\"";}?>>Stimmen gesamt</option>
 								</select>
 							</td>
 							<td>
@@ -567,8 +567,8 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 							</td>
 							<td width="160px" align="left">
 								<select name="direction" id="direction" style="font-size:11px; width:150px;">
-									<option value="asc" <? if ($direction=="asc"){echo"selected=\"selected\"";}?>>aufsteigend</option>
-									<option value="desc" <? if ($direction=="desc"){echo"selected=\"selected\"";}?>>absteigend</option>
+									<option value="asc" <?php if ($direction=="asc"){echo"selected=\"selected\"";}?>>aufsteigend</option>
+									<option value="desc" <?php if ($direction=="desc"){echo"selected=\"selected\"";}?>>absteigend</option>
 								</select>
 							</td>
 							<td align="left">
@@ -579,7 +579,7 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 								Suche nach Teilnehmer-Email:
 							</td>
 							<td width="160px" align="left">
-								<input name="email_suche" type="text" value="<? echo $email_suche;?>" style="font-size:11px; width:144px;"/>
+								<input name="email_suche" type="text" value="<?php echo $email_suche;?>" style="font-size:11px; width:144px;"/>
 							</td>
 							<td>
 								<input type="submit" name="button" id="button" value="aktualisieren" />
@@ -590,7 +590,7 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 					<div class="trenner"></div>
 				</form>
 			</div>
-			<?
+			<?php
 			$totalRows_value=min($totalRows_value,$max_pictures_on_overview_page);
 			if($totalRows_value==0){echo "<br><b>Keine Teilnehmer gefunden!</b><br><br>";}
 			else
@@ -606,22 +606,22 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 					//echo "TN-ID: ".$teilnehmer_id." | img_large: ".$img_large_row_id." | img_small: ".$img_small_row_id." |titel: ".$Fototitel_row_id." | kommentar: ".$Fotokommentar_row_id."<br><br>";
 					?>
 					<a name="galerie"></a>
-					<div style="float:left; margin-right:3px;margin-left:3px;margin-bottom:6px;width:145px;height:200px; background-color:#E5F1FD; overflow:hidden; border-style:solid; border-width:1px; border-color:#73ACE1;" onMouseOver="this.style.backgroundColor='#73ACE1';this.style.backgroundColor='#73ACE1';document.body.style.cursor='pointer'; document.getElementById('titel_<? echo $teilnehmer_id?>').style.color='#ffffff';changecssproperty(this, shadowprop, '3px 3px 3px rgba(0,0,0,.5)');" onMouseOut="this.style.backgroundColor='#E5F1FD';document.body.style.cursor='default';document.getElementById('titel_<? echo $teilnehmer_id?>').style.color='#73ACE1';changecssproperty(this, shadowprop, '', 'remove');" onClick="location.href='<? echo $own_url."gewinnspielmodus=Galeriedetail&order=$order&direction=$direction&email_suche=$email_suche&page=$page&pagedetail=".($participants_details['row']+(($page-1)*$max_pictures_on_overview_page));?>';" >
+					<div style="float:left; margin-right:3px;margin-left:3px;margin-bottom:6px;width:145px;height:200px; background-color:#E5F1FD; overflow:hidden; border-style:solid; border-width:1px; border-color:#73ACE1;" onMouseOver="this.style.backgroundColor='#73ACE1';this.style.backgroundColor='#73ACE1';document.body.style.cursor='pointer'; document.getElementById('titel_<?php echo $teilnehmer_id?>').style.color='#ffffff';changecssproperty(this, shadowprop, '3px 3px 3px rgba(0,0,0,.5)');" onMouseOut="this.style.backgroundColor='#E5F1FD';document.body.style.cursor='default';document.getElementById('titel_<?php echo $teilnehmer_id?>').style.color='#73ACE1';changecssproperty(this, shadowprop, '', 'remove');" onClick="location.href='<?php echo $own_url."gewinnspielmodus=Galeriedetail&order=$order&direction=$direction&email_suche=$email_suche&page=$page&pagedetail=".($participants_details['row']+(($page-1)*$max_pictures_on_overview_page));?>';" >
 						<div style="max-width:145px;height:160px; text-align:center">
-							<img title='<? echo $texts[$Fototitel_row_id];?>' alt='<? echo $texts[$Fototitel_row_id];?>' src='<? echo $imgs[$img_small_row_id];?>' style='max-width:139px; max-height:150px; background-color:#666;padding:3px;'>
+							<img title='<?php echo $texts[$Fototitel_row_id];?>' alt='<?php echo $texts[$Fototitel_row_id];?>' src='<?php echo $imgs[$img_small_row_id];?>' style='max-width:139px; max-height:150px; background-color:#666;padding:3px;'>
 						</div>
 						<div style="width:160px;text-align:center">
-							<? 
-							echo "<div class='artikelbeschriftung' style='padding-bottom:2px;'>Stimmanzahl: ";if($participants_details[anz]==""){echo "0";}else{echo $participants_details[anz];} echo "</div>";
+							<?php 
+							echo "<div class='artikelbeschriftung' style='padding-bottom:2px;'>Stimmanzahl: ";if($participants_details['anz']==""){echo "0";}else{echo $participants_details['anz'];} echo "</div>";
 							echo "<div id='titel_$teilnehmer_id'class='$texts_style[$Fototitel_row_id]' style='padding-bottom:2px;'>$texts[$Fototitel_row_id]</div>";
 							?>
 						</div>
 					</div>
-					<?
+					<?php
 				}
 			}?>
 			<div style="clear:both"></div>
-			<? echo $navi;
+			<?php echo $navi;
 		}
 		if($gewinnspielmodus=="Galeriedetail")
 		{
@@ -676,7 +676,7 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 				</div>";
 			}
 			$totalRows_value=min($totalRows_value,$max_pictures_on_page);?>
-				<?
+				<?php
 			$participants_details=mysql_fetch_assoc($participants_details_query);
 			$teilnehmer_id=$participants_details['id'];
 			$img_large_row_id=array_search($participants_details['id']*10,$imgs_sort); 
@@ -701,24 +701,24 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 					<div style="width:390px;">
 						<div style="position: absolute; z-index: 50; padding-left: 101px; padding-top: 53px;">
 							<div class="wraptocenter" style="background-color:#333333;text-align: center;"><span></span>
-							<? 
+							<?php 
 							$imgs_size_path=$href_root."/".$imgs[$img_large_row_id];
 							$imgs_size=getimagesize($imgs_size_path);
 							$imgs_breite=$imgs_size[0];
 							$imgs_hoehe=$imgs_size[1];
 							if(($imgs_breite/$imgs_hoehe)>(390/400)){$style_tag="width:390px";}else{$style_tag="height:400px";}?>
-								<img style="<? echo $style_tag; ?>"title='<? echo $texts[$Fototitel_row_id];?>' alt='<? echo $texts[$Fototitel_row_id];?>' src='<? echo $imgs[$img_large_row_id];?>'>
+								<img style="<?php echo $style_tag; ?>"title='<?php echo $texts[$Fototitel_row_id];?>' alt='<?php echo $texts[$Fototitel_row_id];?>' src='<?php echo $imgs[$img_large_row_id];?>'>
 							</div>
 						</div>
 					</div>
-					<img style='position: relative; z-index: 100; padding-left: 71px;' width="450px" src="<? echo $href_root; ?>/site_12_1/assets/img/fotowettbewerb/Fotorahmen.png"><br />
+					<img style='position: relative; z-index: 100; padding-left: 71px;' width="450px" src="<?php echo $href_root; ?>/site_12_1/assets/img/fotowettbewerb/Fotorahmen.png"><br />
 					
-					<link rel="image_src" href="<? echo"$href_root/$imgs[$img_large_row_id]";?>" />
-					<div class='einleitung' style='position: relative; left: 101px; width: 390px; z-index: 300; top: -112px; overflow: hidden; max-height: 23px; padding-bottom: 0px; text-align: center;'><? echo "Stimmen: ";if($participants_details[anz]==""){echo "0";}else{echo $participants_details[anz];}?></div>
-					<div class='titel' style='position: relative; left: 101px; width: 390px; z-index: 300; top: -112px; overflow: hidden; max-height: 23px; text-align: center;'><? echo "Foto: ".$texts[$Fototitel_row_id];?></div>
-					<div class='artikeltext' style='position: relative; z-index: 300; top: -111px; left: 85px; width: 424px; overflow: hidden; max-height: 53px; text-align: center;'><? echo $texts[$Fotokommentar_row_id];?></div>
+					<link rel="image_src" href="<?php echo"$href_root/$imgs[$img_large_row_id]";?>" />
+					<div class='einleitung' style='position: relative; left: 101px; width: 390px; z-index: 300; top: -112px; overflow: hidden; max-height: 23px; padding-bottom: 0px; text-align: center;'><?php echo "Stimmen: ";if($participants_details['anz']==""){echo "0";}else{echo $participants_details['anz'];}?></div>
+					<div class='titel' style='position: relative; left: 101px; width: 390px; z-index: 300; top: -112px; overflow: hidden; max-height: 23px; text-align: center;'><?php echo "Foto: ".$texts[$Fototitel_row_id];?></div>
+					<div class='artikeltext' style='position: relative; z-index: 300; top: -111px; left: 85px; width: 424px; overflow: hidden; max-height: 53px; text-align: center;'><?php echo $texts[$Fotokommentar_row_id];?></div>
 				</div>
-				<div>Link zu diesem Fotowettbewerb-Eintrag:<br /> <? $URL1a = $href_root."/".$own_url.("gewinnspielmodus=Galeriedetail&my_id=$teilnehmer_id"); echo"<a href='$URL1a' style='text-align:left;'>$URL1a</a>";?></div><? 
+				<div>Link zu diesem Fotowettbewerb-Eintrag:<br /> <?php $URL1a = $href_root."/".$own_url.("gewinnspielmodus=Galeriedetail&my_id=$teilnehmer_id"); echo"<a href='$URL1a' style='text-align:left;'>$URL1a</a>";?></div><?php 
 				echo $navi;
 				
 				if($gewinnspiel_active!=1){} else
@@ -732,36 +732,36 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 					<div class="einleitung" style="text-align:center; padding-bottom:5px;padding-top:10px;">Gib das Sicherheitswort ein und clicke um Deine Stimme abzugeben!</div>
 					<div style="margin-left:91px;">
 						<form target="_self" method="post">
-							<img src="<? echo "/Connections/captcha.php"?>" border="0" title="Sicherheitscode" style="vertical-align:bottom;">
+							<img src="<?php echo "/Connections/captcha.php"?>" border="0" title="Sicherheitscode" style="vertical-align:bottom;">
 							<input type="text" name="sicherheitscode" size="5">
 
 							<input type="submit" value="Meine Stimme hast Du!" style="width:180px;margin-top:4px;"/>
 							<input type="hidden" name="stimmeintrag" value="1" />
-							<input type="hidden" name="order" value="<? echo $order;?>" />
-							<input type="hidden" name="direction" value="<? echo $direction;?>" />
-							<input type="hidden" name="email_suche" value="<? echo $email_suche;?>" />
-							<input type="hidden" name="gewinnspiel_id" value="<? echo $gewinnspiel_id;?>" />
-							<input type="hidden" name="teilnehmer_id" value="<? echo $teilnehmer_id;?>" />
+							<input type="hidden" name="order" value="<?php echo $order;?>" />
+							<input type="hidden" name="direction" value="<?php echo $direction;?>" />
+							<input type="hidden" name="email_suche" value="<?php echo $email_suche;?>" />
+							<input type="hidden" name="gewinnspiel_id" value="<?php echo $gewinnspiel_id;?>" />
+							<input type="hidden" name="teilnehmer_id" value="<?php echo $teilnehmer_id;?>" />
 							<input type="hidden" name="stimmeintrag" value="1" />
 						</form>
 					</div>
-					<? }}
+					<?php }}
 				} ?>
 				<div style="clear:both;"></div>
 				<div style='text-align: center; margin-top:10px;'>
 				
 				
-					<? $URL1 = $href_root.$own_url.urlencode("gewinnspielmodus=Galeriedetail&my_id=$teilnehmer_id");?>
-					<a href='http://www.facebook.com/sharer.php?u=<? echo"$URL1";?>&t=Gib mir Deine Stimme!' target='_blank'> <img src='<? echo $href_root;?>/site_12_1/assets/img/fotowettbewerb/facebook.jpg' border='0' /></a>
+					<?php $URL1 = $href_root.$own_url.urlencode("gewinnspielmodus=Galeriedetail&my_id=$teilnehmer_id");?>
+					<a href='http://www.facebook.com/sharer.php?u=<?php echo"$URL1";?>&t=Gib mir Deine Stimme!' target='_blank'> <img src='<?php echo $href_root;?>/site_12_1/assets/img/fotowettbewerb/facebook.jpg' border='0' /></a>
 				</div>
 				<div style="clear:both"></div>
 				<div style='float:left;text-align:right;'>
-					<a href="<? 
+					<a href="<?php 
 					echo $url=$own_url."gewinnspielmodus=Galerie&order=$order&direction=$direction&email_suche=$email_suche&page=".ceil($pagedetail/$max_pictures_on_overview_page)."#galerie";?>">&laquo; zurück zur Übersicht</a>
 				</div>
 				<div style="clear:both"></div>
 			</div>
-		<? }
+		<?php }
 		if($gewinnspielmodus=="Gewinner")
 		{
 			$field="text"; $table="element_content_text"; $row_id="5"; $TXT_breite="616"; $rows="30"; $FCK_breite="616";
@@ -772,4 +772,4 @@ if(trace()=="admin_V1.php"){$own_url="/site_12_1/admin/admin_V1.php?menu_id=".$a
 	?>
 </div>
 <div style="height:12px;"></div>
-<? $row_id="";?>
+<?php $row_id="";?>

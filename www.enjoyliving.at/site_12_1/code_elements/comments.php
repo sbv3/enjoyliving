@@ -1,7 +1,7 @@
 <?php
 session_start();
 ?>
-<?
+<?php
 $ipadresse ="$REMOTE_ADDR"; 
 ////////POST actions
 if ((!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp_comment) and capture()==true)
@@ -46,27 +46,27 @@ for($i=0; $i<$comments_row_count; $i++)
 	echo"<div class='commentbox'>";
 	mysql_data_seek($comments_query, $i);
 	$comment=mysql_fetch_row($comments_query);?>
-	<div class='commentautor' style="float:left;"><? echo $comment[0];?></div>
-	<div class='commentautor' style="float:right;"><? echo $comment[2];?></div>
+	<div class='commentautor' style="float:left;"><?php echo $comment[0];?></div>
+	<div class='commentautor' style="float:right;"><?php echo $comment[2];?></div>
 	<div style="clear:both"></div>
-	<div class='artikeltext'><? echo $comment[1];?></div>
+	<div class='artikeltext'><?php echo $comment[1];?></div>
 	<br>
 	</div>
 	
-<? }
+<?php }
 	echo "<div id=1 class='trenner'></div>";
 }?>
 
 <!-- neuen Kommentar anlegen -->
 <a name="commentadd" id="commentadd"></a>
-<?
+<?php
 if($testresult!=1 and $_POST["add"] == "1")
 {?>
 <div class='warning' style='padding-top:14px;text-align:center;'>ACHTUNG: Bitte gib das Sicherheitswort richtig ein!</div>
-<? }
+<?php }
 $add=0;?>
 		
-<?php /*?><form action="<? if ($subpage!=""){$subpage1="/$subpage";}echo $testpfad."$googleurl$subpage1#commentadd";?>" method="post">
+<?php /*?><form action="<?php if ($subpage!=""){$subpage1="/$subpage";}echo $testpfad."$googleurl$subpage1#commentadd";?>" method="post">
 	<table>
 		<tr>
         	<td>Nickname</td>
@@ -84,15 +84,15 @@ $add=0;?>
 		<td valign="top">Sicherheits-abfrage
 		</td>
 		<td align="left">
-			<img src="<? echo "/Connections/captcha.php"?>" border="0" title="Sicherheitscode" style="vertical-align:bottom;">
+			<img src="<?php echo "/Connections/captcha.php"?>" border="0" title="Sicherheitscode" style="vertical-align:bottom;">
 			<input type="text" name="sicherheitscode" size="5">
 			<input type="submit" name="button" id="button" value="absenden" />
 		</td>
 		</tr>
 		<tr>
         	<td><td style="text-align:right;">
-				<input type="hidden" name="element_id_comment" value="<? echo $zeige->id; ?>">
-				<input type="hidden" name="timestamp_comment" value="<? echo $timestamp_comment = microtime();?>">
+				<input type="hidden" name="element_id_comment" value="<?php echo $zeige->id; ?>">
+				<input type="hidden" name="timestamp_comment" value="<?php echo $timestamp_comment = microtime();?>">
 				<input type="hidden" name="add" value="1">
 			</td></td>
 		</tr>

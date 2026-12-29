@@ -1,7 +1,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
 <br />
 
-<iframe src="//www.facebook.com/plugins/like.php?href=<? echo $href_root.find_googleurl($active_menu_id);?>&amp;send=false&amp;layout=standard&amp;width=450&amp;show_faces=false&amp;action=like&amp;colorscheme=light&amp;font=verdana&amp;height=80" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:450px; height:35px;" allowtransparency="true"></iframe>
+<iframe src="//www.facebook.com/plugins/like.php?href=<?php echo $href_root.find_googleurl($active_menu_id);?>&amp;send=false&amp;layout=standard&amp;width=450&amp;show_faces=false&amp;action=like&amp;colorscheme=light&amp;font=verdana&amp;height=80" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:450px; height:35px;" allowtransparency="true"></iframe>
 
 <div class='trenner'></div>
 
@@ -47,8 +47,8 @@
 	</a> 
 
 	<div style='width:259px;float:right;text-align:right;vertical-align:middle; margin-right:5px'>
-		<a href="javaScript:doPrint('<? echo "/site_12_1/print_page.php?active_menu_id=".$active_menu_id; if($subpage!=""){echo "&subpage=".$subpage;}?>')"><img src="/site_12_1/code_elements/footer_img/print.gif" alt="Print" border="0" /> drucken</a> |
-		<a href="javaScript:doPrint('<? echo "/site_12_1/send_page.php?active_menu_id=".$active_menu_id; if($subpage!=""){echo "&subpage=".$subpage;}?>')"><img src="/site_12_1/code_elements/footer_img/send.gif" alt="Print" border="0" /> versenden</a>
+		<a href="javaScript:doPrint('<?php echo "/site_12_1/print_page.php?active_menu_id=".$active_menu_id; if($subpage!=""){echo "&subpage=".$subpage;}?>')"><img src="/site_12_1/code_elements/footer_img/print.gif" alt="Print" border="0" /> drucken</a> |
+		<a href="javaScript:doPrint('<?php echo "/site_12_1/send_page.php?active_menu_id=".$active_menu_id; if($subpage!=""){echo "&subpage=".$subpage;}?>')"><img src="/site_12_1/code_elements/footer_img/send.gif" alt="Print" border="0" /> versenden</a>
 	</div>
 </div>	
 <div style="clear:both"></div>
