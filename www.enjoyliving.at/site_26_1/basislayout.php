@@ -54,9 +54,9 @@ $home_href = el_preview_href('/home.html');
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261229k" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261229s" />
 <script src="/Connections/jquery-1.9.1.js"></script>
-<script src="/site_26_1/css/preview.js?v=20261229g" defer></script>
+<script src="/site_26_1/css/preview.js?v=20261229i" defer></script>
 <?php
 $location = mysql_query("select metatag_title, metatag_keywords, metatag_description from menu where id='$menu_id'") or die ("x2");
 while ($locationshow = mysql_fetch_object($location)) {
@@ -87,6 +87,9 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 			<a class="el-button" href="<?php echo htmlspecialchars($newsletter_href, ENT_QUOTES, 'UTF-8'); ?>">Newsletter</a>
 		</div>
 	</header>
+	<div class="basislayout_whereami_container el-breadcrumbs">
+		<?php echo el_preview_breadcrumbs($menu_id, $home_menu_id); ?>
+	</div>
 	<?php
 	if ($menu_id != $home_menu_id && $menu_id != 0 && isset($parent_channel_id) && $parent_channel_id !== null) {
 		$rubriken = menu_select($parent_channel_id, 'down', '1', '1', '1', '1');
@@ -104,10 +107,6 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 		}
 	}
 	?>
-
-	<div class="basislayout_whereami_container el-breadcrumbs">
-		<?php echo el_preview_breadcrumbs($menu_id, $home_menu_id); ?>
-	</div>
 
 	<div id="Sponsorbanner" class="basislayout_sponsorbanner_container">
 	<?php
@@ -141,6 +140,7 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 			}
 		}
 	}
+	$used_menu_id = '';
 	?>
 	</div>
 

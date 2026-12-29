@@ -47,4 +47,11 @@
 			event.preventDefault();
 		});
 	});
+
+	document.querySelectorAll(".el-main .content_v1_elements").forEach(function (block) {
+		if (!block.querySelector('img[src*="footer_img"]')) return;
+		block.querySelectorAll("br").forEach(function (br) {
+			br.style.display = "none";
+		});
+	});
 })();
