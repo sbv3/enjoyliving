@@ -255,11 +255,40 @@ a:hover { color: var(--el-accent); }
 	border-radius: 12px;
 }
 
+.el-main .teaser_box,
+.el-main .teaser_clipping_width,
+.el-main .teaser_clipping_width_hight,
+.el-main .output_hoehe,
+.el-main .output_hoehe a {
+	max-width: 100% !important;
+	box-sizing: border-box;
+}
+
+.el-main .teaser_clipping_width,
+.el-main .teaser_clipping_width_hight,
+.el-main .output_hoehe,
+.el-main .output_hoehe a {
+	width: 100% !important;
+}
+
+.el-main .teaser_clipping_width,
+.el-main .teaser_clipping_width_hight,
+.el-main .textbox_distance {
+	height: auto !important;
+}
+
+.el-main .teaser_clipping_width_hight {
+	overflow: hidden;
+	border-radius: 12px;
+}
+
 .el-main .teaser_box img,
-.el-main .teaser_clipping_width img {
+.el-main .teaser_clipping_width img,
+.el-main .output_hoehe img {
 	display: block;
-	width: 100%;
-	height: auto;
+	width: 100% !important;
+	max-width: 100% !important;
+	height: auto !important;
 	border-radius: 12px;
 }
 
@@ -521,6 +550,13 @@ a:hover { color: var(--el-accent); }
 	}
 	.el-main .teaser_clipping_width_hight,
 	.el-main .textbox_distance { height: auto !important; }
+	.el-main .teaser_box,
+	.el-main .teaser_clipping_width,
+	.el-main .teaser_clipping_width_hight,
+	.el-main .output_hoehe {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
 	.artikelbeschriftung,
 	.content_v1_elements,
 	.el-sidebar-card {
