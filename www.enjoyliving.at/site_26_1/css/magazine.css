@@ -25,6 +25,7 @@ html, body {
 	font-family: var(--el-sans);
 	font-size: 18px;
 	line-height: 1.65;
+	overflow-x: hidden;
 }
 
 img { max-width: 100%; height: auto; border: 0; }
@@ -155,6 +156,7 @@ a:hover { color: var(--el-accent); }
 .basislayout_contentcontainer1 {
 	float: none;
 	width: auto;
+	min-width: 0;
 	margin: 0;
 	background: var(--el-paper);
 	border-radius: var(--el-radius);
@@ -166,6 +168,18 @@ a:hover { color: var(--el-accent); }
 .basislayout_seitencontent_container {
 	float: none;
 	width: auto;
+	min-width: 0;
+}
+
+.el-main iframe,
+.el-main table,
+.el-sidebar iframe,
+.el-sidebar table {
+	max-width: 100%;
+}
+
+.el-main iframe {
+	width: 100% !important;
 }
 
 .el-sidebar-card {
@@ -382,6 +396,10 @@ a:hover { color: var(--el-accent); }
 .el-footer,
 .basislayout_footer {
 	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px 10px;
 	width: auto;
 	margin: 28px 8px 0;
 	padding-top: 18px;
@@ -391,6 +409,7 @@ a:hover { color: var(--el-accent); }
 }
 
 .kopf_fusszeile { color: var(--el-muted); font-size: 14px; }
+.el-footer .el-crumb-sep { display: none; }
 
 .commentbox { border-top: 1px solid var(--el-line); padding-top: 10px; }
 .commentautor { color: var(--el-muted); font-size: 13px; }
@@ -405,31 +424,112 @@ a:hover { color: var(--el-accent); }
 @media (max-width: 900px) {
 	.el-page { width: 100%; margin-top: 10px; padding-inline: 14px; }
 	.el-header {
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 10px 12px;
 		border-radius: 18px;
-		padding: 14px;
+		padding: 12px;
 	}
-	.el-channel-list { flex-wrap: wrap; }
+	.el-wordmark {
+		grid-column: 1;
+		grid-row: 1;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 24px;
+	}
+	.el-nav { display: contents; }
 	.el-menu-toggle {
 		display: inline-flex;
-		margin-left: auto;
+		align-items: center;
+		justify-content: center;
+		grid-column: 2;
+		grid-row: 1;
+		min-width: 44px;
+		min-height: 44px;
 		border: 1px solid var(--el-line);
 		background: #fff;
 		border-radius: 999px;
-		padding: 8px 14px;
+		padding: 8px 16px;
 		font: inherit;
 		font-size: 15px;
 	}
 	.el-channel-list {
 		display: none;
+		grid-column: 1 / -1;
 		width: 100%;
 		flex-direction: column;
-		padding-top: 8px;
+		flex-wrap: nowrap;
+		gap: 0;
+		padding-top: 4px;
 	}
 	.el-nav.is-open .el-channel-list { display: flex; }
-	.el-header-actions { width: 100%; justify-content: space-between; }
-	.el-layout { grid-template-columns: 1fr; }
+	.el-channel a {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 8px 4px;
+		font-size: 17px;
+		white-space: normal;
+	}
+	.el-header-actions {
+		grid-column: 1 / -1;
+		width: 100%;
+		justify-content: space-between;
+		margin-left: 0;
+	}
+	.el-icon-link,
+	.el-button {
+		min-height: 44px;
+		padding: 10px 16px;
+	}
+	.el-icon-link {
+		display: inline-flex;
+		align-items: center;
+	}
+	.el-subnav,
+	.menubar_submenu {
+		gap: 4px 8px;
+		margin: 8px 0 10px;
+	}
+	.el-subnav a,
+	.submenu,
+	.el-breadcrumbs a,
+	.el-breadcrumbs span,
+	.kopf_fusszeile,
+	.el-main a.teaser_einleitung,
+	.el-sidebar a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+	.el-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 	.el-main, .basislayout_contentcontainer1 { padding: 20px 16px 28px; }
-	.titel { font-size: 34px; }
-	.einleitung { font-size: 19px; }
+	.el-sidebar-card { padding: 20px 16px 16px; }
+	.titel { font-size: 30px; }
+	.einleitung { font-size: 18px; }
+	.el-main .teaser_box,
+	.el-main [class*="teaser_management_box"],
+	.el-main #texte_container,
+	.el-main .teaser_clipping_width,
+	.el-main .teaser_clipping_width_hight,
+	.el-main .textbox_distance {
+		width: 100% !important;
+		max-width: 100% !important;
+		float: none !important;
+	}
+	.el-main .teaser_clipping_width_hight,
+	.el-main .textbox_distance { height: auto !important; }
+	.artikelbeschriftung,
+	.content_v1_elements,
+	.el-sidebar-card {
+		overflow-wrap: anywhere;
+	}
+	.el-main div[style*="float:right"] {
+		float: none !important;
+		width: auto !important;
+		text-align: left !important;
+		margin-top: 8px;
+	}
 }
