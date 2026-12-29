@@ -1,5 +1,11 @@
 RewriteEngine On
 
+# Preview renderer for the new magazine layout. Production URLs stay on site_12_1.
+RewriteRule ^site_26_1/ - [L]
+RewriteRule ^vorschau/?$ /site_26_1/basislayout.php?googleurl=/home.html [L,QSA]
+RewriteRule ^vorschau/(.*)$ /site_26_1/basislayout.php?googleurl=/$1 [L,QSA]
+
+
 Options -Indexes
 
 ##RewriteCond %{HTTP_HOST} ^(www.gesundeseiten.at)$ [NC]
