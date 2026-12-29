@@ -13,7 +13,7 @@ if($img_needed=="1")
 	$imgs_aspect=$imgs_breite/$imgs_hoehe;
 	$slider_name="slider_".$menu_id_sub_menu_id."_".$imgrandom;
 	if($imgs_aspect<$clipping_aspect)
-	{//Bild ist lÃ¤nglicher als clipping box = Vertikaler Slider
+	{//Bild ist länglicher als clipping box = Vertikaler Slider
 		$output_hoehe=$clippingbox_breite/$imgs_breite*$imgs_hoehe;
 		$top_crop=($clippingbox_hoehe-$output_hoehe)/2;
 		require_once($_SERVER['DOCUMENT_ROOT'].'site_12_1/admin/slider.php');//den darf ich erst hier laden!

@@ -66,7 +66,7 @@ array_push($menu_pfad_ids,"");
 $menu_pfad_ids=array_reverse($menu_pfad_ids);
 
 //print_r($menu_pfad_ids);
-//implode $menus führt dazu, dass alle ausgewählten Menu IDs an den Menu_id_selektor übergeben werden kÃ¶nnen.
+//implode $menus führt dazu, dass alle ausgewählten Menu IDs an den Menu_id_selektor übergeben werden können.
 
 $admin_menu_id_selector="admin_menu_id_selector.php?target=element_content_menu&selected_menu_ids_in_imploded=".implode("|",$menus)."&menu_pfad_ids_imploded=".implode("|",$menu_pfad_ids)."&element_id=".$elem_id
 ?>
@@ -77,7 +77,7 @@ $element_content_menu_sort = mysql_query("SELECT element_content_menu.id, elemen
 $element_content_menu_sort_num_rows = mysql_num_rows($element_content_menu_sort);
 
 ?>
-<!-- hier ist der Button, der den MenÃ¼-id-selektor aufruft -->
+<!-- hier ist der Button, der den Menü-id-selektor aufruft -->
 <div style='width:100%;height:10px;'></div>
 <div style="height:42px;width:28px;float:right"></div>
 <div style="background-image:url(/site_12_1/css/Element_subcontent_rechts.png);width:4px;height:38px;float:right"></div>
@@ -95,7 +95,7 @@ $element_content_menu_sort_num_rows = mysql_num_rows($element_content_menu_sort)
 
 
 <?php
-// Für jeden MenÃ¼punkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, mÃ¼ssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befÃ¼llt.
+// Für jeden Menüpunkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, müssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befüllt.
 for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 {
 ?>
@@ -158,7 +158,7 @@ for ($anz=1;$anz<=$element_content_menu_sort_num_rows;$anz+=1)
 	$menu_id_sub_teaser_asset_id = $menu_id_sub_result[3];
 	$menu_id_sub_teaser_editor = $menu_id_sub_result[4];
 	
-	// hier noch die Beschriftung der Parent_ID finden fÃ¼r die Anzeige...
+	// hier noch die Beschriftung der Parent_ID finden für die Anzeige...
 	$menu_master_sub=find_parent($menus[$anz]);
 	$menu_parent_googleurl=find_googleurl($menu_master_sub);
 	$menu_description_parent=find_description($menu_master_sub);

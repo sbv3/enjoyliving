@@ -98,7 +98,7 @@ $buchtipp_img_sort_num_rows = mysql_num_rows($buchtipp_img_sort);
 
 
 <?php
-// FÃ¼r jeden MenÃ¼punkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, mÃ¼ssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befÃ¼llt.
+// Für jeden Menüpunkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, müssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befüllt.
 for ($anz=0;$anz<=$buchtipp_num_rows-1;$anz+=1)
 {
 	?>

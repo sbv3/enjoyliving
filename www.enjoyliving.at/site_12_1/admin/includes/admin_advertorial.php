@@ -154,7 +154,7 @@ if(	$Kampagne_ist_angelegt[$kampagne_element_id]==1){
 		<?php
 		//////////////////////////////////////////7Ausgabe
 		//Zuerst den anzuzeigenden code laden
-		//dann die ...tags... wieder zurÃ¼ckkonvertieren
+		//dann die ...tags... wieder zurückkonvertieren
 		//dann ausgeben
 		//danach die Statistik dazu
 		

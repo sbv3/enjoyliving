@@ -5,6 +5,11 @@ AddHandler php-fastcgi8.2 .php .phtml
 # Or leave unset to use server default (recommended on Profihost if PHP 8 is default)
 RewriteEngine On
 
+# Preview renderer for the new magazine layout. Production URLs stay on site_12_1.
+RewriteRule ^site_26_1/ - [L]
+RewriteRule ^vorschau/?$ /site_26_1/basislayout.php?googleurl=/home.html [L,QSA]
+RewriteRule ^vorschau/(.*)$ /site_26_1/basislayout.php?googleurl=/$1 [L,QSA]
+
 
 # ---------------------------------
 
