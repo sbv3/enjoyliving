@@ -11,7 +11,7 @@ if(test_right($_SESSION['user'],"edit_kampagnen")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 
 
@@ -41,7 +41,7 @@ if(test_right($_SESSION['user'],"edit_kampagnen")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -89,20 +89,20 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 ?>
 <table border=0>
 	<tr>
-		<td><?php if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?> </td>
+		<td><?php if($kampagne!="" and $kampagne!="unselected") {echo "VerfÃ¼gbare Kampagnen:";} else {echo "Zuerst Kampagne auswÃ¤hlen";}?> </td>
 		<td></td>
 		<td>
 			<form method="post" name="form_kampagne">
 				<select style="width:200px;" name="kampagne" onchange="document.forms['form_kampagne'].submit()">
-					<option value="unselected">Kampagne auswählen</option>
+					<option value="unselected">Kampagne auswÃ¤hlen</option>
 					<?php if($Kampagnen_total_rows > 0)
 					{
 						while($row = mysql_fetch_assoc($Kampagnen_query))
 						{
 							if($row['id']==$kampagne)
-							{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
+							{echo "<option selected='selected' value=\"{$row['id']}\">{$row['description']}</option>";}
 							else
-							{echo "<option value=\"$row[id]\">$row[description]</option>";}
+							{echo "<option value=\"{$row['id']}\">{$row['description']}</option>";}
 						}
 					} 
 					else 
@@ -133,7 +133,7 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 	<tr style="background-color: rgb(180,220,256);">
 		<td style="width:150px; color:#000000;">ID</td>
 		<td style="width:150px; color:#000000;">Bezeichnung</td>
-		<td style="width:150px; color:#000000;">Gültiges Element</td>
+		<td style="width:150px; color:#000000;">GÃ¼ltiges Element</td>
 		<td style="width:150px; color:#000000;">Code</td>
 		<td style="width:150px; color:#000000;">Click Tag</td>
 		<td style="width:150px">&nbsp;</td>
@@ -155,9 +155,9 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 							<?php while($row = mysql_fetch_assoc($element_layout_query))
 							{
 								if($row['id']==$row_Recordset1['layout_id'])
-								{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
+								{echo "<option selected='selected' value=\"{$row['id']}\">{$row['description']}</option>";}
 								else
-								{echo "<option value=\"$row[id]\">$row[description]</option>";}
+								{echo "<option value=\"{$row['id']}\">{$row['description']}</option>";}
 							}
 							mysql_data_seek($element_layout_query, 0);?>
 								 
@@ -206,9 +206,9 @@ where kampagnen_id='$kampagne' and element_layout_id=element_layout.id");
 				<?php while($row = mysql_fetch_assoc($element_layout_query))
 				{
 					if($row['id']==$row_Recordset1['layout_id'])
-					{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
+					{echo "<option selected='selected' value=\"{$row['id']}\">{$row['description']}</option>";}
 					else
-					{echo "<option value=\"$row[id]\">$row[description]</option>";}
+					{echo "<option value=\"{$row['id']}\">{$row['description']}</option>";}
 				}
 				mysql_data_seek($element_layout_query, 0);?>
 					 

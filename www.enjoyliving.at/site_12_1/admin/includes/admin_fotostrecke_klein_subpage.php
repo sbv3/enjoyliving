@@ -1,6 +1,6 @@
 <div style="float:left; margin-right:10px">
 
-<?php $row_id=1; $imgs_scale_to_fit[1]=true; include("$adminpath/site_12_1/admin/admin_imageeditor.php");?>
+<?php $row_id=1; if (!isset($imgs_scale_to_fit) || !is_array($imgs_scale_to_fit)) { $imgs_scale_to_fit = array(); } $imgs_scale_to_fit[1]=true; include("$adminpath/site_12_1/admin/admin_imageeditor.php");?>
 </div>
 
 <?php

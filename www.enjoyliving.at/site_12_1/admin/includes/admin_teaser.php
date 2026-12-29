@@ -1,6 +1,6 @@
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <?php $adminpath=$_SERVER['DOCUMENT_ROOT'];?>
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 
 function update_teasertyp(id, value)
 {
@@ -71,8 +71,8 @@ $teasertyp_avail_query=mysql_query("select id,description from menu_teaser_confi
 					<?php while($teasertyp_avail_result=mysql_fetch_assoc($teasertyp_avail_query))
 					{		
 								if ($teasertyp_avail_result['id']==$texts[1])
-								{echo "<option selected value='$teasertyp_avail_result[id]' title='$explanation'>$teasertyp_avail_result[description]</option>";}
-								else {echo "<option value='$teasertyp_avail_result[id]' title='$explanation'>$teasertyp_avail_result[description]</option>";}
+								{echo "<option selected value='{$teasertyp_avail_result['id']}' title='$explanation'>{$teasertyp_avail_result['description']}</option>";}
+								else {echo "<option value='{$teasertyp_avail_result['id']}' title='$explanation'>{$teasertyp_avail_result['description']}</option>";}
 					 }?>
 				</select>
 			</form>
@@ -103,8 +103,8 @@ $teasertyp_avail_query=mysql_query("select id,description from menu_teaser_confi
 
 <a style="font-size:9px; color:#999999; margin-left:1em">
 <br><br>Bei Autoelementen gilt folgende Reihenfolge bei der Aufbereitung der Inhalte:
-<br>1) Ein manuell erstellter Menu-Teaser für das Element besteht. Dieser könnte auch gelöscht werden. 
-<br>2) Ein manuell erstellter Menu-Teaser beseht zwar, aber für ein anderes Element. Dieser könnte kopiert werden. 
+<br>1) Ein manuell erstellter Menu-Teaser fÃ¼r das Element besteht. Dieser kÃ¶nnte auch gelÃ¶scht werden. 
+<br>2) Ein manuell erstellter Menu-Teaser beseht zwar, aber fÃ¼r ein anderes Element. Dieser kÃ¶nnte kopiert werden. 
 <br>3) Suche nach Elementen mit dem Namen 'Titel', 'Einleitung' und irgend ein Bild von der Seite, egal in welchem Element. 
 <br>3a) Wird kein Element 'Titel' gefunden, wird der Metatag-Titel genutzt. Ist der auch leer, bleibt die Headline leer. 
 <br>3b) Wird kein Element 'Einleitung' gefunden, wird die Metatag-Description genutzt. Ist die leer, bleibt die Beschreibung leer. 

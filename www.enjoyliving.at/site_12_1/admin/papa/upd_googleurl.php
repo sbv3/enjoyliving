@@ -6,7 +6,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 <html>
 <head>
  <title>Google-URL</title>
- <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">				
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8">				
 
 </head>
 <body bgcolor="#FFFFFF" text="#000000">
@@ -29,7 +29,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 	    or die ("Datenbank-Fehler beim update auf die Tabelle  --> $dbtable <-- ...")   ;
    }
    if ($task =="del"){
-///        					löschen aus der Tabelle googleurl
+///        					lÃ¶schen aus der Tabelle googleurl
       mysql_query("delete from  $dbtable 
   					where    `id` = '$id'  
 		       ")
@@ -97,7 +97,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
     		<select name="sel_menu" size="1" style="width:200px">
     			<?php
 		 echo "<option value=''>  </option>";
-         $cmd_sql = "SELECT * FROM menu   where active = 'A' ORDER BY hierarchy_level " ;
+         $cmd_sql = "SELECT * FROM menu   where active = 'A' ORDER BY xxx_hierarchy_level " ;
          $recs = mysql_query($cmd_sql);
          $row_anz = mysql_num_rows($recs);
          for ($i=0; $i<$row_anz; $i++)
@@ -105,7 +105,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 	      $r = mysql_fetch_array($recs);
 	
          ///if ($ergebnis->element_layout_id=="$r[id]"){$xselect="selected";}else{$xselect="";}
-          echo "<option value='$r[id]'>$r[hierarchy_level]&nbsp; /  &nbsp;$r[description]&nbsp;&nbsp; / &nbsp;&nbsp; $r[sort]</option>";
+          echo "<option value='{$r['id']}'>{$r['xxx_hierarchy_level']}&nbsp; /  &nbsp;{$r['description']}&nbsp;&nbsp; / &nbsp;&nbsp; {$r['sort']}</option>";
          }
         ?>
     			</select>

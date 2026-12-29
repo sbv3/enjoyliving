@@ -1,7 +1,7 @@
 <?php
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 ?>
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 function update_men_href(id, value)
 {
 	var url="Admin_table_result.php";

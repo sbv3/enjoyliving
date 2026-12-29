@@ -11,7 +11,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 <div>
 	<div style='width:100%;background-image:url(/site_12_1/css/Element_Tops_Schatten.png);height:34px;background-repeat:repeat-x;'>
@@ -32,7 +32,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -80,12 +80,12 @@ $start=$page*100;
 if($start==0){$start=0;}
 $end=$start+100;
 
-$gesamteinträge_query=mysql_query("select count(1) as anz from $table where site_id=$site_id $where_clause");
-$gesamteinträge_result=mysql_fetch_assoc($gesamteinträge_query);
-$gesamteinträge=$gesamteinträge_result['anz'];
-$seitenzahl=ceil($gesamteinträge/100);
+$gesamteintrÃ¤ge_query=mysql_query("select count(1) as anz from $table where site_id=$site_id $where_clause");
+$gesamteintrÃ¤ge_result=mysql_fetch_assoc($gesamteintrÃ¤ge_query);
+$gesamteintrÃ¤ge=$gesamteintrÃ¤ge_result['anz'];
+$seitenzahl=ceil($gesamteintrÃ¤ge/100);
 
-if($gesamteinträge>0){
+if($gesamteintrÃ¤ge>0){
 
 	$query=mysql_query("select $wanted_fields from $table where site_id=$site_id $where_clause order by id limit $start, 100");
 	$totalRows_value = mysql_num_rows($query);
@@ -184,7 +184,7 @@ if($gesamteinträge>0){
 	</table>
 	<?php  
 	mysql_free_result($query);
-} 	else{echo "<br><b>Es wurden keine Newsletter-Empfänger gefunden.</b><br><br>";}
+} 	else{echo "<br><b>Es wurden keine Newsletter-EmpfÃ¤nger gefunden.</b><br><br>";}
 
 ?>
 <div id="table_result_error_messages" style="height:5px";></div>

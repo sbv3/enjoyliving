@@ -21,7 +21,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp_bucht
 	$own_sort=$_POST['own_sort'];
 	$swap=$_POST['swap'];
 	if($task=="sort_buchtipp"){
-		###zuerst die eigene sort-order �berschreiben
+		###zuerst die eigene sort-order überschreiben
 		if($own!="" && $swap!="" && $own_img!="" && $swap_img!=""){
 			$updateSQL=sprintf("update buchtipp SET sort=%u where id=%u",
 				GetSQLValueString($swap_sort,"int"),
@@ -33,7 +33,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp_bucht
 			$Result1=mysql_query($updateSQL) or die (mysql_error());
 		}
 		
-		###Dann die andere sort-order �berschreiben
+		###Dann die andere sort-order überschreiben
 		if($own!="" && $swap!="" && $own_img!="" && $swap_img!=""){
 			$updateSQL=sprintf("update buchtipp SET sort=%u where id=%u",
 				GetSQLValueString($own_sort,"int"),
@@ -47,7 +47,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp_bucht
 		$task="";
 		echo"<meta http-equiv=\"refresh\" content=\"0; URL=admin_V1.php?menu_id=$menu_id&timestamp=$timestamp_buchtipp\" />";
 	}
-	###buchtipp l�schen
+	###buchtipp löschen
 	$buchtipp_img_id=$_POST['buchtipp_img_id'];
 	$buchtipp_id=$_POST['buchtipp_id'];
 	if($task=="delete_buchtipp")
@@ -86,7 +86,7 @@ if($buchtipp_num_rows==0) //hier wird gecheckt, ob schon ein Eintrag da ist. Wen
 }
 while(($buchtipp_query_result[] = mysql_fetch_assoc($buchtipp_query)) || array_pop($buchtipp_query_result));
 
-//Abfrage f�r die Sortierfunktion
+//Abfrage für die Sortierfunktion
 $buchtipp_sort = mysql_query("SELECT id, sort FROM buchtipp WHERE element_id='$elem_id' order by sort")or die("x4_sort");
 $buchtipp_sort_num_rows = mysql_num_rows($buchtipp_sort);
 
@@ -98,7 +98,7 @@ $buchtipp_img_sort_num_rows = mysql_num_rows($buchtipp_img_sort);
 
 
 <?php
-// Für jeden Menüpunkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, müssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befüllt.
+// FÃ¼r jeden MenÃ¼punkt wird durchsucht, ob es schon Inhalte in der Tabelle menu_teaser gibt. Wenn nicht, mÃ¼ssen sie angelegt werden. Wenn doch, fragen wir der Reihe nach ab, was es schon gibt. Alles was leer ist wird von den Elementen befÃ¼llt.
 for ($anz=0;$anz<=$buchtipp_num_rows-1;$anz+=1)
 {
 	?>
@@ -107,7 +107,7 @@ for ($anz=0;$anz<=$buchtipp_num_rows-1;$anz+=1)
 			<?php //hier kommen die Sortierbuttons rein.
 			if($buchtipp_sort_num_rows > 1)
 			{
-				//zuerst die sort-Funktionen f�r die Buchtipp Tabelle vorbereiten.
+				//zuerst die sort-Funktionen für die Buchtipp Tabelle vorbereiten.
 				$Anz2=$anz;
 				mysql_data_seek($buchtipp_sort, $Anz2); 
 				$buchtipp_sort_result = mysql_fetch_row($buchtipp_sort);
@@ -129,7 +129,7 @@ for ($anz=0;$anz<=$buchtipp_num_rows-1;$anz+=1)
 				$buchtipp_sort_prev = $buchtipp_sort_result[1];}	
 
 
-				//dann die sort-Funktionen f�r die element_content_img vorbereiten.
+				//dann die sort-Funktionen für die element_content_img vorbereiten.
 				$Anz2=$anz;
 				mysql_data_seek($buchtipp_img_sort, $Anz2); 
 				$buchtipp_img_sort_result = mysql_fetch_row($buchtipp_img_sort);
@@ -152,7 +152,7 @@ for ($anz=0;$anz<=$buchtipp_num_rows-1;$anz+=1)
 
 
 				//dann die sort funktionen anzeigen	  
-				?><!-- Zeige diese buttons an, sofern es �berhaupt ein Element schon gibt. -->
+				?><!-- Zeige diese buttons an, sofern es überhaupt ein Element schon gibt. -->
 				<div style="float:right"><img src='/site_12_1/css/Element_subcontent_rechts.png' border='0' height='19px'></div>
 				<div style='height:19px; position:relative; z-index:1000; float:right;'><img class="bg_image_scale" src="/site_12_1/css/Element_subcontent_taste_Mitte.png"/>
 		    

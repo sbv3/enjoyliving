@@ -6,7 +6,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php"); 
 <html>
 <head>
 <title>Menuverwaltung</title>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">				
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">				
 </head>
 
 <script>
@@ -23,7 +23,7 @@ function add_share_multi(site_add,menu_add_multi,site_desc) {
 	var site_desc=site_desc;
 	var menu_add=menu_add_multi.split("|");
 	var menu_add_string=menu_add.join(", ");
-	var r=confirm("Es werden die Artikel mit den IDs: \n"+menu_add_string+"\n\nfür das Magazin "+site_desc+" frei gegeben.\n\nDieser Befehl ist nicht wiederrufbar!");
+	var r=confirm("Es werden die Artikel mit den IDs: \n"+menu_add_string+"\n\nfÃ¼r das Magazin "+site_desc+" frei gegeben.\n\nDieser Befehl ist nicht wiederrufbar!");
 	if (r==true)
 	{
 		for (var i = 0; i < menu_add.length; i++) {
@@ -45,7 +45,7 @@ function remove_share_multi(site_rem,menu_rem_multi,site_desc) {
 	var site_desc=site_desc;
 	var menu_rem=menu_rem_multi.split("|");
 	var menu_rem_string=menu_rem.join(", ");
-	var r=confirm("Es werden etwaige Freigaben der Artikel mit den IDs: \n"+menu_rem_string+"\n\nfür das Magazin "+site_desc+" widerrufen. Das passiert nur, wenn der betroffene Artikel nicht in dem Magazin verwendet wird.\n\nDieser Befehl ist nicht wiederrufbar!");
+	var r=confirm("Es werden etwaige Freigaben der Artikel mit den IDs: \n"+menu_rem_string+"\n\nfÃ¼r das Magazin "+site_desc+" widerrufen. Das passiert nur, wenn der betroffene Artikel nicht in dem Magazin verwendet wird.\n\nDieser Befehl ist nicht wiederrufbar!");
 	if (r==true)
 	{
 		for (var i = 0; i < menu_rem.length; i++) {
@@ -60,7 +60,7 @@ function mark_update_need()
 		$("#update_warning").remove();
 		var $new = $("body").append("<div id='update_warning' style='width:117px; position:absolute;top:80px;left:42px;z-index:3000;background-color:#ff0000;color:#ffffff;padding: 8px;text-align: center;font-weight: bold'></div>");
 		changecssproperty(document.getElementById("update_warning"), shadowprop, '3px 3px 3px rgba(0,0,0,.5)');
-		$("#update_warning").append("ACHTUNG: Die Seite muß neu indiziert werden!<br><br><input id='aktualisieren_button' type='button' value='Jetzt indizieren' onMouseup='rebuild_menu_data()'>");
+		$("#update_warning").append("ACHTUNG: Die Seite muÃŸ neu indiziert werden!<br><br><input id='aktualisieren_button' type='button' value='Jetzt indizieren' onMouseup='rebuild_menu_data()'>");
 	})
 }
 
@@ -166,7 +166,7 @@ if(!$men_id){$men_id=$home_menu_id;}
 ####change mother - hier auch neue url eintragen
 
 if ($donewmother=="1" and test_right($_SESSION['user'],"enter_changemother")=="true" and (test_right($_SESSION['user'],"edit_non_mastered_pages")=="true" or $_SESSION['user_id']==find_master_user_id($changemother_id)) and (test_right($_SESSION['user'],"edit_shared_content")=="true" or find_master_site_id($changemother_id)==$site_id)){
-	//1. parent id vom betroffenen menu ändern
+	//1. parent id vom betroffenen menu Ã¤ndern
 	$aendern = "UPDATE menu_hierarchy SET parent_id='$newmother' WHERE menu_id='$changemother_id' and site_id=$site_id";
 	$update = mysql_query($aendern);
 	rebuild_hierarchy_paths();
@@ -202,7 +202,7 @@ if ($metaupdate=="1"  and ((test_right($_SESSION['user'],"edit_non_mastered_page
 	$update = mysql_query($aendern);
 }
 
-####Update eines Menüpunktes
+####Update eines MenÃ¼punktes
 if ($formsok=="1" and test_right($_SESSION['user'],"edit_menu_seitenattribute")=="true" and (test_right($_SESSION['user'],"edit_non_mastered_pages")=="true" or $_SESSION['user_id']==find_master_user_id($upd_id)) and (test_right($_SESSION['user'],"edit_shared_content")=="true" or find_master_site_id($upd_id)==$site_id))
 	{
 		//mysql_query("update sites set menu_hierarchy_update_needed=1 where id=$site_id");
@@ -265,37 +265,37 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 		$aufruffunktion = newmenu($menu_ordering2,$parent_id,$titel2,$display,$active,$active_startdate,$active_enddate,$seitentyp,$search_type);
 	}
 
-	////////////Menüeintrag löschen
+	////////////MenÃ¼eintrag lÃ¶schen
 	if($task=="menu_del" and test_right($_SESSION['user'],"delete_menu")=="true" and (test_right($_SESSION['user'],"edit_non_mastered_pages")=="true" or ($_SESSION['user_id']==find_master_user_id($del_id))) and (test_right($_SESSION['user'],"edit_shared_content")=="true" or find_master_site_id($del_id)==$site_id))
-	{//zuerst testen, ob Submenüpunkte existieren.
+	{//zuerst testen, ob SubmenÃ¼punkte existieren.
 		$submenus_exist_query=mysql_query("SELECT menu_id FROM menu_hierarchy where site_id=$site_id and parent_id = '$del_id'") or die("Es ist ein Datenbankfehler im Module menu_del aufgetreten!");		
 		$submenus_exist_num_rows=mysql_num_rows($submenus_exist_query);
 		if($submenus_exist_num_rows > 0)
-		{?> <script> alert("Für diesen Menüpunkt gibt es noch Submenüs, die zuerst gelöscht werden müssen")</script> <?php }
+		{?> <script> alert("FÃ¼r diesen MenÃ¼punkt gibt es noch SubmenÃ¼s, die zuerst gelÃ¶scht werden mÃ¼ssen")</script> <?php }
 		else
 		{
-			$delete_sql = mysql_query("delete FROM menu where id = '$del_id'") or die("Fehler beim Löschen von der Tabelle menu im Module menu_del ! ");
-			$delete_sql2 = mysql_query("delete FROM menu_hierarchy where menu_id = '$del_id'") or die("Fehler beim Löschen von der Tabelle menu im Module menu_del ! ");
+			$delete_sql = mysql_query("delete FROM menu where id = '$del_id'") or die("Fehler beim LÃ¶schen von der Tabelle menu im Module menu_del ! ");
+			$delete_sql2 = mysql_query("delete FROM menu_hierarchy where menu_id = '$del_id'") or die("Fehler beim LÃ¶schen von der Tabelle menu im Module menu_del ! ");
 		}
 	}
 
-	////////////Sharing eines Menüeintrags stoppen.
+	////////////Sharing eines MenÃ¼eintrags stoppen.
 	if($task=="rem_share" and test_right($_SESSION['user'],"share_menu_ids")=="true")
-	{//zuerst testen, ob Submenüpunkte existieren.
+	{//zuerst testen, ob SubmenÃ¼punkte existieren.
 		$submenus_exist_query=mysql_query("SELECT menu_id FROM menu_hierarchy where site_id=$site_id and parent_id = '$rem_id'") or die("Es ist ein Datenbankfehler im Module rem_share aufgetreten!");		
 		$submenus_exist_num_rows=mysql_num_rows($submenus_exist_query);
 		if($submenus_exist_num_rows > 0)
-		{?> <script> alert("Für diesen Menüpunkt gibt es noch Submenüs, die zuerst entfernt werden müssen")</script> <?php }
+		{?> <script> alert("FÃ¼r diesen MenÃ¼punkt gibt es noch SubmenÃ¼s, die zuerst entfernt werden mÃ¼ssen")</script> <?php }
 		else
 		{
-			$delete_sql2 = mysql_query("delete FROM menu_hierarchy where site_id=$site_id and menu_id = '$rem_id' and parent_id='$men_id'") or die("Fehler beim Löschen von der Tabelle menu im Module rem_share ! ");
+			$delete_sql2 = mysql_query("delete FROM menu_hierarchy where site_id=$site_id and menu_id = '$rem_id' and parent_id='$men_id'") or die("Fehler beim LÃ¶schen von der Tabelle menu im Module rem_share ! ");
 		}
 	}
 $_SESSION['microtime'] = $timestamp;
 }
 
 
-///////////Hier wird die Warnbox eingeblendet, wenn nötig.
+///////////Hier wird die Warnbox eingeblendet, wenn nÃ¶tig.
 if($menu_hierarchy_update_needed==1){?><script>mark_update_need();</script><?php }
 
 
@@ -321,7 +321,7 @@ if($task!="suche"){
 			$maxsort=$result_hierarchy_result['max_sort'];
 		}
 	}
-	$Seitentitel="Menü >> ".$parent_desc." (ID: ".$men_id.") <<";
+	$Seitentitel="MenÃ¼ >> ".$parent_desc." (ID: ".$men_id.") <<";
 	$Seitenfarbe=$color_button_bg;
 	$navstring="&men_id=$men_id";
 }
@@ -359,7 +359,7 @@ elseif($task=="suche"){
 	$parent_desc=find_description($result_hierarchy_result['id']);
 	$back_id=$parent_id;
 	$maxsort="0";
-	$Seitentitel="Suchergebnis für: ".$suche." (".$result_num_rows." gefundene Einträge)";
+	$Seitentitel="Suchergebnis fÃ¼r: ".$suche." (".$result_num_rows." gefundene EintrÃ¤ge)";
 	$Seitenfarbe="#FF9A15";
 	$navstring="&task=suche&suche=$suche";
 }
@@ -382,9 +382,9 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 			<br><div style="margin-top:5px">Autoupdate:</div>
 			<div style="overflow:hidden;height: 20px;margin-top: 5px;">
 				<?php if($_SESSION['autoupdate']==1){?>
-					<img id="autoupdate" style="position:relative;top:-0px"border="0" width="57" src="/site_12_1/css/schiebregler.png" title="Die Menühierarchie wird automatisch bei jeder Veränderung aufgebaut (langsamer)." onClick="update_auto_update_flag('<?php echo $_SESSION['user'];?>',0)">
+					<img id="autoupdate" style="position:relative;top:-0px"border="0" width="57" src="/site_12_1/css/schiebregler.png" title="Die MenÃ¼hierarchie wird automatisch bei jeder VerÃ¤nderung aufgebaut (langsamer)." onClick="update_auto_update_flag('<?php echo $_SESSION['user'];?>',0)">
 					<?php } else {?>
-					<img id="autoupdate" style="position:relative;top:-20px"border="0" width="57" src="/site_12_1/css/schiebregler.png" title="Die Menühierarchie muss manuell nach allen Veränderungen aufgebaut werden (schneller)." onClick="update_auto_update_flag('<?php echo $_SESSION['user'];?>',1)">
+					<img id="autoupdate" style="position:relative;top:-20px"border="0" width="57" src="/site_12_1/css/schiebregler.png" title="Die MenÃ¼hierarchie muss manuell nach allen VerÃ¤nderungen aufgebaut werden (schneller)." onClick="update_auto_update_flag('<?php echo $_SESSION['user'];?>',1)">
 				<?php }?>
 			</div>
 		</td> 
@@ -409,7 +409,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 				<div style="float:none;"></div>
 				<div style="float:left;">
 					<div style="float:left; width:130px">excl. Subseiten<input type="checkbox" name="subcontent_flag" title="Wenn angeclickt, wird nur nach Seiten gesucht die NICHT vom search_tpye 'subcontent' sind." <?php if($subcontent_flag==TRUE){echo "checked";} ?>></div>
-					<div style="float:left; width:130px">missing meta<input type="checkbox" name="metatag_missing" title="Wenn angeclickt, wird nur nach Seiten gesucht deren Metatags NICHT vollständig ausgefüllt sind." <?php if($metatag_missing==TRUE){echo "checked";} ?>></div>
+					<div style="float:left; width:130px">missing meta<input type="checkbox" name="metatag_missing" title="Wenn angeclickt, wird nur nach Seiten gesucht deren Metatags NICHT vollstÃ¤ndig ausgefÃ¼llt sind." <?php if($metatag_missing==TRUE){echo "checked";} ?>></div>
 					<div style="float:left; width:130px">active only<input type="checkbox" name="active_only" title="Wenn angeclickt, wird nur nach aktiven Seiten gesuch." <?php if($active_only==TRUE){echo "checked";} ?>></div>
 				</div>
 				<div style="float:none;"></div>
@@ -430,8 +430,8 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 			</td>
 		<td align="center">
 			<form method="post" name="navigation" style="margin-bottom:-1px">
-				<select name="men_id" style="width:200px;" onChange="if(this.value == 'auswählen'){} else {document.forms['navigation'].submit()}">
-					<option value="">auswählen</option> 
+				<select name="men_id" style="width:200px;" onChange="if(this.value == 'auswÃ¤hlen'){} else {document.forms['navigation'].submit()}">
+					<option value="">auswÃ¤hlen</option> 
 					<?php 
 					$resultx_ids=menu_select($home_menu_id,"down",3,1,1,1);
 					for($i=0;$i<count($resultx_ids['id']);$i++)
@@ -444,7 +444,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 			<form method="post" name="suche3" target="_self" style="margin-bottom:-1px;">
 				<input type="hidden" name="task" value="suche">
 				<input name="parent_id" type="hidden" id="parent_id" value="<?php echo $parent_id;?>">
-				<select name="number_last_created" title="Suchergebnis auf die jüngsten 10/20/30 Artikel einschränken"onChange="if(this.value == 'edit'){} else {document.forms['suche3'].submit()}">
+				<select name="number_last_created" title="Suchergebnis auf die jÃ¼ngsten 10/20/30 Artikel einschrÃ¤nken"onChange="if(this.value == 'edit'){} else {document.forms['suche3'].submit()}">
 					<option value='edit'>Die letzten n Artikeln</option>
 					<option <?php if($number_last_created==10){echo "selected";}?> value="10">Die letzten 10 Artikeln</option>
 					<option <?php if($number_last_created==20){echo "selected";}?> value="20">Die letzten 20 Artikeln</option>
@@ -462,10 +462,10 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 </table>
 <table border="0" width="1660">
 	<tr border="1" bordercolor="#00008B" bgcolor="<?php echo $Seitenfarbe;?>" style="height:36px;" > 
-		<?php if($back_id!=$home_menu_parent and $task!="suche"){///////////Wenn es eine höhere Ebene gibt, aber nicht in der Suche?>
+		<?php if($back_id!=$home_menu_parent and $task!="suche"){///////////Wenn es eine hÃ¶here Ebene gibt, aber nicht in der Suche?>
 			<td colspan="18">
 				<div align="center" style="font:Arial, Helvetica, sans-serif; font-size:14pt; color:#ffffff; height:22px"><?php echo $Seitentitel;?>
-				<?php if(test_right($_SESSION['user'],"share_menu_ids")=="true" and $task!="suche" and mysql_num_rows($site_avail_q)>0){?><a href='menu.php?sharing_id_add_all=<?php echo $men_id.$navstring;?>'><img title="Das Sharing für alle Seiten und Subseiten von <?php echo "'".$parent_desc."'";?> managen." style="width:15px;position:relative; top:2px" src="/site_12_1/css/share-this-icon.png"></a><?php }?></div>
+				<?php if(test_right($_SESSION['user'],"share_menu_ids")=="true" and $task!="suche" and mysql_num_rows($site_avail_q)>0){?><a href='menu.php?sharing_id_add_all=<?php echo $men_id.$navstring;?>'><img title="Das Sharing fÃ¼r alle Seiten und Subseiten von <?php echo "'".$parent_desc."'";?> managen." style="width:15px;position:relative; top:2px" src="/site_12_1/css/share-this-icon.png"></a><?php }?></div>
 			</td>	
 		<?php }
 		if($task=="suche"){///////////Suchergebnisse?>
@@ -520,7 +520,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 						<img border="0" src="/site_12_1/css/Sponsorbanner_edit.png" title="Sponsorbanner Einstellungen aufrufen">
 						</a></div>
 						<div style="height:18px; overflow:hidden; "><a href='menu.php?sponsortask=delete_sponsorbanner&menu_id=<?php echo $home_menu_id;?><?php echo $navstring;?>' style="text-decoration:none" >
-						<img border="0" src="/site_12_1/css/Sponsorbanner_del.png" title="Sponsorbanner löschen">
+						<img border="0" src="/site_12_1/css/Sponsorbanner_del.png" title="Sponsorbanner lÃ¶schen">
 						</a></div>
 	
 					<?php }
@@ -549,7 +549,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 								<strong>Neue Mother: </strong>
 								<form name="form1" method="post" action="menu.php?men_id=<?php echo $men_id.$navstring;?>">
 									<select name="newmultimother" id="newmultimother">
-										<option value="">bitte auswählen....</option>
+										<option value="">bitte auswÃ¤hlen....</option>
 										<option value="<?php echo $home_menu_id;?>">home</option>
 										<?php
 										$resultx_ids=menu_select($home_menu_id,"down",4,0,1,1);
@@ -585,7 +585,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 					</td>
 			</td>
 			<?php }?>
-		<?php if($back_id!=$home_menu_parent and $task!="suche"){?><td align="center" style="height:36px; background-color:#FFFFFF"><a href="menu.php?men_id=<?php echo $back_id;?>"><img border="0" src="/site_12_1/css/button_menu.png" title="Eine Ebene höher"></a></td><?php }?>
+		<?php if($back_id!=$home_menu_parent and $task!="suche"){?><td align="center" style="height:36px; background-color:#FFFFFF"><a href="menu.php?men_id=<?php echo $back_id;?>"><img border="0" src="/site_12_1/css/button_menu.png" title="Eine Ebene hÃ¶her"></a></td><?php }?>
 	</tr>
 		<?php if($sponsortask=='edit_sposorbanner' and $menu_id==$home_menu_id and $task!="suche" and test_right($_SESSION['user'],"edit_sponsorbanner")=="true" and (test_right($_SESSION['user'],"edit_non_mastered_pages")=="true" or ($_SESSION['user_id']==find_master_user_id($home_menu_id)))and (test_right($_SESSION['user'],"edit_shared_content")=="true" or find_master_site_id($home_menu_id)==$site_id))   /////////////Sponsorenbanner edit f Hauptseite
 		{?>
@@ -607,7 +607,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 							//echo $kampagne_element_id."<br>";
 							//echo $element_content_id[$kampagne_element_id]."<br>";
 							
-							include"site_12_1/$sponsorbanner_element_layout_path";					
+							if (!empty($sponsorbanner_element_layout_path)) { include "site_12_1/$sponsorbanner_element_layout_path"; }
 						}
 					}?>				
 				</td>
@@ -674,10 +674,10 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 			<th width="350">Men&uuml;-Titel</th>
 			<th style="max-width:190px" width="190">
 				Master
-				<?php if(test_right($_SESSION['user'],"share_menu_ids")=="true" and $task!="suche" and mysql_num_rows($site_avail_q)>0){?><a href='menu.php?sharing_id_add_multi=<?php echo $men_id.$navstring;?>'><img title="Das sharing für alle hier gezeigten Seiten verwalten." style="width:15px;padding-right:15px; float:right;" src="/site_12_1/css/share-this-icon.png"></a><?php }?>
+				<?php if(test_right($_SESSION['user'],"share_menu_ids")=="true" and $task!="suche" and mysql_num_rows($site_avail_q)>0){?><a href='menu.php?sharing_id_add_multi=<?php echo $men_id.$navstring;?>'><img title="Das sharing fÃ¼r alle hier gezeigten Seiten verwalten." style="width:15px;padding-right:15px; float:right;" src="/site_12_1/css/share-this-icon.png"></a><?php }?>
 			</th>
 			<th width="85">Sort</th>
-			<th width="85">Menü?</th>
+			<th width="85">MenÃ¼?</th>
 			<th width="85">Aktiv</th>
 			<th width="85">Start</th>
 			<th width="85">Ende</th>
@@ -729,18 +729,18 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 							if($ergebnis->active=="A" and (($ergebnis->active_startdate<$date or $ergebnis->active_startdate=="0000-00-00") and ($ergebnis->active_enddate>$date or $ergebnis->active_enddate=="0000-00-00"))){} 
 							else {?> <div style="height:17px; float:left; padding-top:1px;" title="ACHTUNG: Dieser Eintrag ist nicht aktiv, oder nicht im freigeschaltenen Datumsbereich."><img border="0" src="/site_12_1/css/Attention_small.png" height="16px"/></div><?php }
 							
-							////"Ist Teil einer Übersichtsseite"-Flag
-							$onteaser=mysql_query("select count(1) from menu_hierarchy where site_id=$site_id and menu_hierarchy.menu_id in (select menu_id from element, (select element_id from element_content_menu where menu_id=$zeilenid) as menu_teaser where menu_teaser.element_id=element.id) and menu_hierarchy.active='A' and ((menu_hierarchy.active_startdate<now() or menu_hierarchy.active_startdate='0000-00-00') and (menu_hierarchy.active_enddate>now() or menu_hierarchy.active_enddate='0000-00-00'))")or die("Übersichtsseiten-icon: ".mysql_error());
+							////"Ist Teil einer Ãœbersichtsseite"-Flag
+							$onteaser=mysql_query("select count(1) from menu_hierarchy where site_id=$site_id and menu_hierarchy.menu_id in (select menu_id from element, (select element_id from element_content_menu where menu_id=$zeilenid) as menu_teaser where menu_teaser.element_id=element.id) and menu_hierarchy.active='A' and ((menu_hierarchy.active_startdate<now() or menu_hierarchy.active_startdate='0000-00-00') and (menu_hierarchy.active_enddate>now() or menu_hierarchy.active_enddate='0000-00-00'))")or die("Ãœbersichtsseiten-icon: ".mysql_error());
 							$onteaser_result=mysql_fetch_row($onteaser);
 							if($onteaser_result[0]>0)
 							{
-								if($onteaser_result[0]==1){$onteaser_text="Dieser Eintrag wird auf einer aktiven Übersichtsseite angezeigt.";}
-								if($onteaser_result[0]>1){$onteaser_text="Dieser Eintrag wird auf ".$onteaser_result[0]." aktiven Übersichtsseiten angezeigt.";}					
+								if($onteaser_result[0]==1){$onteaser_text="Dieser Eintrag wird auf einer aktiven Ãœbersichtsseite angezeigt.";}
+								if($onteaser_result[0]>1){$onteaser_text="Dieser Eintrag wird auf ".$onteaser_result[0]." aktiven Ãœbersichtsseiten angezeigt.";}					
 								?> <div style="height:17px; float:right; padding-top:1px;" title="<?php echo $onteaser_text;?>"><img border="0" src="/site_12_1/css/megafon.png" height="16px"/></div><?php }			
 	
 							////Hier ist das "missing meta"-Flag
 							if(($ergebnis->metatag_title=="" or $ergebnis->metatag_keywords=="" or $ergebnis->metatag_description=="") and $ergebnis->search_type!='Subseiten')
-							{?> <div style="height:17px; float:right; padding-top:1px;" title="ACHTUNG: Dieser Eintrag hat nicht vollständig ausgefüllte Metatags."><img border="0" src="/site_12_1/css/Meta.jpg" height="17px"/></div><?php }?>
+							{?> <div style="height:17px; float:right; padding-top:1px;" title="ACHTUNG: Dieser Eintrag hat nicht vollstÃ¤ndig ausgefÃ¼llte Metatags."><img border="0" src="/site_12_1/css/Meta.jpg" height="17px"/></div><?php }?>
 	
 	
 						</div>
@@ -767,7 +767,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 							if(test_right($_SESSION['user'],"share_menu_ids")=="true" and $master_site_r['Anz']>0){?><img title="Dieser Artikel kann nicht geshared werden, weil ein verwendeted Element un-shareable ist." style="width:15px;float:right;" src="/site_12_1/css/share-this-icon_disabled.png"><?php }//use of an block_sharing element.
 							else{
 								if (test_right($_SESSION['user'],"share_menu_ids")=="true" and $master_site_r['id']==$site_id and mysql_num_rows($site_avail_q)==0) //keine sharing site assoziiert.
-								{?><img title="Es gibt kein Magazin mit dem Artikel geshared werden können." style="width:15px;float:right;" src="/site_12_1/css/share-this-icon_disabled.png"><?php }
+								{?><img title="Es gibt kein Magazin mit dem Artikel geshared werden kÃ¶nnen." style="width:15px;float:right;" src="/site_12_1/css/share-this-icon_disabled.png"><?php }
 								else{
 									if (test_right($_SESSION['user'],"share_menu_ids")=="true" and $master_site_r['id']==$site_id and mysql_num_rows($site_avail_q)>0)//es wird geshared.
 									{?><a href='menu.php?sharing_id=<?php echo "$ergebnis->id".$navstring;?>'><img title="Angeben, mit welchen Magazinen dieser Artikel geshared werden darf." style="width:15px;float:right;" src="/site_12_1/css/share-this-icon.png"></a><?php }
@@ -808,7 +808,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 					<td><?php if(test_right($_SESSION['user'],"edit_menu_seitenattribute")=="true" and ($edit_page) and test_right($_SESSION['user'],"enter_metatags")=="true"){?><a href='menu.php?meta_id=<?php echo "$ergebnis->id".$navstring;?>'>Meta</a><?php }else {echo "<a style='color:gray'>Meta</a>";}?></td>
 					<td><?php if(test_right($_SESSION['user'],"edit_menu_seitenattribute")=="true" and ($edit_page) and test_right($_SESSION['user'],"enter_googleurls")=="true"){?><a href='menu.php?googleurl_id=<?php echo "$ergebnis->id".$navstring;?>'>URLs</a><?php }else {echo "<a style='color:gray'>URLs</a>";}?></td>
 					<td><?php if(test_right($_SESSION['user'],"edit_menu_seitenattribute")=="true" and ($edit_page) and test_right($_SESSION['user'],"enter_changemother")=="true"){?><a href='menu.php?changemother_id=<?php echo "$ergebnis->id".$navstring;?>'>Mother</a><?php }else {echo "<a style='color:gray'>Mother</a>";}?></td>
-					<td><a href="menu.php?men_id=<?php echo $ergebnis->id;?>"><img border="0" src="/site_12_1/css/button_detail.png" title="Nächste Ebene"></a></td>
+					<td><a href="menu.php?men_id=<?php echo $ergebnis->id;?>"><img border="0" src="/site_12_1/css/button_detail.png" title="NÃ¤chste Ebene"></a></td>
 					<td><a href="<?php echo find_googleurl($ergebnis->id);?>"><img border="0" src="/site_12_1/css/preview.gif" title="Seite ansehen"></a></td>
 					<td align="right">
 						<?php if(test_right($_SESSION['user'],"enter_page_content")=="true" and ($edit_page)){?>
@@ -895,9 +895,9 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 								   if($ergebnis->exklusiver_sponsorbanner==0){ /////Hier kommen die PINs: Wenn die Menu ID NICHT selbst einen Inhalt hat (also wenn der Inhalt vererbt wurde).?>
 									<div style="overflow:hidden; float:right"><img border="0"  id="<?php echo 'exkl_sponsor'.$ergebnis->id ?>" src="/site_12_1/css/Pin_oben.jpg" title="Der Inhalt wird weitervererbt. Bei clicken wird der Sponsorbanner exklusiv f. diese eine Seite." onClick="update_exklusiver_sponsorbanner(<?php echo "$ergebnis->id";?>,1);"></div>
 								<?php }
-								/////Und jetzt noch löschen...?>
+								/////Und jetzt noch lÃ¶schen...?>
 								<div style="height:18px; overflow:hidden; float:left; padding-left:5px;"><a href='menu.php?sponsortask=delete_sponsorbanner&menu_id=<?php echo"$ergebnis->id".$navstring;?>' style="text-decoration:none" >
-								<img border="0"  src="/site_12_1/css/Sponsorbanner_del.png" title="Sponsorbanner löschen">
+								<img border="0"  src="/site_12_1/css/Sponsorbanner_del.png" title="Sponsorbanner lÃ¶schen">
 								</a></div>
 							<?php }
 							else{?>
@@ -917,17 +917,17 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 					<td>
 						<?php if(test_right($_SESSION['user'],"delete_menu")=="true" and ($edit_page)){
 							if($master_site_r['id']!=$site_id){?>
-								<a href="menu.php?task=rem_share&rem_id=<?php echo $ergebnis->id.$navstring;?>&timestamp=<?php echo microtime();?>"><img border="0"  src="/site_12_1/css/stop_sharing.png" title="Der gesharte Eintrag wird entfernt (der Originaleintrag wird nicht gelöscht)"></a>
+								<a href="menu.php?task=rem_share&rem_id=<?php echo $ergebnis->id.$navstring;?>&timestamp=<?php echo microtime();?>"><img border="0"  src="/site_12_1/css/stop_sharing.png" title="Der gesharte Eintrag wird entfernt (der Originaleintrag wird nicht gelÃ¶scht)"></a>
 							<?php }
 							else{
 								$count_menu_use_q=mysql_query("select count(1) as Anz from menu_hierarchy where site_id!=$site_id and menu_id=$zeilenid");
 								$count_menu_use_r=mysql_fetch_assoc($count_menu_use_q);
 								if($count_menu_use_r['Anz']>0)
-								{?><img border="0"  src="/site_12_1/css/button_delete_disabled.png" title="Der Eintrag wird auch von einem anderen Magazin verwendet und kann nicht gelöscht werden."></a><?php } 
+								{?><img border="0"  src="/site_12_1/css/button_delete_disabled.png" title="Der Eintrag wird auch von einem anderen Magazin verwendet und kann nicht gelÃ¶scht werden."></a><?php } 
 								else
-								{?><a href="menu.php?task=menu_del&del_id=<?php echo $ergebnis->id.$navstring;?>&timestamp=<?php echo microtime();?>"><img border="0"  src="/site_12_1/css/button_delete.png" title="Eintrag und Seiteninhalte löschen"></a><?php }
+								{?><a href="menu.php?task=menu_del&del_id=<?php echo $ergebnis->id.$navstring;?>&timestamp=<?php echo microtime();?>"><img border="0"  src="/site_12_1/css/button_delete.png" title="Eintrag und Seiteninhalte lÃ¶schen"></a><?php }
 							}
-						} else {?><img border="0" src="/site_12_1/css/button_delete_disabled.png" title="Sie haben nicht die erforderlichen Rechte zum Löschen der Seite."><?php }?>		
+						} else {?><img border="0" src="/site_12_1/css/button_delete_disabled.png" title="Sie haben nicht die erforderlichen Rechte zum LÃ¶schen der Seite."><?php }?>		
 					</td>
 					<td> 
 						<?php if(test_right($_SESSION['user'],"edit_menu_seitenattribute")=="true" and ($edit_page)){?>
@@ -1025,7 +1025,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 															value="delete"/>
 														</td> 
 													<?php }?>
-													<td><a href="<?php echo $testpfad.$row_value[1]?>">Seite öffnen</a>
+													<td><a href="<?php echo $testpfad.$row_value[1]?>">Seite Ã¶ffnen</a>
 													</td>
 											   </form>
 											</tr>
@@ -1067,7 +1067,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 								<strong>Neue Mother: </strong>
 								<form name="form1" method="post" action="menu.php?<?php echo "changemother_id=$changemother_id".$navstring;?>">
 									<select name="newmother" id="newmother">
-										<option value="">bitte auswählen....</option>
+										<option value="">bitte auswÃ¤hlen....</option>
 										<option value="<?php echo $home_menu_id;?>">home</option>
 										<?php
 										$resultx_ids=menu_select($home_menu_id,"down",4,1,1,1);
@@ -1112,7 +1112,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 								//echo $kampagne_element_id."<br>";
 								//echo $element_content_id[$kampagne_element_id]."<br>";
 								
-								include"site_12_1/$sponsorbanner_element_layout_path";					
+								if (!empty($sponsorbanner_element_layout_path)) { include "site_12_1/$sponsorbanner_element_layout_path"; }
 							}
 						}?>				
 					</td>
@@ -1254,7 +1254,7 @@ if (test_right($_SESSION['user'],"create_menu")=="true" and $task!="suche")
 				<td width="350">Men&uuml;-Titel</td>
 				<td width="100">Seitentyp</td>
 				<td width="85">Sort</td>
-				<td width="85">Menü?</td>
+				<td width="85">MenÃ¼?</td>
 				<td width="85">Aktiv</td>
 				<td width="85">Start-Datum</td>
 				<td width="85">Ende-Datum</td>

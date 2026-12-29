@@ -1,4 +1,4 @@
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 
 function update_infoboxtypenauswahl(id, value)
 {
@@ -23,6 +23,7 @@ function update_infoboxtypenauswahl(id, value)
 	
 	<?php ###Image
 	$row_id=1;
+	if (!isset($imgs_scale_to_fit) || !is_array($imgs_scale_to_fit)) { $imgs_scale_to_fit = array(); }
 	$imgs_scale_to_fit[$row_id]='true';
 	include("$adminpath/site_12_1/admin/admin_imageeditor.php");
 	echo "<div id=1 class='trenner'></div>";	

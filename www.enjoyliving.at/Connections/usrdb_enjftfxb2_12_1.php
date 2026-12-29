@@ -60,8 +60,8 @@ initJQuery();
 $date=date("Y-m-d");
 
 //$hostname_usrdb_enjftfxb2 = "127.0.0.1:3307";
-// $database_usrdb_enjftfxb2 comes from db_link.php
-// $username_usrdb_enjftfxb2 comes from db_link.php
+$database_usrdb_enjftfxb2 = "usrdb_enjftfxb2";
+$username_usrdb_enjftfxb2 = "enjftfxb2";
 $password_usrdb_enjftfxb2 = $db_pwd;
 $usrdb_enjftfxb2 = mysql_pconnect($hostname_usrdb_enjftfxb2, $username_usrdb_enjftfxb2, $password_usrdb_enjftfxb2) or trigger_error(mysql_error(),E_USER_ERROR); 
 mysql_select_db($database_usrdb_enjftfxb2, $usrdb_enjftfxb2);
@@ -146,6 +146,13 @@ if (empty($css_is_included)) {
 	include($_SERVER['DOCUMENT_ROOT'] . $css_path);
 	ob_end_clean();
 	$css_is_included = 1;
+}
+// Admin pages include this bootstrap and never print basislayout's stylesheet link.
+// Keep the buffer above so public pages still do not emit CSS before the DOCTYPE.
+$enjoyliving_css_script = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_NAME']) : '';
+if (strpos($enjoyliving_css_script, '/site_12_1/admin/') !== false) {
+	$enjoyliving_admin_css = (!empty($css_path) ? $css_path : '/site_12_1/css/style.php');
+	echo '<link rel="stylesheet" type="text/css" href="' . htmlspecialchars($enjoyliving_admin_css, ENT_QUOTES, 'ISO-8859-1') . '">' . "\n";
 }
 ?>
 <link rel="shortcut icon" type="image/x-icon" href="<?php echo $href_root.$favicon_url; ?>">
@@ -1387,4 +1394,8 @@ var i,x,y,ARRcookies=document.cookie.split(";");
 </script>
 
 <?php /////////////////Unterdr?cke alle Admin Funktionen f?r alle non-admin-Seiten die in /site_12_1/admin stehen & teste Login-Status.
-if (!empty($_SESSION['loggedIn']) && $_SESSION['loggedIn'] == "true"){include_once("12_1_admin_functions.php");}?>
+$enjoyliving_script = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_NAME']) : '';
+$enjoyliving_admin_request = (strpos($enjoyliving_script, '/site_12_1/admin/') !== false);
+if ((!empty($_SESSION['loggedIn']) && $_SESSION['loggedIn'] == "true") || $enjoyliving_admin_request) {
+	include_once("12_1_admin_functions.php");
+}?>

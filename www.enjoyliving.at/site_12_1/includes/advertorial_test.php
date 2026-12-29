@@ -51,8 +51,8 @@ if (checkBot($user_agent)) {} else {
 		}
 		$count_neu_result=mysql_fetch_assoc($count_query);
 		
-		$count_neu=$count_neu_result['count']+1;
-		$kampagnen_statistik_id=$count_neu_result['id'];
+		$count_neu=$count_neu_result[count]+1;
+		$kampagnen_statistik_id=$count_neu_result[id];
 		$kampagnen_statistik_insert=mysql_query("update kampagnen_statistik set count='$count_neu' where id='$kampagnen_statistik_id'") or die ("Insert hat nicht geklappt".mysql_error());
 	}
 		

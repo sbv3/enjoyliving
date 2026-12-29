@@ -26,7 +26,7 @@ if(test_right($_SESSION['user'],"enter_page_content")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
 
     <script language="JavaScript">
@@ -60,7 +60,7 @@ function upload_img($filehandler, $category, $class, $type, $master_site_id, $or
 	if ($filehandler!="")
 	{
 		global $adminpath,$jahr;
-		//////////Max Größe feststellen
+		//////////Max GrÃ¶ÃŸe feststellen
 		if(file_exists($_FILES[$filehandler]['tmp_name']) and ($_FILES[$filehandler]["type"] == 'image/png' || $_FILES[$filehandler]["type"] == 'image/jpeg' || $_FILES[$filehandler]["type"] == 'image/gif'))
 		{
 			$verza="site_12_1/assets/$category$class/$master_site_id/$type/$jahr/";
@@ -117,7 +117,7 @@ function upload_img($filehandler, $category, $class, $type, $master_site_id, $or
 }
 
 
-####übergabe vom master folgender variablen:<br />
+####Ã¼bergabe vom master folgender variablen:<br />
 # bildpfad (wenn vorhanden): $path_uebergabe_in 
 # ID des Bildes (wenn vorhanden): $assets_ID_uebergabe_in
 # elementID: $content_element_img_ID_uebergabe_in<br />
@@ -181,7 +181,7 @@ if (substr($path_uebergabe_in,-16)=="/default_img.png" and ($imagetypeselect==0 
 if($imagetypeselect>0)
 {
 ?>
-	<div style='padding:4px;border-style:solid;border-width:1px;border-color:#CCCCCC;background-color:#F0F3FA'> <b>Bildtyp auswählen:</b><br />
+	<div style='padding:4px;border-style:solid;border-width:1px;border-color:#CCCCCC;background-color:#F0F3FA'> <b>Bildtyp auswÃ¤hlen:</b><br />
 <?php 
 		$avail_asset_type_query=mysql_query("select default_type as type,breite,hoehe from pagetype_default_style_tag_img") or die ("avail asset type".mysql_error());
 ?>
@@ -190,7 +190,7 @@ if($imagetypeselect>0)
 			   <option value="select">select</option>
 <?php			while($avail_asset_type_result=mysql_fetch_assoc($avail_asset_type_query))
 			{?>
-				<option value="<?php echo '/site_12_1/assets/'.$category.$class.'/'.$master_site_id.'/'.$avail_asset_type_result['type'].'/'.$jahr;?>"<?php if ($type==$avail_asset_type_result['type']){echo"selected";}?>><?php echo $avail_asset_type_result['type']; if ($avail_asset_type_result['breite']!=0){echo " - Breite: ".$avail_asset_type_result['breite'];}; if ($avail_asset_type_result['hoehe']!=0){echo " - Höhe: ".$avail_asset_type_result['hoehe'];}?></option>
+				<option value="<?php echo '/site_12_1/assets/'.$category.$class.'/'.$master_site_id.'/'.$avail_asset_type_result['type'].'/'.$jahr;?>"<?php if ($type==$avail_asset_type_result['type']){echo"selected";}?>><?php echo $avail_asset_type_result['type']; if ($avail_asset_type_result['breite']!=0){echo " - Breite: ".$avail_asset_type_result['breite'];}; if ($avail_asset_type_result['hoehe']!=0){echo " - HÃ¶he: ".$avail_asset_type_result['hoehe'];}?></option>
 <?php 			}?> 
 				</select>
 				<input name="content_element_img_ID_uebergabe_in" type="hidden" id="content_element_img_ID_uebergabe_in" value="<?php echo"$content_element_img_ID_uebergabe_in";?>" />
@@ -367,7 +367,7 @@ if($imagetypeselect!=1){
 			   ?>
 			Channel:<br />
 			<select name="xchannel" id="xchannel" style="width:200px">
-				<option value="">Channel auswählen</option>
+				<option value="">Channel auswÃ¤hlen</option>
 			  <?php				while($channels_result=mysql_fetch_assoc($channels))
 				{?>
 			  <option value="<?php echo $channels_result['description']?>" <?php if ($xchannel==$channels_result['description']){echo"selected";}?>><?php echo $channels_result['description']?></option>
@@ -421,7 +421,7 @@ if($imagetypeselect!=1){
 			   <br />
 			   Channel<br />
 			   <select name="channel" id="channel" style="width:200px">
-					<option value="">Channel auswählen</option>
+					<option value="">Channel auswÃ¤hlen</option>
 
 <?php			mysql_data_seek($channels,0);
 			while($channels_result=mysql_fetch_assoc($channels))
@@ -439,7 +439,7 @@ if($imagetypeselect!=1){
 				   Bildtyp:<br />
 				   <label for="bildtype"></label>
 				   <select name="bildtype" id="bildtype" style="width:200px">
-					<option value="">Bildtyp auswählen</option>
+					<option value="">Bildtyp auswÃ¤hlen</option>
 
 	<?php				while($bildtypen_result=mysql_fetch_assoc($bildtypen))
 					{?>
@@ -492,7 +492,7 @@ if($imagetypeselect!=1){
 						 <br />
 						 <br />
 						 <br />
-						 <input type="button" name="OK" value="Bild übernehmen"  onclick="
+						 <input type="button" name="OK" value="Bild Ã¼bernehmen"  onclick="
 							window.close();
 							window.opener.update_img(<?php echo $content_element_img_ID_uebergabe_in;?>,u_id,u_pfad,'<?php echo $imgs_table; ?>');
 						 "/>

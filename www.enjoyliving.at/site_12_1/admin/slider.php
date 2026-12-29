@@ -1,5 +1,5 @@
 <?php session_start();?>
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 // Title: tigra slider control
 // Description: See the demo at url
 // URL: http://www.softcomplex.com/products/tigra_slider_control/

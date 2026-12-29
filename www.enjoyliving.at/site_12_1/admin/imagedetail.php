@@ -28,7 +28,7 @@ if(test_right($_SESSION['user'],"enter_page_content")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 <?php
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
@@ -41,7 +41,7 @@ $adminpath=$_SERVER['DOCUMENT_ROOT'];
 if ($eintrag=="1"){
 $aendern = "UPDATE assets SET channel='$channel', alt_tag='$alt_tag',keywords='$keywords'  WHERE ID='$ID_imagedetail'";
 $update = mysql_query($aendern);
-echo"<b>Die Änderungen wurden gespeichert.</b><br><br>";
+echo"<b>Die Ã„nderungen wurden gespeichert.</b><br><br>";
 	}
 ?>
 <?php 
@@ -85,7 +85,7 @@ while ($show=mysql_fetch_object($result))
       <td>Channel:</td>
       <td>
          <select name="channel" id="channel" style="width:200px">
-			<option value="">Channel auswählen</option>
+			<option value="">Channel auswÃ¤hlen</option>
 
 			<?php	while($channels_result=mysql_fetch_assoc($channels))
 				 {?>

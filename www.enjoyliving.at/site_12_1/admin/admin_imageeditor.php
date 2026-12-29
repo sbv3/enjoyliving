@@ -7,7 +7,7 @@ if(test_right($_SESSION['user'],"enter_page_content")!="true")
 	}
 ?>
 
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 function update_img(element_id,asset_id,pfad,imgs_table)
 {
 	if(imgs_table=="menu_teaser")

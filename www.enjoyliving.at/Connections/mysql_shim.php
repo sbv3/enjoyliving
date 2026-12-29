@@ -6,9 +6,13 @@
  * this file only defines the function wrappers.
  */
 
-if (function_exists('mysql_pconnect')) {
-    return; // already loaded or real mysql_* exists
+if (defined('ENJOYLIVING_MYSQL_SHIM')) {
+    return; // already loaded
 }
+define('ENJOYLIVING_MYSQL_SHIM', 1);
+
+// PHP 8.1+ mysqli throws by default; old mysql_* returned false and let the page continue.
+mysqli_report(MYSQLI_REPORT_OFF);
 
 $GLOBALS['__mysqli_default_link'] = null;
 
@@ -25,6 +29,21 @@ function _mysql_connect_impl($hostname, $username, $password) {
     }
     // menu/sites are utf8; article text is latin1. utf8mb4 converts both to UTF-8.
     @mysqli_set_charset($conn, 'utf8mb4');
+    // CMS date fields use 0000-00-00 for "unset". Keep the rest of sql_mode.
+    $mode_sql = @mysqli_query($conn, 'SELECT @@SESSION.sql_mode');
+    if ($mode_sql) {
+        $mode_row = mysqli_fetch_row($mode_sql);
+        $mode = ($mode_row && isset($mode_row[0])) ? $mode_row[0] : '';
+        $parts = array();
+        foreach (explode(',', $mode) as $part) {
+            $part = trim($part);
+            if ($part === '' || $part === 'NO_ZERO_DATE' || $part === 'NO_ZERO_IN_DATE') {
+                continue;
+            }
+            $parts[] = $part;
+        }
+        @mysqli_query($conn, "SET SESSION sql_mode = '" . mysqli_real_escape_string($conn, implode(',', $parts)) . "'");
+    }
     $GLOBALS['__mysqli_default_link'] = $conn;
     return $conn;
 }

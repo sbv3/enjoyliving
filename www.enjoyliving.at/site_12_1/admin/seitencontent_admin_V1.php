@@ -4,7 +4,7 @@ session_start();
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
 
 
@@ -29,7 +29,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 {
 	##change sort order
 	if($task=="sort"){
-		###zuerst die eigene sort-order überschreiben
+		###zuerst die eigene sort-order Ã¼berschreiben
 		if($own!="" && $swap!=""){
 			$updateSQL=sprintf("update element SET sort=%u where ID=%u",
 				GetSQLValueString($swap_sort,"int"),
@@ -37,7 +37,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 			$Result1=mysql_query($updateSQL) or die (mysql_error());
 		}
 		
-		###Dann die andere sort-order überschreiben
+		###Dann die andere sort-order Ã¼berschreiben
 		if($own!="" && $swap!=""){
 			$updateSQL=sprintf("update element SET sort=%u where ID=%u",
 				GetSQLValueString($own_sort,"int"),
@@ -55,7 +55,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 	}
 	
 	##add element
-	elseif($task=="add" && $element_layout_id!="Element auswählen")
+	elseif($task=="add" && $element_layout_id!="Element auswÃ¤hlen")
 	{
 		$task="";
 			new_element($menu_id,$element_layout_id,$sort,true);
@@ -67,7 +67,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 	
 	if ($subcontent_anlegen=="1"){
 		$subcontent_anlegen=0;
-		//Abfrage für das Hinzufügen einer neuen Subcontent-Seite
+		//Abfrage fÃ¼r das HinzufÃ¼gen einer neuen Subcontent-Seite
 		$menu_params = mysql_query("select menu_hierarchy.active_startdate, menu_hierarchy.active_enddate, menu.pagetype, menu.description from menu,menu_hierarchy where site_id=$site_id and menu_hierarchy.menu_id=menu.id and menu.id=$menu_id_sub") or die (mysql_error());
 		$menu_params_num_rows = mysql_num_rows($menu_params);
 		if($menu_params_num_rows==1)
@@ -97,7 +97,7 @@ if (!isset($_SESSION['microtime']) or $_SESSION['microtime'] != $timestamp)
 
 <?php
 /////////////////////////////////////////// Vorbereitende Abfragen
-//Abfrage für das Hinzufügen neuer Elemente
+//Abfrage fÃ¼r das HinzufÃ¼gen neuer Elemente
 $element_layout= mysql_query("SELECT element_layout.id, element_layout.description, blocked.Anz, singular.Anz2
 FROM element_layout
 LEFT JOIN (
@@ -119,11 +119,11 @@ WHERE TYPE LIKE '%seitencontent%' AND element_layout.type NOT LIKE '%sponsorbann
 GROUP BY description")or die("x4_sort");
 $element_layout_num = mysql_num_rows($element_layout);
 
-//Abfrage für die Sortierfunktion
+//Abfrage fÃ¼r die Sortierfunktion
 $element_id_sort = mysql_query("select element.id, element.sort from element, menu_hierarchy where element_layout_id in (select id from element_layout where type like '%seitencontent%') and element.menu_id=$active_menu_id and element.site_id=$site_id and element.menu_id=menu_hierarchy.menu_id and menu_hierarchy.site_id=element.site_id order by element.sort")or die("x4_sort");
 $element_id_num_rows = mysql_num_rows($element_id_sort);
 
-//Abfrage für das Öffnen der Menuverwaltung
+//Abfrage fÃ¼r das Ã–ffnen der Menuverwaltung
 $back_menu_id=find_parent($active_menu_id);
 
 ?>
@@ -138,7 +138,7 @@ $back_menu_id=find_parent($active_menu_id);
 <div name="admin content" style="width:312px; float:left;">
 	<?php
 	
-	$element_id = mysql_query("select element.id, element.element_layout_id from element, menu_hierarchy where element_layout_id in (select id from element_layout where type like '%seitencontent%') and element.menu_id=$active_menu_id and element.site_id=$site_id and element.menu_id=menu_hierarchy.menu_id and menu_hierarchy.site_id=element.site_id order by element.sort")or die("x4"); //alle Element_IDs vom Menüpunkt aufrufen.
+	$element_id = mysql_query("select element.id, element.element_layout_id from element, menu_hierarchy where element_layout_id in (select id from element_layout where type like '%seitencontent%') and element.menu_id=$active_menu_id and element.site_id=$site_id and element.menu_id=menu_hierarchy.menu_id and menu_hierarchy.site_id=element.site_id order by element.sort")or die("x4"); //alle Element_IDs vom MenÃ¼punkt aufrufen.
 	while ($zeige=mysql_fetch_object($element_id)){
 	$elem_id=$zeige->id;
 	
@@ -246,7 +246,7 @@ $back_menu_id=find_parent($active_menu_id);
 					<div style="float:right; height:34px;">
 						<div style="float:right;">
 							<a href="papa/menu.php?men_id=<?php echo $back_menu_id; ?>">
-							<img src="/site_12_1/css/button_menu.png" border="0" vspace="1" title="Zurück zur Menüverwaltung"/>
+							<img src="/site_12_1/css/button_menu.png" border="0" vspace="1" title="ZurÃ¼ck zur MenÃ¼verwaltung"/>
 							</a> 
 						</div>
 						<div style="float:right;">
@@ -265,7 +265,7 @@ $back_menu_id=find_parent($active_menu_id);
 				
 				<div style='background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:right'></div>
 				<div style='background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px;float:right;'>
-				<?php if($element_id_num_rows > 1){?><!-- Zeige diese buttons an, sofern es überhaupt ein Element schon gibt. -->
+				<?php if($element_id_num_rows > 1){?><!-- Zeige diese buttons an, sofern es Ã¼berhaupt ein Element schon gibt. -->
 					<div style="height:34px; float:left;">
 						<?php if($element_counter > 1){?> <!-- SORT UP BUTTON bei allen, die nicht das oberste Element sind-->
 						<form action="seitencontent_admin_V1.php?menu_id=<?php echo $menu_id;?>" method="post">
@@ -295,11 +295,11 @@ $back_menu_id=find_parent($active_menu_id);
 					</div>
 				<?php }?>
 				
-					<div style="height:34px; float:left;"><!-- Löschen button bei allen Elementen -->
+					<div style="height:34px; float:left;"><!-- LÃ¶schen button bei allen Elementen -->
 						<form action="seitencontent_admin_V1.php?menu_id=<?php echo $menu_id;?>" method="post">
 						<input type="hidden" name="task" value="delete">
 						<input type="hidden" name="own" value="<?php echo $element_id_own ;?>">
-						<input type="image" src="/site_12_1/css/button_delete.png" title="Element löschen">
+						<input type="image" src="/site_12_1/css/button_delete.png" title="Element lÃ¶schen">
 						<input type="hidden" name="timestamp" value="<?php echo $timestamp = microtime();?>">
 						</form>		     
 					</div>		
@@ -314,7 +314,7 @@ $back_menu_id=find_parent($active_menu_id);
 			</div>
 			
 			
-		<div style="width:auto; height:auto; background-color:#FFFFFF; border-right:1px solid #cfcfcf; border-left:1px solid #cfcfcf; padding:5px"><?php if($zeiges->php_admin_snippet!=""){include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges->php_admin_snippet";} else {include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges->php_snippet";}?></div>
+		<div style="width:auto; height:auto; background-color:#FFFFFF; border-right:1px solid #cfcfcf; border-left:1px solid #cfcfcf; padding:5px"><?php $admin_include_rel = ($zeiges->php_admin_snippet!="") ? $zeiges->php_admin_snippet : $zeiges->php_snippet; if ($admin_include_rel != "") { include $_SERVER['DOCUMENT_ROOT']."site_12_1/$admin_include_rel"; } ?></div>
 		<div style="background-image:url(/site_12_1/css/Element_Bottom_Schatten.png); background-repeat:repeat-x; width:inherit; height:15px">&nbsp;</div>
 		<?php
 		}
@@ -334,13 +334,13 @@ $back_menu_id=find_parent($active_menu_id);
 								$element_id_query = mysql_fetch_row($element_id_sort);
 							}?>
 							<select name="element_layout_id" style="width:140px">
-								<option value="Element auswählen">Element auswählen</option>
+								<option value="Element auswÃ¤hlen">Element auswÃ¤hlen</option>
 								<?php if($element_layout_num>0)
 								{while($row = mysql_fetch_assoc($element_layout)){
 									echo "<option value=".$row['id']."\"";
-									if($row['Anz']>0){echo " disabled title='Dieser Artikel wird mit anderen Magazinen geshared. Dieses Element kann nicht hinzugefügt werden.'";}
+									if($row['Anz']>0){echo " disabled title='Dieser Artikel wird mit anderen Magazinen geshared. Dieses Element kann nicht hinzugefÃ¼gt werden.'";}
 									if($row['Anz2']>0){echo " disabled title='Dieses Element kann nur einmal pro Artikel verwendet werden.'";}
-									echo ">$row[description]</option>";}} 
+									echo ">{$row['description']}</option>";}} 
 								else {echo "<option>Kein Element vorhanden</option>";}?>
 							</select> 
 							<input type="hidden" name="sort" value="<?php echo $element_id_query[1]+10 ;?>">
@@ -348,14 +348,14 @@ $back_menu_id=find_parent($active_menu_id);
 							<input type="hidden" name="task" value="add">
 						</div>
 						<div style="float:left;height:38px; width:36px;padding-top:1px; padding-bottom:8px; padding-left:8px; padding-right:0px;">
-							<input type="image" src="/site_12_1/css/button_add.png" title="Element hinzufügen">
+							<input type="image" src="/site_12_1/css/button_add.png" title="Element hinzufÃ¼gen">
 						</div>
 					</form>
 					<?php if($element_id_num_rows == 0){?><!-- Buttons, die nur beim ersten Element angezeigt werden-->
 						<div style="float:left;height:38px; width:36px;padding-top:3px; padding-bottom:8px; padding-left:0px; padding-right:0px;">
 							<div style="float:left;">
 								<form action="papa/menu.php?men_id=<?php echo $back_menu_id; ?>" method="post">
-								<input type="image" src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung">
+								<input type="image" src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung">
 								</form>
 							</div>
 						</div>

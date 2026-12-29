@@ -112,7 +112,7 @@ elseif($task=="add_user")
 	$totalRows_user_id_query = mysql_num_rows($user_id_query);
 	if($totalRows_user_id_query == 1)
           {while($row = mysql_fetch_assoc($user_id_query))
-     		{$user_id=$row[ID];}
+     		{$user_id=$row['ID'];}
 		}
 	if($user_id!=""){
 		$test_user_users_x_groups_query=mysql_query("select * from user_users_x_groups where users_ID='$user_id' and groups_ID='$id'")or die(mysql_error());
@@ -131,7 +131,7 @@ elseif($task=="delete_user")
 	$totalRows_user_id_query = mysql_num_rows($user_id_query);
 	if($totalRows_user_id_query == 1)
           {while($row = mysql_fetch_assoc($user_id_query))
-     		{$user_id=$row[ID];}
+     		{$user_id=$row['ID'];}
 		}
 	if($user_id!=""){
 		$test_user_users_x_groups_query=mysql_query("select * from user_users_x_groups where users_ID='$user_id' and groups_ID='$id'")or die(mysql_error());
@@ -152,7 +152,7 @@ elseif($task=="add_right")
 	$totalRows_rights_id_query = mysql_num_rows($rights_id_query);
 	if($totalRows_rights_id_query == 1)
           {while($row = mysql_fetch_assoc($rights_id_query))
-     		{$rights_id=$row[ID];}
+     		{$rights_id=$row['ID'];}
 		}
 	if($rights_id!=""){
 		$test_user_groups_x_rights=mysql_query("select * from user_groups_x_rights where rights_ID='$rights_id' and groups_ID='$id'")or die(mysql_error());
@@ -171,7 +171,7 @@ elseif($task=="delete_right")
 	$totalRows_rights_id_query = mysql_num_rows($rights_id_query);
 	if($totalRows_rights_id_query == 1)
           {while($row = mysql_fetch_assoc($rights_id_query))
-     		{$rights_id=$row[ID];}
+     		{$rights_id=$row['ID'];}
 		}
 	if($rights_id!=""){
 		$test_user_groups_x_rights=mysql_query("select * from user_groups_x_rights where rights_ID='$rights_id' and groups_ID='$id'")or die(mysql_error());
@@ -191,7 +191,7 @@ elseif($task=="add_site")
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
 	if($totalRows_site_id_query == 1)
           {while($row = mysql_fetch_assoc($site_id_query))
-     		{$site_id_r=$row[ID];}
+     		{$site_id_r=$row['ID'];}
 		}
 	if($site_id_r!=""){
 		$test_user_site_x_group=mysql_query("select * from user_sites_x_groups where sites_ID='$site_id_r' and groups_ID='$id_sql'")or die(mysql_error());
@@ -210,7 +210,7 @@ elseif($task=="delete_site")
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
 	if($totalRows_site_id_query == 1)
           {while($row = mysql_fetch_assoc($site_id_query))
-     		{$site_id_r=$row[ID];}
+     		{$site_id_r=$row['ID'];}
 		}
 	if($site_id_r!=""){
 		$test_user_site_x_group=mysql_query("select * from user_sites_x_groups where sites_ID='$site_id_r' and groups_ID='$id_sql'")or die(mysql_error());
@@ -269,7 +269,7 @@ elseif($task=="add_site_pool")
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
 	if($totalRows_site_id_query == 1)
           {while($row = mysql_fetch_assoc($site_id_query))
-     		{$site_id_r=$row[ID];}
+     		{$site_id_r=$row['ID'];}
 		}
 	if($site_id_r!=""){
 		$test_user_site_x_group=mysql_query("select * from user_groups_x_site_pool where site_id='$site_id_r' and group_id='$id_sql'")or die(mysql_error());
@@ -288,7 +288,7 @@ elseif($task=="delete_site_pool")
 	$totalRows_site_id_query = mysql_num_rows($site_id_query);
 	if($totalRows_site_id_query == 1)
           {while($row = mysql_fetch_assoc($site_id_query))
-     		{$site_id_r=$row[ID];}
+     		{$site_id_r=$row['ID'];}
 		}
 	if($site_id_r!=""){
 		$test_user_site_x_group=mysql_query("select * from user_groups_x_site_pool where site_id='$site_id_r' and group_id='$id_sql'")or die(mysql_error());

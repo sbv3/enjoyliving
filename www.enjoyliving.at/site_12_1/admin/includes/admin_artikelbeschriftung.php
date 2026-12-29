@@ -1,6 +1,6 @@
 <?php $adminpath=$_SERVER['DOCUMENT_ROOT'];?>
 
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 
 function update_typenauswahl(id, value)
 {

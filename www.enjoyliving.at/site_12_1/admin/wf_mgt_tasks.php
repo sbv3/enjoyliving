@@ -10,7 +10,7 @@ if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <link rel="stylesheet" type="text/css" href="/Connections/jquery-editable/jquery-editable/css/jquery-editable.css">
 <link rel="stylesheet" type="text/css" href="/Connections/poshytip-master/src/tip-yellowsimple/tip-yellowsimple.css">
 <script type="text/javascript" src="/Connections/jquery-1.9.1.js"></script>
@@ -47,14 +47,14 @@ if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="user_admin_group_assign.php">Workflow übersicht</a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="user_admin_group_assign.php">Workflow Ã¼bersicht</a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<?php echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<?php echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -74,16 +74,16 @@ $totalRows_wfl_tasks_q = mysql_num_rows($wfl_tasks_q);
 <br />
 <table border="0">
 	<tr>
-		<td><?php if($wfl and $wfl!="unselected") {echo "Tasks zu Workflow:";} else {echo "Zuerst Workflow auswählen";}?> </td>
+		<td><?php if($wfl and $wfl!="unselected") {echo "Tasks zu Workflow:";} else {echo "Zuerst Workflow auswÃ¤hlen";}?> </td>
 		<td>
 			<form method="post" name="form_workflow">
 				<select style="width:200px;" name="wfl" onChange="document.forms['form_workflow'].submit()">
-					<option value="unselected">Workflow auswählen</option>
+					<option value="unselected">Workflow auswÃ¤hlen</option>
 					<?php if($totalRows_wfl_tasks_q > 0)
 					{while($row = mysql_fetch_assoc($wfl_tasks_q))
 					{if($row['id']==$wfl)
-					{echo "<option selected='selected' value=\"$row[id]\">$row[title]</option>";}
-					else {echo "<option value=\"$row[id]\">$row[title]</option>";}}} 
+					{echo "<option selected='selected' value=\"{$row['id']}\">{$row['title']}</option>";}
+					else {echo "<option value=\"{$row['id']}\">{$row['title']}</option>";}}} 
 					else {echo "<option>Kein Workflow vorhanden</option>";}?>
 				</select> 
 			</form>
@@ -124,7 +124,7 @@ function update_task_type(task_id,value)
 		{
 			if(all_task_types.eq(i).data().value== "Start" && all_task_types.eq(i).data().pk!=task_id)
 			{
-				return "Sie können maximal einen Start-Task haben.";
+				return "Sie kÃ¶nnen maximal einen Start-Task haben.";
 			}
 		}
 	}
@@ -264,7 +264,7 @@ $add=0;
 					$usr_grp_q=mysql_query("select ID, description from user_groups");
 					while($usr_grp_r=mysql_fetch_assoc($usr_grp_q))
 					{
-						echo '{value:'.$usr_grp_r[ID].', text:"'.$usr_grp_r['description'].'"},';
+						echo '{value:'.$usr_grp_r['ID'].', text:"'.$usr_grp_r['description'].'"},';
 					}
 					echo "]'";
 				?> data-value="<?php echo $row['user_group_id']; ?>"></div>
@@ -302,7 +302,7 @@ $add=0;
 			<td style="width:100px"><div style="width:100px;" class="editable-click" id="money_value" data-pk="<?php echo $row['id']?>" data-type="text" data-mode="inline"><?php echo $row['money_value'];?></div></td>
 			
 			<td style="width:78px"><div style="width:78px;" class="editable-click" id="comment_type" data-pk="<?php echo $row['id']?>" data-type="select" data-mode="inline" data-placement="left"
-			data-source='[{value: 0, text: "ohne Anmerkung"},{value: 1, text: "Anmerkung möglich"},{value: 2, text: "Anmerkung erzwingen"}]' data-value="<?php echo $row['comment_type']; ?>"><?php if ($row['comment_type']==1){echo "ohne Anmerkung";} elseif ($row['comment_type']==1) {echo "Anmerkung möglich";} elseif ($row['comment_type']==2) {echo "Anmerkung erzwingen";} ?></div></td>
+			data-source='[{value: 0, text: "ohne Anmerkung"},{value: 1, text: "Anmerkung mÃ¶glich"},{value: 2, text: "Anmerkung erzwingen"}]' data-value="<?php echo $row['comment_type']; ?>"><?php if ($row['comment_type']==1){echo "ohne Anmerkung";} elseif ($row['comment_type']==1) {echo "Anmerkung mÃ¶glich";} elseif ($row['comment_type']==2) {echo "Anmerkung erzwingen";} ?></div></td>
 			
 			<td style="width:78px"><div style="width:78px;" class="editable-click" id="next_task_id" data-pk="<?php echo $row['id']?>" data-type="select" data-mode="inline"
 				data-source=

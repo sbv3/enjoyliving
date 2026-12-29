@@ -1,0 +1,15 @@
+User-agent: *
+Allow:
+Disallow:
+
+User-agent: Browsershots
+Disallow:
+
+User-agent: Googlebot
+Disallow: /page/redirectAd.php
+Disallow: /page/print.php
+Disallow: /site_12_1/print_page.php
+Disallow: /page/send.php
+Disallow: /site_12_1/send_page.php
+Disallow: /page/web/webads.php
+##Disallow: /page/redirectAd.php

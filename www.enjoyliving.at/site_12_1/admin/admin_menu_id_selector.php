@@ -10,7 +10,7 @@ if(test_right($_SESSION['user'],"enter_page_content")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 
 
@@ -100,7 +100,7 @@ if($target=="menu_pool_init"){///einfach nur, damit die initiale Maagazinauswahl
 	?>
 	<form method="post" target="_self" name="source_site_id">
 		<select name="source_site_id" onChange="if(this.value == 'change'){} else {document.forms['source_site_id'].submit()}">
-			<option value="change">Quellmagazin auswählen</option>
+			<option value="change">Quellmagazin auswÃ¤hlen</option>
 			<?php while($site_avail_r=mysql_fetch_assoc($site_avail_q))
 			{?>
 				<option value="<?php echo $site_avail_r['id']?>"><?php echo $site_avail_r['description']?></option>	
@@ -114,7 +114,7 @@ if($target=="menu_pool_init"){///einfach nur, damit die initiale Maagazinauswahl
 else
 {//Magazinauswahl wurde getroffen
 	if($target=="menu_pool_init2" and !$selected_menu_ids_in and !$selected_menu_ids_in_imploded){///2te Phase des Setups
-		$select_used_menus_q=mysql_query("select menu_id from menu_hierarchy where site_id=$site_id and parent_id=$element_id") or die (mysql_error());//lädt alle menu_ids rein, die auf der gewählten Seite im Magazin verwendet werden.
+		$select_used_menus_q=mysql_query("select menu_id from menu_hierarchy where site_id=$site_id and parent_id=$element_id") or die (mysql_error());//lÃ¤dt alle menu_ids rein, die auf der gewÃ¤hlten Seite im Magazin verwendet werden.
 		$selected_menu_ids_prep=array("");
 		if(mysql_num_rows($select_used_menus_q)>0){
 			while($select_used_menus_r=mysql_fetch_assoc($select_used_menus_q))
@@ -129,7 +129,7 @@ else
 	}
 	if($target=="menu_pool"){$submit_label="Menupunkt mit der ID: ";if($used_site_id==""){$used_site_id=$source_site_id;}}else{$submit_label="Element mit der ID: ";if($used_site_id==""){$used_site_id=$site_id;}}
 	
-	$used_menu_ids_q=mysql_query("select menu_id from menu_hierarchy where site_id=$site_id");//lädt alle menu_ids rein, die überhaupt in dem Magazin existieren.
+	$used_menu_ids_q=mysql_query("select menu_id from menu_hierarchy where site_id=$site_id");//lÃ¤dt alle menu_ids rein, die Ã¼berhaupt in dem Magazin existieren.
 	while(($used_menu_ids[] = mysql_fetch_assoc($used_menu_ids_q)) || array_pop($used_menu_ids)); 
 
 	$menu_pfad_ids=explode('|',$menu_pfad_ids_imploded);
@@ -207,12 +207,12 @@ else
 	//			echo "H";
 				if($selected_menu_ids_stored_imploded!=""){
 	//				echo "I";
-					$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
+					$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
 					//$selected_menu_ids_stored=array_values($selected_menu_ids_stored);
 				}else{$selected_menu_ids_stored=array();
 	//			echo"J";
 				}
-				$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
+				$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
 				$selected_menu_ids_in=array_values($selected_menu_ids_in);
 	//			echo"<br>menu ids out: ";print_r($selected_menu_ids_out);
 	//			echo"<br>menu ids stored: ";print_r($selected_menu_ids_stored);
@@ -224,8 +224,8 @@ else
 		}
 		elseif($task=="remove_from_store"){
 			if($selected_menu_ids_in!=""){
-				$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
-				$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
+				$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
+				$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
 			}
 			$selected_menu_ids_stored = array_diff($selected_menu_ids_stored,array($remove_id));
 		}
@@ -238,15 +238,15 @@ else
 			}
 	
 			if($selected_menu_ids_in!=""){
-			$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
+			$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
 			$selected_menu_ids_in=array_values($selected_menu_ids_in);
 			}
 			
 			if($selected_menu_ids_stored_imploded!=""){
-			$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
+			$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
 			//$selected_menu_ids_stored=array_values($selected_menu_ids_stored);
 			
-				//echo "In Übergabe: ";print_r($selected_menu_ids_stored);
+				//echo "In Ãœbergabe: ";print_r($selected_menu_ids_stored);
 			
 			
 				$selected_menu_ids_overlap=array_intersect($selected_menu_ids_in,$selected_menu_ids_stored);
@@ -254,15 +254,15 @@ else
 				$selected_menu_ids_remove=array_diff($selected_menu_ids_in,$selected_menu_ids_overlap);
 				//echo "was entfernt werden muss: ".implode("|",$selected_menu_ids_remove); echo "<br>";echo "<br>";echo "<br>";
 				$selected_menu_ids_remove_imploded=implode("|",$selected_menu_ids_remove);
-				echo "<script>remove_menus('$selected_menu_ids_remove_imploded','$element_id','remove_$target','$site_id')</script>";///hier wird die Ziel-Site_ID verwendet, weil ja ein Eintrag gelöscht werden soll.
+				echo "<script>remove_menus('$selected_menu_ids_remove_imploded','$element_id','remove_$target','$site_id')</script>";///hier wird die Ziel-Site_ID verwendet, weil ja ein Eintrag gelÃ¶scht werden soll.
 				
 				$selected_menu_ids_add=array_diff($selected_menu_ids_stored,$selected_menu_ids_overlap);
-				//echo "was hinzugefügt werden muss: ".implode("|",$selected_menu_ids_add); echo "<br>";echo "<br>";echo "<br>";
+				//echo "was hinzugefÃ¼gt werden muss: ".implode("|",$selected_menu_ids_add); echo "<br>";echo "<br>";echo "<br>";
 				$selected_menu_ids_add_imploded=implode("|",$selected_menu_ids_add);
 				echo "<script>add_menus('$selected_menu_ids_add_imploded','$element_id','add_$target','$used_site_id')</script>";///hier wird die Artikel-Quell-Site_ID verwendet, weil ja ein Eintrag von dort kopiert werden soll.
 				
 				$selected_menu_ids_in=$selected_menu_ids_overlap+$selected_menu_ids_add;
-				//echo "Das sind die ausgewählten Menus: "; print_r($selected_menu_ids_in);
+				//echo "Das sind die ausgewÃ¤hlten Menus: "; print_r($selected_menu_ids_in);
 		
 				?>
 				<script> 
@@ -278,11 +278,11 @@ else
 		elseif($task=="select_all"){
 			$task="";
 			if($selected_menu_ids_stored_imploded!=""){
-				$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
+				$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
 				//$selected_menu_ids_stored=array_values($selected_menu_ids_stored);
 				}else{$selected_menu_ids_stored=array();
 			}
-			$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
+			$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell Ã¼bergebene Variable wieder als array aufgebaut.
 			$selected_menu_ids_in=array_values($selected_menu_ids_in);
 	
 			$all_menu_ids_stored=implode(',',$selected_menu_ids_stored);
@@ -329,7 +329,7 @@ else
 
 	?>
 	<div style="padding:4px;border-style:solid;border-width:1px;border-color:#CCC;background-color:#F0F3FA">
-	<div style="float:left; padding-top:5px; font-weight:bold">Navigation in der Menühierarchie</div>
+	<div style="float:left; padding-top:5px; font-weight:bold">Navigation in der MenÃ¼hierarchie</div>
 	<div style="float:right">
 		<form method="post" name="suche2" target="_self" style="margin-bottom:-4px;">
 			<select name="incl_subseiten" title="Subseiten auch anzeigen?"onChange="document.forms['suche2'].submit()">
@@ -365,7 +365,7 @@ else
 	</div>
 	<div style="float:right">
 		<form method="post" name="suche3" target="_self" style="margin-bottom:-4px;">
-			<select name="number_last_created" title="Suchergebnis auf die jüngsten 10/20/30 Artikel einschränken"onChange="if(this.value == 'edit'){} else {document.forms['suche3'].submit()}">
+			<select name="number_last_created" title="Suchergebnis auf die jÃ¼ngsten 10/20/30 Artikel einschrÃ¤nken"onChange="if(this.value == 'edit'){} else {document.forms['suche3'].submit()}">
 				<option value='edit'>Die letzten n Artikeln</option>
 				<option <?php if($number_last_created==10){echo "selected";}?> value="10">Die letzten 10 Artikeln</option>
 				<option <?php if($number_last_created==20){echo "selected";}?> value="20">Die letzten 20 Artikeln</option>
@@ -446,7 +446,7 @@ else
 	//	echo "<br> Menus, die jetzt abgearbeitet werden: "; echo implode('|',$menu_pfad_ids);
 	//	echo "<br> Anzahl der Menus: "; echo count($menu_pfad_ids);
 	//	echo "<br> wo stehen wir: "; echo $i;
-	//	echo "<br> welche ist die nächste id: "; echo $menu_pfad_ids[$i];
+	//	echo "<br> welche ist die nÃ¤chste id: "; echo $menu_pfad_ids[$i];
 	$i=1;
 	do{
 		if($menu_pfad_ids[$i]!=""){?>
@@ -530,7 +530,7 @@ else
 		}
 		$i=$i+1;
 	} while ($menu_pfad_ids[$i]!="");
-	//echo "<br>hier kommen die neuen Anhänge dran";
+	//echo "<br>hier kommen die neuen AnhÃ¤nge dran";
 	
 	if($totalRows_avail_menu_query > 0){?>
 		<td width="200px">
@@ -606,7 +606,7 @@ else
 		
 		?>
 		<div style="padding:4px;border-style:solid;border-width:1px;border-color:#CCC;background-color:#F0F3FA">
-			<strong>Menüauswahl</strong>
+			<strong>MenÃ¼auswahl</strong>
 			<div class="trenner"></div>
 			<form name="form_show_menu_result" method="post" >
 				<table class="tablesorter-ice" id="menutable">
@@ -620,7 +620,7 @@ else
 						<th style="text-align:left">Start</th>
 						<th style="text-align:left">End</th>
 						<th style="text-align:center">Active</th>
-						<th style="text-align:center">Menü?</th>
+						<th style="text-align:center">MenÃ¼?</th>
 					</thead>
 					<tbody>
 						<?php 
@@ -638,12 +638,12 @@ else
 								if($non_shareable_r['Anz']>0 and $hide[$i]!="pos" and $hide[$i]!="pos2"){$hide[$i]="pos3";}
 							}
 							
-							///ENDE der for-Schleife wo alle gewählten durchgecheckt werden
+							///ENDE der for-Schleife wo alle gewÃ¤hlten durchgecheckt werden
 							if($hide[$i]=="pos" or $hide[$i]=="pos2" or $hide[$i]=="pos3"){$color="#999999";}else{$color="#000000";}
 							?>
 							<tr style="color:<?php echo $color;?>">
 								<td style="width:70px; text-align:center;"> <input type="checkbox" 
-									<?php if($hide[$i]=="pos"){echo "disabled checked title='Diese Seite ist bereits ausgewählt.'";} 
+									<?php if($hide[$i]=="pos"){echo "disabled checked title='Diese Seite ist bereits ausgewÃ¤hlt.'";} 
 									if($hide[$i]=="pos2"){echo "disabled checked title='Diese Seite wird an anderer Stelle des Magazins bereits verwendet.'";}
 									if($hide[$i]=="pos3"){echo "disabled checked title='Diese Seite verwendet ein un-shareable Element.'";} ?>
 									name="selected_menu_ids_out[]" value="<?php echo $show_menu_result[$i]['id'];?>" onClick="document.forms['form_show_menu_result'].submit()"/> 
@@ -759,7 +759,7 @@ else
 	if($totalRows_show_stored_details>0){?>
 		<div style="height:30px"></div>
 		<div style="padding:4px;border-style:solid;border-width:1px;border-color:#CCC;background-color:#F0F3FA">
-			<strong>Ausgewählte Menüpunkte</strong>
+			<strong>AusgewÃ¤hlte MenÃ¼punkte</strong>
 			<div class="trenner"></div>
 			<table>
 				<th style="text-align:center;">Remove</td>
@@ -771,7 +771,7 @@ else
 				<th style="text-align:left">Start</td>
 				<th style="text-align:left">End</td>
 				<th style="text-align:center">Active</td>
-				<th style="text-align:center">Menü?</td>
+				<th style="text-align:center">MenÃ¼?</td>
 			<?php 
 			for ($i=0;$i < $totalRows_show_stored_details;++$i){?>
 				<tr>
@@ -826,7 +826,7 @@ else
 			</table>
 			<div class="trenner"></div>
 			<?php }?>
-			<?php //"Ausgewählt: ".print_r($selected_menu_ids_stored)?>
+			<?php //"AusgewÃ¤hlt: ".print_r($selected_menu_ids_stored)?>
 			<form name="form_submitted_menu_ids" method="post" >
 				<input type="hidden" name="element_id" value="<?php echo $element_id;?>">
 				<input type="hidden" name="selected_menu_ids_in_imploded" value="<?php echo implode('|',$selected_menu_ids_in)?>">

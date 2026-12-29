@@ -12,7 +12,7 @@ if(test_right($_SESSION['user'],"edit_kampagnen")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 
 <div>
@@ -41,7 +41,7 @@ if(test_right($_SESSION['user'],"edit_kampagnen")!="true")
 		<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 		<!--Taste Ende--> 
@@ -70,18 +70,18 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 ?>
 <table border=0>
 	<tr>
-		<td width="250" align="right"><?php if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?></td>
+		<td width="250" align="right"><?php if($kampagne!="" and $kampagne!="unselected") {echo "VerfÃ¼gbare Kampagnen:";} else {echo "Zuerst Kampagne auswÃ¤hlen";}?></td>
 		<td align="left"><form method="post" name="form_kampagne">
 				<select style="width:400px;" name="kampagne" onChange="document.forms['form_kampagne'].submit()">
-					<option value="unselected">Kampagne auswählen</option>
+					<option value="unselected">Kampagne auswÃ¤hlen</option>
 					<?php if($Kampagnen_total_rows > 0)
 					{
 						while($row = mysql_fetch_assoc($Kampagnen_query))
 						{
 							if($row['id']==$kampagne)
-							{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
+							{echo "<option selected='selected' value=\"{$row['id']}\">{$row['description']}</option>";}
 							else
-							{echo "<option value=\"$row[id]\">$row[description]</option>";}
+							{echo "<option value=\"{$row['id']}\">{$row['description']}</option>";}
 						}
 					} 
 					else 
@@ -93,25 +93,25 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 	if($kampagne!="" and $kampagne!="unselected"){
 		$kampagne_select_query=mysql_query("select id,description,startdate,enddate from kampagnen where id='$kampagne'") or die (mysql_error());
 		$kampagnen_select=mysql_fetch_row($kampagne_select_query);
-		$kampagne_active=$kampagnen_select[1];/// das ist der Name der gewählten Kampagne!
+		$kampagne_active=$kampagnen_select[1];/// das ist der Name der gewÃ¤hlten Kampagne!
 	
 		$kampagnen_code_query=mysql_query("select id, description from kampagnen_code where kampagnen_id='$kampagne'") or die (mysql_error());
 		$kampagnen_code_total_rows = mysql_num_rows($kampagnen_code_query);
 
 		?>
 		<tr>
-			<td align="right"><?php if($kampagnen_code!="" and $kampagnen_code!="unselected") {echo "Verfügbare Kampagnen Codes:";} else {echo "Bitte Kampagnen Code auswählen:";}?></td>
+			<td align="right"><?php if($kampagnen_code!="" and $kampagnen_code!="unselected") {echo "VerfÃ¼gbare Kampagnen Codes:";} else {echo "Bitte Kampagnen Code auswÃ¤hlen:";}?></td>
 			<td align="left"><form method="post" name="form_kampagnen_code">
 					<select style="width:400px;" name="kampagnen_code" onChange="document.forms['form_kampagnen_code'].submit()">
-						<option value="unselected">Code auswählen</option>
+						<option value="unselected">Code auswÃ¤hlen</option>
 						<?php if($kampagnen_code_total_rows > 0)
 							{
 								while($row = mysql_fetch_assoc($kampagnen_code_query))
 								{
 									if($row['id']==$kampagnen_code)
-									{echo "<option selected='selected' value=\"$row[id]\">$row[description]</option>";}
+									{echo "<option selected='selected' value=\"{$row['id']}\">{$row['description']}</option>";}
 									else
-									{echo "<option value=\"$row[id]\">$row[description]</option>";}
+									{echo "<option value=\"{$row['id']}\">{$row['description']}</option>";}
 								}
 							} 
 							else 
@@ -126,24 +126,24 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 			if($kampagnen_code!="" and $kampagnen_code!="unselected"){
 				$kampagnen_code_query=mysql_query("select description from kampagnen_code where id='$kampagnen_code'") or die (mysql_error());
 				$kampagnen_code_select=mysql_fetch_row($kampagnen_code_query);
-				$kampagne_code_active=$kampagnen_code_select[0];/// das ist der Name des gewählten Codes!
+				$kampagne_code_active=$kampagnen_code_select[0];/// das ist der Name des gewÃ¤hlten Codes!
 			
 				$kampagnen_element_query=mysql_query("select kampagnen_element.id, kampagnen_element.element_id as element_id, element_layout.description from kampagnen_element, element_layout, element where kampagnen_element.kampagnen_code_id='$kampagnen_code' and element.id=kampagnen_element.element_id and element.element_layout_id=element_layout.id") or die (mysql_error());
 				$kampagnen_element_total_rows = mysql_num_rows($kampagnen_element_query);
 				?>
 			<tr>
-				<td align="right"><?php if($kampagnen_element!="" and $kampagnen_element!="unselected") {echo "Verfügbare Elemente:";} else {echo "Optional einschränken auf ein Element:";}?></td>
+				<td align="right"><?php if($kampagnen_element!="" and $kampagnen_element!="unselected") {echo "VerfÃ¼gbare Elemente:";} else {echo "Optional einschrÃ¤nken auf ein Element:";}?></td>
 				<td align="left"><form method="post" name="form_kampagnen_element">
 						<select style="width:400px;" name="kampagnen_element" onChange="document.forms['form_kampagnen_element'].submit()">
-							<option value="unselected">Element auswählen</option>
+							<option value="unselected">Element auswÃ¤hlen</option>
 							<?php if($kampagnen_element_total_rows > 0)
 								{
 									while($row = mysql_fetch_assoc($kampagnen_element_query))
 									{
 										if($row['element_id']==$kampagnen_element)
-										{echo "<option selected='selected' value=\"$row[element_id]\">$row[element_id] | $row[description]</option>";}
+										{echo "<option selected='selected' value=\"{$row['element_id']}\">{$row['element_id']} | {$row['description']}</option>";}
 										else
-										{echo "<option value=\"$row[element_id]\">$row[element_id] | $row[description]</option>";}
+										{echo "<option value=\"{$row['element_id']}\">{$row['element_id']} | {$row['description']}</option>";}
 									}
 								} 
 								else 
@@ -163,7 +163,7 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 				<td colspan="2"><?php /////////Ausgabe der gefundenen Kampagne / Elemente
 						$kampagnen_element_query=mysql_query("select element_layout.description from kampagnen_element, element_layout, element where kampagnen_element.element_id='$kampagnen_element' and element.id=kampagnen_element.element_id and element.element_layout_id=element_layout.id") or die (mysql_error());
 						$kampagnen_element_select=mysql_fetch_row($kampagnen_element_query);
-						$kampagnen_element_active=$kampagnen_element_select[0];/// das ist der Name des gewählten Codes!
+						$kampagnen_element_active=$kampagnen_element_select[0];/// das ist der Name des gewÃ¤hlten Codes!
 						
 						//echo "Dzt. ausgew. Kampagne: <b>".$kampagne_active."</b><br>";
 						//echo "Dzt. ausgew. Code: <b>".$kampagne_code_active."</b><br><br>";
@@ -199,7 +199,7 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 		if($Jahr==""){$Jahr=$heute_Jahr;}
 		if($Monat==""){$Monat=$heute_Monat;}
 		if($Tage==""){$Tage=date("t",strtotime($Jahr."-".$Monat."-01"));}
-		//Monate auffüllen
+		//Monate auffÃ¼llen
 		for($i=1;$i<13;++$i)
 		{
 			$Monatesname=date("M",strtotime($Jahr."-".$i."-01"));
@@ -265,8 +265,8 @@ $Kampagnen_total_rows = mysql_num_rows($Kampagnen_query);
 					<td style='border-width:1px 0px 1px 0px;border-style:solid;border-color:#ADAAAA; height:1px;'><b>Summe:</b></td>
 					<td colspan="4" align="right" style='border-width:1px 0px 1px 0px;border-style:solid;border-color:#ADAAAA; height:1px;'><?php echo "<b>".array_sum_key($statistik_result,"Anz")."</b>"?></td>
 				</tr>
-		<?php } //Ende if Kampagnen_Code wurde ausgewählt?>
-	<?php } //Ende if Kampagen wurde ausgewählt?>
+		<?php } //Ende if Kampagnen_Code wurde ausgewÃ¤hlt?>
+	<?php } //Ende if Kampagen wurde ausgewÃ¤hlt?>
 </table>
 
 

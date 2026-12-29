@@ -92,13 +92,13 @@ function rebuild_hierarchy_paths(){
 	//empty_caches();
 }
 ?>
-<?php ///die Funktion NewMenu legt einen neuen Menüpunkt, inkl. Google-URL. Es werden doppelte Google-URLs vermieden. Benötigt werden Menü-hierarchy, sort, parent_id, description,display (0/1), active (Y/N),startdatum, enddatum und seitentyp. Die Funktion ruft danach die Element-Anlage auf.
+<?php ///die Funktion NewMenu legt einen neuen MenÃ¼punkt, inkl. Google-URL. Es werden doppelte Google-URLs vermieden. BenÃ¶tigt werden MenÃ¼-hierarchy, sort, parent_id, description,display (0/1), active (Y/N),startdatum, enddatum und seitentyp. Die Funktion ruft danach die Element-Anlage auf.
 
 function newmenu($menu_ordering2,$parent_id,$titel2,$display,$active,$active_startdate,$active_enddate,$seitentyp,$search_type) {
 	global $site_id;
 	$titel3=GetSQLValueString($titel2,"text");
 	$datum_heute = date("Y-m-d H:i");
-	mysql_query("INSERT INTO menu (description,metatag_title,up_date,pagetype,search_type,master_site_id,master_user_id) VALUES ($titel3,$titel3,'$datum_heute','$seitentyp','$search_type','$site_id','$_SESSION[user_id]')")or die("xxx1".mysql_error());
+	mysql_query("INSERT INTO menu (description,metatag_title,up_date,pagetype,search_type,master_site_id,master_user_id) VALUES ($titel3,$titel3,'$datum_heute','$seitentyp','$search_type','$site_id','{$_SESSION['user_id']}')")or die("xxx1".mysql_error());
 	$menuid_q=mysql_query("select last_insert_id() as menuid");
 	$menuid_r=mysql_fetch_assoc($menuid_q);
 	$menuid=$menuid_r['menuid'];
@@ -213,7 +213,7 @@ function update_googleurl($menuid)//Funktion zum aktualisieren einer Googleurl +
 		$i=$i+1;
 	} while ($i<count($upd_siblings_arr['id']));}
 ?>
-<?php ///new_element erstellt ein neues element und auch die entsprechenden element_content einträge (text, image und code). Benötigt werden nur die menu_id, die element_layout_id, und die sort_order.
+<?php ///new_element erstellt ein neues element und auch die entsprechenden element_content eintrÃ¤ge (text, image und code). BenÃ¶tigt werden nur die menu_id, die element_layout_id, und die sort_order.
 function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NULL){
 	global $site_id;
 	$site_specific_q = mysql_query("SELECT site_specific FROM element_layout WHERE id='$f_element_layout_id'")or die("stop");
@@ -232,8 +232,8 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 		$result2 = mysql_query("SELECT * FROM element_layout WHERE id='$f_element_layout_id'")or die("stop");
 		while ($show2=mysql_fetch_object($result2))
 		{
-			//schleife für text
-			### wenn text=0 dann nichts tun, sonst schleife durchlaufen, dabei sort immer um +10 erhöhen und damit die pagetype_default_style_tag_text abfragen (sort und element_layout_id) und danach in die element_content_text eintragen
+			//schleife fÃ¼r text
+			### wenn text=0 dann nichts tun, sonst schleife durchlaufen, dabei sort immer um +10 erhÃ¶hen und damit die pagetype_default_style_tag_text abfragen (sort und element_layout_id) und danach in die element_content_text eintragen
 			if ($show2->nr_content_text!="0")
 			{$sortx=0;$count="";
 				for($count = 1; $count <= $show2->nr_content_text; $count++)
@@ -245,7 +245,7 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 					mysql_query("INSERT INTO element_content_text(element_id,editor,style_tag, sort) VALUES ('$show1->id','$editor','$default_style_tag','$sortx')")or die("xxx3");	
 				} // ende for
 			} // ende if text !=0
-			//schleife für code
+			//schleife fÃ¼r code
 			if ($show2->nr_content_code!="0")
 			{$sortx=0;$count="";
 				for($count = 1; $count <= $show2->nr_content_code; $count++)
@@ -257,7 +257,7 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 					mysql_query("INSERT INTO element_content_code(element_id,url,admin_url, sort) VALUES ('$show1->id','$urlxxx','$admin_urlxxx','$sortx')")or die("xxx4");	
 				} // ende for
 			} // ende if code !=0
-			//schleife für img
+			//schleife fÃ¼r img
 			if ($show2->nr_content_img!="0")
 			{$sortx=0;$count="";
 				for($count = 1; $count <= $show2->nr_content_img; $count++)
@@ -279,7 +279,7 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$auto_manual,$skipped,$duplicate)
 { ?>
 	<div id="config_box_<?php echo $elem_id;?>" style="position: relative; top: 0;	left: 0; width: 620px; background-color: #ffffff;">
-		<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+		<script language="JavaScript" type="text/javascript" charset="UTF-8">
 	
 		function update_setup(element_text_id, value)
 		{
@@ -296,12 +296,12 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			if(element_nr==1 && value==0){$("#img_pos_"+elem_id).hide();}//Bildsetting deaktivieren
 			if(element_nr==1 && value==1){$("#img_pos_"+elem_id).show();}//Bildsetting deaktivieren
 			
-			//img_pos_sel NICHT auf "unter Text" lassen wenn kein Bild angezeigt wird. ACHTUNG: wird nicht gespeichert, sondern hart gecoded! Das ist deshalb so, weil bei späterer Änderung wieder das alte Setting aktiv sein soll.
+			//img_pos_sel NICHT auf "unter Text" lassen wenn kein Bild angezeigt wird. ACHTUNG: wird nicht gespeichert, sondern hart gecoded! Das ist deshalb so, weil bei spÃ¤terer Ã„nderung wieder das alte Setting aktiv sein soll.
 			if(typeof option_selected=="undefined"){option_selected=new Array();}
 			if(typeof option_selected[elem_id]=="undefined"){option_selected[elem_id]=$("#img_pos_sel_"+elem_id).val();}
 			if(element_nr==1 && value==0 && option_selected[elem_id]==3){option_selected[elem_id]=2;update_setup(img_pos_elem_text_id, option_selected[elem_id]);}
 			
-			//Wenn "unter Text" ausgewählt ist, werden die truncate Elemente ausgeblendet
+			//Wenn "unter Text" ausgewÃ¤hlt ist, werden die truncate Elemente ausgeblendet
 			if(element_nr==3 && value==0){$("#truncate_"+elem_id).hide();}//Kurztext -> Truncating deaktivieren
 			if(element_nr==3 && value==1){$("#truncate_"+elem_id).show();}//Kurztext -> Truncating deaktivieren
 		}
@@ -392,7 +392,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			if(option_selected[elem_id]==3 || option_selected[elem_id]==6)
 			{
 				$('#elementsetup_'+elem_id+"_2").attr('checked',true).attr("disabled", false);//Bild soll gezeigt werden
-				$('#elementsetup_'+elem_id+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read wird nicht ermöglicht
+				$('#elementsetup_'+elem_id+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read wird nicht ermÃ¶glicht
 				$('#elementsetup_'+elem_id+"_4").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Kurztext auch nicht
 				$('#elementsetup_'+elem_id+"_5").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Parent auch nicht
 			}
@@ -418,7 +418,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		$menu_teaser_config_sort_methods_q=mysql_query("select * from menu_teaser_config_sort_methods order by sort");
 		$menu_teaser_config_layout_q=mysql_query("select * from menu_teaser_config_layout $query_addon order by sort");
 		
-		//Es muss noch die Möglichkeit geschaffen werden, das Format im Fall von gesharten Seiten mit Teaser-Element anzupassen...
+		//Es muss noch die MÃ¶glichkeit geschaffen werden, das Format im Fall von gesharten Seiten mit Teaser-Element anzupassen...
 		//select element_content_text.* from menu_hierarchy, element, element_content_text
 		//where menu_hierarchy.site_id=5
 		//and element_layout_id=51 
@@ -495,13 +495,13 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 						 <?php }?>
 					</select>
 					<div id="textwrap_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:75px;" >
-						<input id="textwrap_checkbox_<?php echo $elem_id;?>" type="checkbox" name="textwrap_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[16]=="true"){echo "checked";}?> title='Anclicken, wenn der Text um das Bild fließen soll.' onclick="update_setup('<?php echo $teaser_setup_id[16];?>',$('#textwrap_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Text umfließen</input>
+						<input id="textwrap_checkbox_<?php echo $elem_id;?>" type="checkbox" name="textwrap_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[16]=="true"){echo "checked";}?> title='Anclicken, wenn der Text um das Bild flieÃŸen soll.' onclick="update_setup('<?php echo $teaser_setup_id[16];?>',$('#textwrap_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Text umflieÃŸen</input>
 					</div>
 				</div>
 				<div id="elementsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
 					Elemente<br />
 					<?php 
-					$i=2;//das ist der Zähler f. d. 4 Elemente.
+					$i=2;//das ist der ZÃ¤hler f. d. 4 Elemente.
 					while($menu_teaser_config_elements_r=mysql_fetch_assoc($menu_teaser_config_elements_q))
 					{?>
 						<input id="elementsetup_<?php echo $elem_id."_".$i;?>" type="checkbox" name="elementsetup_<?php echo $elem_id?>" <?php if ($teaser_setup[$i]==1){echo "checked";}?> title='<?php echo $menu_teaser_config_elements_r['help'];?>' onclick="elementchange('<?php echo $teaser_setup_id[$i];?>','<?php echo $elem_id; ?>','<?php echo $i;?>','<?php echo $menu_teaser_config_elements_r['id'];?>','<?php echo $teaser_setup_id[6];?>')" /><label for="elementsetup_<?php echo $elem_id."_".$i;?>"><?php echo $menu_teaser_config_elements_r['description'];?></label>
@@ -641,7 +641,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					 <div style="height:38px; float:left;">
 						<?php if(test_right($_SESSION['user'],"call_menu_id_selector")=="true"){?>
 							  <input type="image" onclick="fenster=window.open('<?php echo $admin_menu_id_selector; ?>','popUpWindow','width=1200,height=900,left=400,top=50,scrollbars=yes,statusbar=no,personalbar=no,locationbar=no,menubar=no,location=no')" src="/site_12_1/css/button_next.png">
-						<?php } else{?><img border="0" src="/site_12_1/css/button_next_disabled.png" title="Sie haben nicht die erforderlichen Rechte um Menü-IDs auszuwählen."><?php }?>
+						<?php } else{?><img border="0" src="/site_12_1/css/button_next_disabled.png" title="Sie haben nicht die erforderlichen Rechte um MenÃ¼-IDs auszuwÃ¤hlen."><?php }?>
 					 </div><!--,status=no,scrollbars=yes,toolbar=no,location=no,menubar=no,titlebar=no-->
 				</div>
 				<div style="background-image:url(/site_12_1/css/Element_subcontent_links.png);width:4px;height:38px;float:right"></div>
@@ -670,14 +670,14 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		{?>
 			<div title="<?php echo "Folgende Artikel werden nicht angezeigt: "; echo implode(',',$skipped);?>">
 				<img src="/site_12_1/css/Attention_small.png" height="16px" style="margin-bottom:-2px;" />
-				<?php echo count($skipped)." Einträge werden nicht gezeigt, weil sie die nötigen Elemente (Texte, Bild) nicht aufweisen, oder weil die Seiten nicht aktiv sind.";?>
+				<?php echo count($skipped)." EintrÃ¤ge werden nicht gezeigt, weil sie die nÃ¶tigen Elemente (Texte, Bild) nicht aufweisen, oder weil die Seiten nicht aktiv sind.";?>
 			</div>
 			<div style='width:100%;height:1px;'class='trenner'></div>
 			<div style="clear:both"></div>
 		<?php }
 		if (count($duplicate)>0)
 		{?>
-			<div title="<?php echo "Folgende Artikel werden nicht angezeigt: "; echo implode(',',$duplicate);?>"><img src="/site_12_1/css/Attention_small.png" height="16px" style="margin-bottom:-2px;" /> <?php echo count($duplicate)." Einträge werden nicht gezeigt, weil sie von einem anderen Teaser schon gezeigt werden.";?></div>
+			<div title="<?php echo "Folgende Artikel werden nicht angezeigt: "; echo implode(',',$duplicate);?>"><img src="/site_12_1/css/Attention_small.png" height="16px" style="margin-bottom:-2px;" /> <?php echo count($duplicate)." EintrÃ¤ge werden nicht gezeigt, weil sie von einem anderen Teaser schon gezeigt werden.";?></div>
 			<div style='width:100%;height:1px;'class='trenner'></div>
 			<div style="clear:both"></div>
 		<?php }?>
@@ -694,10 +694,10 @@ function create_menu_teaser($teaser_menu_id,$elem_id){
 	$teaser_menu_teaser_q=mysql_query("select id from menu_teaser where menu_id='$teaser_menu_id' and element_id='$elem_id' and site_id=$site_id") or die ("2".mysql_error());
 	$teaser_menu_teaser_num_rows = mysql_num_rows($teaser_menu_teaser_q);
 
-	if($teaser_menu_teaser_num_rows==0) //hier wird gecheckt, ob schon ein Eintrag da ist. Wenn ja, bleibt er unverändert.
+	if($teaser_menu_teaser_num_rows==0) //hier wird gecheckt, ob schon ein Eintrag da ist. Wenn ja, bleibt er unverÃ¤ndert.
 	{ 
 		$default_prep_exists_query=mysql_query("select id from menu_teaser where menu_id='$teaser_menu_id' and element_id=0 and site_id=$site_id") or die ("2.1".mysql_error());
-		if(mysql_num_rows($default_prep_exists_query)==0) // wenn kein default Eintrag da ist, wird ein neuer Eintrag (nicht default, sondern spezifisch) angelegt und Werten befüllt. 
+		if(mysql_num_rows($default_prep_exists_query)==0) // wenn kein default Eintrag da ist, wird ein neuer Eintrag (nicht default, sondern spezifisch) angelegt und Werten befÃ¼llt. 
 		{
 			mysql_query("INSERT INTO menu_teaser(menu_id,element_id,site_id,editor,asset_h_offset,asset_v_offset,asset_h_offset_percent,asset_v_offset_percent) VALUES('$teaser_menu_id','$elem_id','$site_id','TXT','0','0','0','0')") or die(mysql_error());
 			$teaser_head_arr=teaser_text($teaser_menu_id,"Titel",0);$teaser_head=GetSQLValueString($teaser_head_arr['text'],"text");
@@ -717,7 +717,7 @@ function create_menu_teaser($teaser_menu_id,$elem_id){
 
 <script src="/Connections/tablesorter/js/jquery.tablesorter.min.js"></script>
 <script src="/Connections/tablesorter/js/jquery.tablesorter.widgets.min.js"></script>
-<script language="JavaScript" type="text/javascript" charset="ISO-8859-1">
+<script language="JavaScript" type="text/javascript" charset="UTF-8">
 
 //AJAX Funktion, die das backend aufruft. 
 function display_data(url,wait) 
@@ -764,30 +764,12 @@ function display_data(url,wait)
 }
 
 
-//Funktion zum Zeichenencodieren von Werten, damit sie in einer URL übergeben werden können.
+//Funktion zum Zeichenencodieren von Werten, damit sie in einer URL Ã¼bergeben werden kÃ¶nnen.
 function URLencode(str,script)
 {	
-	str = escape(str);
-	str = str.replace(/[*+\/@&€]/g,
-	function (s) {
-		switch (s) {
-			case "*": s = "%2A"; break;
-			case "+": s = "%2B"; break;
-			case "/": s = "%2F"; break;
-			case "@": s = "%40"; break;
-			case "&": s = "%26"; break;
-			case "€": s = "%80"; break;
-			}
-		return s;
-		}
-	);
-str=str.replace(/\%u201E/g,"%84");
-str=str.replace(/\%u201C/g,"%93");
-str=str.replace(/\%u2013/g,"%96");
-str=str.replace(/\%u2019/g,"´");
-str=str.replace(/\%u20AC/g,"%80");
-str=secure_code(str,script);
-return str;
+	str = encodeURIComponent(str);
+	str=secure_code(str,script);
+	return str;
 }
 
 
@@ -811,9 +793,12 @@ function secure_code(str,script)
 
 ///FUnktion zum Zeichendecodieren - quasi der reverse-Teil von URLencode
 function URLdecode(str) {
-str = str.replace(/\+/g, ' ');
-str = unescape(str);
-return str;
+str = String(str).replace(/\+/g, ' ');
+try {
+	return decodeURIComponent(str);
+} catch (e) {
+	return unescape(str);
+}
 }
 
 
@@ -907,7 +892,7 @@ display_data(url);
 
 
 
-//Funktion zum Löschen von Zeilen
+//Funktion zum LÃ¶schen von Zeilen
 function deleteRow(what,tabelle,recordid){
 //delete from screen
 var oRow = what.parentNode.parentNode;
@@ -1022,13 +1007,13 @@ function update_auto_update_flag(user,set){
 	if(set==1){
 		$("#autoupdate").css("top","0px");
 		document.getElementById(elem_id).onclick = new Function("update_auto_update_flag('"+user+"',0)");
-		document.getElementById(elem_id).title="Die Menühierarchie wird automatisch bei jeder Veränderung aufgebaut (langsamer).";
+		document.getElementById(elem_id).title="Die MenÃ¼hierarchie wird automatisch bei jeder VerÃ¤nderung aufgebaut (langsamer).";
 		user_config_autoupdate=1;
 	}
 	else if(set==0){
 		$("#autoupdate").css("top","-20px");
 		document.getElementById(elem_id).onclick = new Function("update_auto_update_flag('"+user+"',1)");
-		document.getElementById(elem_id).title="Die Menühierarchie muss manuell nach allen Veränderungen aufgebaut werden (schneller).";
+		document.getElementById(elem_id).title="Die MenÃ¼hierarchie muss manuell nach allen VerÃ¤nderungen aufgebaut werden (schneller).";
 		user_config_autoupdate=0;
 	}
 }

@@ -43,7 +43,7 @@ else
 			<input name="googleurlid" type="hidden" value="<?php echo $zeige['id'];?>">
 		</form>
 		<form name="deleteurl" method="post" target="_self">
-			<input type="submit" value="Löschen" name="submit">
+			<input type="submit" value="LÃ¶schen" name="submit">
 			<input name="delete" type="hidden" value="1">
 			<input name="googleurlid" type="hidden" value="<?php echo $zeige['id'];?>">
 		</form>

@@ -10,7 +10,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 <div>
 	<div style='width:100%;background-image:url(/site_12_1/css/Element_Tops_Schatten.png);height:34px;background-repeat:repeat-x;'>
@@ -31,7 +31,7 @@ if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=230"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -47,20 +47,20 @@ $Gewinnspiel_total_rows = mysql_num_rows($Gewinnspiel_query);
 ?>
 <table border=0>
 	<tr>
-		<td><?php if($kampagne!="" and $kampagne!="unselected") {echo "Verfügbare Kampagnen:";} else {echo "Zuerst Kampagne auswählen";}?> </td>
+		<td><?php if($kampagne!="" and $kampagne!="unselected") {echo "VerfÃ¼gbare Kampagnen:";} else {echo "Zuerst Kampagne auswÃ¤hlen";}?> </td>
 		<td></td>
 		<td>
 			<form method="post" name="form_gewinnspiel">
 				<select name="gewinnspiel" onChange="document.forms['form_gewinnspiel'].submit()">
-					<option value="unselected">Gewinnspiel auswählen</option>
+					<option value="unselected">Gewinnspiel auswÃ¤hlen</option>
 					<?php if($Gewinnspiel_total_rows > 0)
 					{
 						while($row = mysql_fetch_assoc($Gewinnspiel_query))
 						{
 							if($row['id']==$gewinnspiel)
-							{echo "<option selected='selected' value=\"$row[id]\">$row[titel] ($row[von] - $row[bis])</option>";}
+							{echo "<option selected='selected' value=\"{$row['id']}\">{$row['titel']} ({$row['von']} - {$row['bis']})</option>";}
 							else
-							{echo "<option value=\"$row[id]\">$row[titel] ($row[von] - $row[bis])</option>";}
+							{echo "<option value=\"{$row['id']}\">{$row['titel']} ({$row['von']} - {$row['bis']})</option>";}
 						}
 					} 
 					else 
@@ -113,10 +113,10 @@ if($gewinnspiel!="" and $gewinnspiel!="unselected")
 	if($start==0){$start=0;}
 	$end=$start+100;
 	
-	$gesamteinträge_query=mysql_query("select count(1) as anz from $table where gewinnspiel_id=$gewinnspiel $where_clause");
-	$gesamteinträge_result=mysql_fetch_assoc($gesamteinträge_query);
-	$gesamteinträge=$gesamteinträge_result['anz'];
-	$seitenzahl=ceil($gesamteinträge/100);
+	$gesamteintrÃ¤ge_query=mysql_query("select count(1) as anz from $table where gewinnspiel_id=$gewinnspiel $where_clause");
+	$gesamteintrÃ¤ge_result=mysql_fetch_assoc($gesamteintrÃ¤ge_query);
+	$gesamteintrÃ¤ge=$gesamteintrÃ¤ge_result['anz'];
+	$seitenzahl=ceil($gesamteintrÃ¤ge/100);
 	
 	$query=mysql_query("select $wanted_fields from $table where gewinnspiel_id=$gewinnspiel $where_clause order by id limit $start, $end");
 	$totalRows_value = mysql_num_rows($query);

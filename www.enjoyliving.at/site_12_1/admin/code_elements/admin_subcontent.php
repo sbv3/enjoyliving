@@ -117,7 +117,7 @@ if($zeigex_sub->admin_url==""){array_push($codes,$_SERVER['DOCUMENT_ROOT']."site
 
 $php_snippet_sub = mysql_query("select php_admin_snippet,php_snippet from element_layout where id='$element_layout_id_sub'")or die("subx8");
 while ($zeiges_sub=mysql_fetch_object($php_snippet_sub)){	
-if($zeiges_sub->php_admin_snippet!=""){include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges_sub->php_admin_snippet";} else {include $_SERVER['DOCUMENT_ROOT']."site_12_1/$zeiges_sub->php_snippet";} 
+$admin_include_rel = ($zeiges_sub->php_admin_snippet!="") ? $zeiges_sub->php_admin_snippet : $zeiges_sub->php_snippet; if ($admin_include_rel != "") { include $_SERVER['DOCUMENT_ROOT']."site_12_1/$admin_include_rel"; } 
 }}
 ?>
 
@@ -147,16 +147,16 @@ if(test_right($_SESSION['user'],"create_menu")=="true" and $menu_id_sub_row_coun
 						<input type="hidden" name="menu_id" value="<?php echo $menu_id;?>" />
 					</div>
 					<div style="float:left;height:38px; width:36px;">
-						<input type="image" src="/site_12_1/css/button_add.png" title="Eine Subcontent-Seite vom gleichen Typ hinzufügen">
+						<input type="image" src="/site_12_1/css/button_add.png" title="Eine Subcontent-Seite vom gleichen Typ hinzufÃ¼gen">
 					</div>
 				 </div>
 			</form>
 		</div>
 		<div style="height:38px; float:left;">
 	
-			<!--zurück zum Menu-->          
+			<!--zurÃ¼ck zum Menu-->          
 			<a href="papa/menu.php?men_id=<?php echo $menu_id_sub_return; ?>">
-			<img style="position:relative; top:2px;" src="/site_12_1/css/button_menu.png" border="0" title="Zurück zur Menüverwaltung des Subcontents"/>
+			<img style="position:relative; top:2px;" src="/site_12_1/css/button_menu.png" border="0" title="ZurÃ¼ck zur MenÃ¼verwaltung des Subcontents"/>
 			</a> 
 		
 			<!--Subceontent Elemente editieren-->

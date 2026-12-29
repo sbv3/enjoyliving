@@ -10,7 +10,7 @@ if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
 
 
@@ -40,14 +40,14 @@ if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="user_admin_group_assign.php">Workflow übersicht</a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="user_admin_group_assign.php">Workflow Ã¼bersicht</a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<?php echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="Zurück zur Menüverwaltung"></a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:34px; float:left; text-align:left; padding:3px"><a href="papa/menu.php?men_id=<?php echo $home_menu_id;?>"><img src="/site_12_1/css/button_menu.png" title="ZurÃ¼ck zur MenÃ¼verwaltung"></a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -70,18 +70,18 @@ $totalRows_groups_recordset = mysql_num_rows($groups);
 <table width="100%" border="0"><tr><td width="100%" align="LEFT" valign="TOP" bgcolor="#FFFFFF">
 <table border=0>
 <tr>
-    <td><?php if($usergroup and $usergroup!="unselected") {echo "Verfügbare Workflows:";} else {echo "Zuerst Usergruppe auswählen";}?> </td>
+    <td><?php if($usergroup and $usergroup!="unselected") {echo "VerfÃ¼gbare Workflows:";} else {echo "Zuerst Usergruppe auswÃ¤hlen";}?> </td>
     <td>
     </td>
     <td>
     <form method="post" name="form_usergroup">
 <select style="width:200px;" name="usergroup" onChange="document.forms['form_usergroup'].submit()">
-<option value="unselected">Usergruppe auswählen</option>
+<option value="unselected">Usergruppe auswÃ¤hlen</option>
 <?php if($totalRows_groups_recordset > 0)
 {while($row = mysql_fetch_assoc($groups))
-	{if($row[ID]==$usergroup)
-	{echo "<option selected='selected' value=\"$row[ID]\">$row[description]</option>";}
-	else {echo "<option value=\"$row[ID]\">$row[description]</option>";}}} 
+	{if($row['ID']==$usergroup)
+	{echo "<option selected='selected' value=\"{$row['ID']}\">{$row['description']}</option>";}
+	else {echo "<option value=\"{$row['ID']}\">{$row['description']}</option>";}}} 
 else {echo "<option>Kein Element vorhanden</option>";}?>
 </select> 
 </form>
@@ -106,7 +106,7 @@ $totalRows_groups_recordset_assign = mysql_num_rows($wfl_assign);
 	<select style="width:200px;" name="list1" multiple size=10 ondblclick="opt.transferRight()">
 		<?php if($totalRows_groups_recordset_avail > 0)
           {while($row = mysql_fetch_assoc($wfl_avail))
-     	echo "<option value=\"$row[title]\">$row[title]</option>";} 
+     	echo "<option value=\"{$row['title']}\">{$row['title']}</option>";} 
 		?>
 	</select>
 	</td>
@@ -121,7 +121,7 @@ $totalRows_groups_recordset_assign = mysql_num_rows($wfl_assign);
 	<select style="width:200px;" name="list2" multiple size=10 ondblclick="opt.transferLeft()">
 		<?php if($totalRows_groups_recordset_assign > 0)
           {while($row = mysql_fetch_assoc($wfl_assign))
-     	echo "<option value=\"$row[title]\">$row[title]</option>";} 
+     	echo "<option value=\"{$row['title']}\">{$row['title']}</option>";} 
 		?>
 	</select>
 	</td>

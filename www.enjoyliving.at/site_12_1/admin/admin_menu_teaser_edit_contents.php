@@ -1,4 +1,11 @@
 <?php
+if (!function_exists('enjoyliving_ensure_array')) {
+	function enjoyliving_ensure_array(&$value) {
+		if (!isset($value) || !is_array($value)) {
+			$value = array();
+		}
+	}
+}
 if($img_needed=="1")
 {
 	$imgrandom = rand(1000000000,9999999999);
@@ -18,11 +25,23 @@ if($img_needed=="1")
 						<div style="height:<?php echo $output_hoehe;?>px">
 						<?php /*?><a href='/geistseele-magazin/psyche/johanniskraut.html'><?php */?>
 								<?php $row_id=$slider_name;
+								$filename_val = is_array($filename) ? '' : $filename;
+								$path_val = is_array($path) ? '' : $path;
+								enjoyliving_ensure_array($imgs_type);
+								enjoyliving_ensure_array($assets_id);
+								enjoyliving_ensure_array($imgs_id);
+								enjoyliving_ensure_array($filename);
+								enjoyliving_ensure_array($path);
+								enjoyliving_ensure_array($imgs_category);
+								enjoyliving_ensure_array($imgs_class);
+								enjoyliving_ensure_array($imgs);
+								enjoyliving_ensure_array($imgs_scale_to_fit);
+								enjoyliving_ensure_array($imgs_table);
 								$imgs_type[$row_id]=$imgs_type2;
 								$assets_id[$row_id]=$menu_id_sub_teaser_asset_id2; 
 								$imgs_id[$row_id]=$imgs_id2; 
-								$filename[$row_id]=$filename;
-								$path[$row_id]=$path; 
+								$filename[$row_id]=$filename_val;
+								$path[$row_id]=$path_val; 
 								$imgs_category[$row_id]=$category;
 								$imgs_class[$row_id]=$class;
 								$imgs[$row_id]=$imgs_url;
@@ -90,11 +109,23 @@ if($img_needed=="1")
 						<div style="width:<?php echo $output_breite;?>px">
 							<?php /*?><a href='/geistseele-magazin/psyche/johanniskraut.html'><?php */?>
 								<?php $row_id=$slider_name;
+								$filename_val = is_array($filename) ? '' : $filename;
+								$path_val = is_array($path) ? '' : $path;
+								enjoyliving_ensure_array($imgs_type);
+								enjoyliving_ensure_array($assets_id);
+								enjoyliving_ensure_array($imgs_id);
+								enjoyliving_ensure_array($filename);
+								enjoyliving_ensure_array($path);
+								enjoyliving_ensure_array($imgs_category);
+								enjoyliving_ensure_array($imgs_class);
+								enjoyliving_ensure_array($imgs);
+								enjoyliving_ensure_array($imgs_scale_to_fit);
+								enjoyliving_ensure_array($imgs_table);
 								$imgs_type[$row_id]=$imgs_type2;
 								$assets_id[$row_id]=$menu_id_sub_teaser_asset_id2; 
 								$imgs_id[$row_id]=$imgs_id2; 
-								$filename[$row_id]=$filename;
-								$path[$row_id]=$path; 
+								$filename[$row_id]=$filename_val;
+								$path[$row_id]=$path_val; 
 								$imgs_category[$row_id]=$category;
 								$imgs_class[$row_id]=$class;
 								$imgs[$row_id]=$imgs_url;
@@ -157,11 +188,11 @@ unset ($asset_h_offset,$asset_v_offset);
 		<br>
 	<?php }?>
 	
-	<?php $field="teaser_head"; $table="menu_teaser"; $row_id="1"; $TXT_breite=$containerwidth-$clippingbox_breite-25; $rows="1"; $FCK_breite="700"; $texts[1]=$titel; $texts_style[1]='teaser_einleitung'; $texts_id[1]=$menu_id_sub_teaser_id; $editors[1]=$menu_id_sub_teaser_editor; include("$adminpath/site_12_1/admin/admin_editor.php")?>
+	<?php $field="teaser_head"; $table="menu_teaser"; $row_id="1"; $TXT_breite=$containerwidth-$clippingbox_breite-25; $rows="1"; $FCK_breite="700"; enjoyliving_ensure_array($texts); enjoyliving_ensure_array($texts_style); enjoyliving_ensure_array($texts_id); enjoyliving_ensure_array($editors); $texts[1]=$titel; $texts_style[1]='teaser_einleitung'; $texts_id[1]=$menu_id_sub_teaser_id; $editors[1]=$menu_id_sub_teaser_editor; include("$adminpath/site_12_1/admin/admin_editor.php")?>
 
 	<?php if($einleitung_needed==1){?>
 		<div style='height:8px;'>&nbsp;</div>
-		<?php $field="teaser_copy"; $table="menu_teaser"; $row_id="1"; $TXT_breite=$containerwidth*1; $rows="1"; $FCK_breite="700"; $texts[1]=$copy; $texts_style[1]='teasertext'; $texts_id[1]=$menu_id_sub_teaser_id; $editors[1]=$menu_id_sub_teaser_editor; include("$adminpath/site_12_1/admin/admin_editor.php")?>
+		<?php $field="teaser_copy"; $table="menu_teaser"; $row_id="1"; $TXT_breite=$containerwidth*1; $rows="1"; $FCK_breite="700"; enjoyliving_ensure_array($texts); enjoyliving_ensure_array($texts_style); enjoyliving_ensure_array($texts_id); enjoyliving_ensure_array($editors); $texts[1]=$copy; $texts_style[1]='teasertext'; $texts_id[1]=$menu_id_sub_teaser_id; $editors[1]=$menu_id_sub_teaser_editor; include("$adminpath/site_12_1/admin/admin_editor.php")?>
 	<?php }?>
 
 	<?php if($lesen_flag_needed==1){?>
