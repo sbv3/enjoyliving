@@ -40,7 +40,7 @@ if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="user_admin_group_assign.php">Workflow übersicht</a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="wf_overview.php">Workflow übersicht</a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -90,10 +90,12 @@ else {echo "<option>Kein Element vorhanden</option>";}?>
 <?php if($usergroup and $usergroup!="unselected") {
 
 ### zuerst beide Listen abfragen
-$wfl_avail=mysql_query("SELECT title FROM wfl_workflows_templates where ID not in (select wfl_workflows_templates_id from wfl_workflow_templates_x_user_groups where user_groups_id ='$usergroup')") or die (mysql_error());
+$usergroup_sql = (int) $usergroup;
+$site_sql = (int) $site_id;
+$wfl_avail=mysql_query("SELECT id, title FROM wfl_workflows_templates where site_id=$site_sql and id not in (select wfl_workflows_templates_id from wfl_workflow_templates_x_user_groups where user_groups_id ='$usergroup_sql')") or die (mysql_error());
 $totalRows_groups_recordset_avail = mysql_num_rows($wfl_avail);
 
-$wfl_assign=mysql_query("SELECT title FROM wfl_workflows_templates where ID in (select wfl_workflows_templates_id from wfl_workflow_templates_x_user_groups where user_groups_id ='$usergroup')") or die (mysql_error());
+$wfl_assign=mysql_query("SELECT id, title FROM wfl_workflows_templates where site_id=$site_sql and id in (select wfl_workflows_templates_id from wfl_workflow_templates_x_user_groups where user_groups_id ='$usergroup_sql')") or die (mysql_error());
 $totalRows_groups_recordset_assign = mysql_num_rows($wfl_assign);
 ?>
     </td>
@@ -106,7 +108,7 @@ $totalRows_groups_recordset_assign = mysql_num_rows($wfl_assign);
 	<select style="width:200px;" name="list1" multiple size=10 ondblclick="opt.transferRight()">
 		<?php if($totalRows_groups_recordset_avail > 0)
           {while($row = mysql_fetch_assoc($wfl_avail))
-     	echo "<option value=\"{$row['title']}\">{$row['title']}</option>";} 
+     	echo "<option value=\"{$row['id']}\">{$row['title']}</option>";} 
 		?>
 	</select>
 	</td>
@@ -121,7 +123,7 @@ $totalRows_groups_recordset_assign = mysql_num_rows($wfl_assign);
 	<select style="width:200px;" name="list2" multiple size=10 ondblclick="opt.transferLeft()">
 		<?php if($totalRows_groups_recordset_assign > 0)
           {while($row = mysql_fetch_assoc($wfl_assign))
-     	echo "<option value=\"{$row['title']}\">{$row['title']}</option>";} 
+     	echo "<option value=\"{$row['id']}\">{$row['title']}</option>";} 
 		?>
 	</select>
 	</td>

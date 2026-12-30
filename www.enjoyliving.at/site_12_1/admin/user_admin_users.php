@@ -78,7 +78,8 @@ $table="user_users";
 if($add==1)
 {
 $add=0;
-mysql_query("INSERT INTO $table (username, password) VALUES('new', 'new') ") or die(mysql_error());  
+$new_password_hash = password_hash('new', PASSWORD_DEFAULT);
+mysql_query("INSERT INTO $table (username, password) VALUES('new', '".mysql_real_escape_string($new_password_hash)."') ") or die(mysql_error());  
 }
 
     $query="select ID, username, password from $table";
@@ -97,8 +98,8 @@ mysql_query("INSERT INTO $table (username, password) VALUES('new', 'new') ") or 
            <td width="150px"><div id="username_<?php echo $row_Recordset1['ID']; ?>_div" onClick="editField(this,'<?php echo urlencode($row_Recordset1['username']); ?>')"><?php echo $row_Recordset1['username']; ?></div>
            <input name="username" type="text" class="hiddenField" id="username_<?php echo $row_Recordset1['ID']; ?>" onBlur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['ID']; ?>)" value="<?php echo $row_Recordset1['username']; ?>" /></td>
 
-           <td width="150px"><div id="password_<?php echo $row_Recordset1['ID']; ?>_div" onClick="editField(this,'<?php echo urlencode($row_Recordset1['password']); ?>')"><?php echo $row_Recordset1['password']; ?></div>
-           <input name="password" type="text" class="hiddenField" id="password_<?php echo $row_Recordset1['ID']; ?>" onBlur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['ID']; ?>)" value="<?php echo $row_Recordset1['password']; ?>" /></td>
+           <td width="150px"><div id="password_<?php echo $row_Recordset1['ID']; ?>_div" onClick="editField(this,'')">Passwort setzen</div>
+           <input name="password" type="password" class="hiddenField" id="password_<?php echo $row_Recordset1['ID']; ?>" onBlur="updateField(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['ID']; ?>)" value="" /></td>
 
 
 <td width="150px"><input name="delete" type="button" onClick="deleteRow(this,'<?php echo $table; ?>',<?php echo $row_Recordset1['ID']; ?>)" value="delete"/></td> 
