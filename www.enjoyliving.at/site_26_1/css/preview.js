@@ -100,11 +100,19 @@
 		}
 		var channels = document.querySelectorAll(".el-channel a");
 		var last = channels.length ? channels[channels.length - 1] : null;
+		var nav = document.querySelector(".el-nav");
 		if (!last) return;
 		var gap = 12;
 		var available = Math.floor(searchToggle.getBoundingClientRect().left - last.getBoundingClientRect().right - gap);
 		var width = Math.max(72, Math.min(168, available));
 		searchField.style.width = width + "px";
+		if (nav) {
+			var overflow = last.getBoundingClientRect().right - nav.getBoundingClientRect().right;
+			if (overflow > 0) {
+				width = Math.max(72, width - Math.ceil(overflow) - 4);
+				searchField.style.width = width + "px";
+			}
+		}
 	}
 	if (searchForm && searchToggle && searchField) {
 		searchToggle.addEventListener("click", function () {

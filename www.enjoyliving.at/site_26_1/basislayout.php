@@ -75,9 +75,9 @@ $home_href = el_preview_href('/home.html');
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261230x" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261231a" />
 <script src="/Connections/jquery-1.9.1.js"></script>
-<script src="/site_26_1/css/preview.js?v=20261230n" defer></script>
+<script src="/site_26_1/css/preview.js?v=20261230o" defer></script>
 <?php
 $location = mysql_query("select metatag_title, metatag_keywords, metatag_description from menu where id='$menu_id'") or die ("x2");
 while ($locationshow = mysql_fetch_object($location)) {
@@ -105,8 +105,7 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 		<div class="el-header-actions">
 			<form class="el-search" id="el-search" method="get" action="<?php echo htmlspecialchars($search_href, ENT_QUOTES, 'UTF-8'); ?>" role="search">
 				<input class="el-search-field" id="el-search-field" name="suchbegriff" type="search" maxlength="80" placeholder="Suchen" aria-label="Suchbegriff" />
-				<button type="button" class="el-search-toggle" id="el-search-toggle" aria-expanded="false" aria-controls="el-search-field">
-					<span class="el-search-label">Suche</span>
+				<button type="button" class="el-search-toggle" id="el-search-toggle" aria-expanded="false" aria-controls="el-search-field" aria-label="Suche">
 					<svg class="el-search-lens" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16.5 L21 21.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 				</button>
 			</form>
