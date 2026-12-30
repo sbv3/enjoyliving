@@ -1247,6 +1247,8 @@ a.teaser_einleitung,
 		white-space: normal;
 		color: #fff;
 	}
+	.el-channel.is-active a,
+	.el-channel a:hover { color: #8FA1B1; }
 	.el-channel a::after { display: none; }
 	.el-channel-list > .el-header-actions {
 		order: 0;
