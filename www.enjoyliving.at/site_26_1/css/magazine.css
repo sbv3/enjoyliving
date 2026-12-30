@@ -249,6 +249,10 @@ a:hover { color: var(--el-accent); }
 	padding: 0;
 }
 
+.el-trail {
+	gap: 0 8px;
+}
+
 .el-trail .el-breadcrumbs {
 	margin: 0;
 }
@@ -267,12 +271,6 @@ a:hover { color: var(--el-accent); }
 
 .el-breadcrumbs a { color: var(--el-muted); }
 .el-crumb-sep { margin: 0 6px; color: var(--el-muted); font-weight: 700; }
-
-.el-trail-sep {
-	margin: 0 8px;
-	color: var(--el-muted);
-	font-weight: 700;
-}
 
 .el-subnav,
 .menubar_submenu {

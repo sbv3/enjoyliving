@@ -82,7 +82,7 @@ if (!function_exists('el_preview_breadcrumbs')) {
 			if ($label === '' || $label === null) {
 				continue;
 			}
-			$html .= '<span class="el-crumb-sep">/</span>';
+			$html .= '<span class="el-crumb-sep">|</span>';
 			if ((int)$id === (int)$menu_id) {
 				$html .= '<span>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</span>';
 			} else {
