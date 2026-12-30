@@ -76,8 +76,8 @@
 		if (window.scrollY <= 0) headerRestTop = Math.max(1, header.getBoundingClientRect().top);
 		var top = header.getBoundingClientRect().top;
 		var progress = Math.max(0, Math.min(1, 1 - (top / headerRestTop)));
-		var topRadius = Math.round(18 * (1 - progress) * 10) / 10;
-		header.style.borderRadius = topRadius + "px " + topRadius + "px 18px 18px";
+		var topRadius = Math.round(14 * (1 - progress) * 10) / 10;
+		header.style.borderRadius = topRadius + "px " + topRadius + "px 14px 14px";
 	}
 	updateHeaderRadius();
 	window.addEventListener("scroll", updateHeaderRadius, { passive: true });

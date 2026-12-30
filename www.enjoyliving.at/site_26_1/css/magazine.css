@@ -59,7 +59,7 @@ a:hover { color: var(--el-accent-text); }
 	padding: 10px clamp(16px, 2.2vw, 36px);
 	background: var(--el-header);
 	border: 0;
-	border-radius: 18px;
+	border-radius: 14px;
 	box-shadow: 0 8px 20px rgba(35, 49, 74, 0.18);
 	color: #fff;
 }
@@ -1114,14 +1114,8 @@ a:hover { color: var(--el-accent-text); }
 		position: relative;
 		z-index: 40;
 		min-height: 100vh;
-		padding-right: 0;
 		transform: translateX(calc(-1 * var(--el-drawer)));
 		box-shadow: 14px 0 28px rgba(35, 49, 74, 0.28);
-	}
-	body.el-menu-open .el-header {
-		margin-right: 0;
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
 	}
 	.el-header {
 		display: flex;
