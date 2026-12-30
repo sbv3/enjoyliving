@@ -1,4 +1,5 @@
 <?php
+ require_once __DIR__ . '/includes/preview_helpers.php';
  ///Abfrage der einzelnen Elemente des Content mit der Men� (Schleife)
  $counter = 0;
  
@@ -65,13 +66,13 @@
 		{ 
 			if($counter==0){echo "<div id='outsidebox_$elem_id' class='content_v1'>";$counter=1;}
 			?>
-			<div class="content_v1_elements"><?php include $snippet_path; ?></div>
+			<div class="content_v1_elements"><?php ob_start(); include $snippet_path; echo el_preview_to_utf8(ob_get_clean()); ?></div>
 		<?php }
 		elseif(strchr($zeiges->type,"break padding"))
 		{
 			if($counter>0){echo "</div>";}
 			$counter=0;?>
-			<div class="content_v1_elements_break_padding"><?php include $snippet_path; ?></div>
+			<div class="content_v1_elements_break_padding"><?php ob_start(); include $snippet_path; echo el_preview_to_utf8(ob_get_clean()); ?></div>
 		<?php }
 	}
 }

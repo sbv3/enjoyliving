@@ -54,4 +54,12 @@
 			br.style.display = "none";
 		});
 	});
+
+	document.querySelectorAll(".el-main .titel").forEach(function (title) {
+		var block = title.closest(".content_v1") || title.parentElement;
+		if (!block) return;
+		block.querySelectorAll("h1").forEach(function (heading) {
+			heading.hidden = true;
+		});
+	});
 })();

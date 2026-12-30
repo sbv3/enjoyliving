@@ -48,3 +48,27 @@ if (!function_exists('el_preview_breadcrumbs')) {
 		return $html;
 	}
 }
+
+if (!function_exists('el_preview_to_utf8')) {
+	function el_preview_to_utf8($html) {
+		if (!is_string($html) || $html === '') {
+			return $html;
+		}
+		if (function_exists('mb_check_encoding') && mb_check_encoding($html, 'UTF-8')) {
+			return $html;
+		}
+		if (@preg_match('//u', $html)) {
+			return $html;
+		}
+		if (function_exists('mb_convert_encoding')) {
+			return mb_convert_encoding($html, 'UTF-8', 'ISO-8859-1');
+		}
+		if (function_exists('iconv')) {
+			$converted = @iconv('ISO-8859-1', 'UTF-8//TRANSLIT', $html);
+			if ($converted !== false) {
+				return $converted;
+			}
+		}
+		return $html;
+	}
+}
