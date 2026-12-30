@@ -9,6 +9,8 @@ RewriteEngine On
 RewriteRule ^site_26_1/ - [L]
 RewriteRule ^vorschau/?$ /site_26_1/basislayout.php?googleurl=/home.html [L,QSA]
 RewriteRule ^vorschau/(.*)$ /site_26_1/basislayout.php?googleurl=/$1 [L,QSA]
+RewriteRule ^vorschau2/?$ /site_26_1/vorschau2.php?googleurl=/shop.html [L,QSA]
+RewriteRule ^vorschau2/(.*)$ /site_26_1/vorschau2.php?googleurl=/$1 [L,QSA]
 
 
 # ---------------------------------
