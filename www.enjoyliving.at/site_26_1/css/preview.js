@@ -52,20 +52,42 @@
 	var searchForm = document.getElementById("el-search");
 	var searchToggle = document.getElementById("el-search-toggle");
 	var searchField = document.getElementById("el-search-field");
+	var header = document.querySelector(".el-header");
+	function setSearchOpen(open) {
+		searchForm.classList.toggle("is-open", open);
+		searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+		if (header) header.classList.toggle("is-search-open", open);
+		if (!open) searchField.style.width = "";
+		if (open) {
+			fitSearchField();
+			searchField.focus();
+		}
+	}
+	function fitSearchField() {
+		if (!searchForm.classList.contains("is-open")) return;
+		if (window.innerWidth < 1220) {
+			searchField.style.width = "";
+			return;
+		}
+		var channels = document.querySelectorAll(".el-channel a");
+		var last = channels.length ? channels[channels.length - 1] : null;
+		if (!last) return;
+		var gap = 12;
+		var available = Math.floor(searchToggle.getBoundingClientRect().left - last.getBoundingClientRect().right - gap);
+		var width = Math.max(72, Math.min(168, available));
+		searchField.style.width = width + "px";
+	}
 	if (searchForm && searchToggle && searchField) {
 		searchToggle.addEventListener("click", function () {
-			var open = searchForm.classList.toggle("is-open");
-			searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
-			if (open) searchField.focus();
+			setSearchOpen(!searchForm.classList.contains("is-open"));
 		});
 		searchForm.addEventListener("submit", function (event) {
 			if (!searchForm.classList.contains("is-open") || !searchField.value.trim()) {
 				event.preventDefault();
-				searchForm.classList.add("is-open");
-				searchToggle.setAttribute("aria-expanded", "true");
-				searchField.focus();
+				setSearchOpen(true);
 			}
 		});
+		window.addEventListener("resize", fitSearchField);
 	}
 
 	var shareBtn = document.getElementById("el-share-btn");
