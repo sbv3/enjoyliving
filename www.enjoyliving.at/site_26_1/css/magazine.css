@@ -240,11 +240,11 @@ a:hover { color: var(--el-accent); }
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	gap: 2px 0;
+	gap: 0;
 	margin: 8px 6px 10px;
 	color: var(--el-muted);
 	font-size: 14px;
-	line-height: 1.35;
+	line-height: 1.15;
 	height: auto;
 	padding: 0;
 }
@@ -291,7 +291,7 @@ a:hover { color: var(--el-accent); }
 .el-subnav a,
 .submenu {
 	font-size: 14px;
-	line-height: 1.25;
+	line-height: 1.15;
 	color: var(--el-muted);
 }
 
@@ -1180,7 +1180,7 @@ a:hover { color: var(--el-accent); }
 		margin: 8px 4px 8px;
 		padding: 0;
 		border-radius: 0;
-		line-height: 1.2;
+		line-height: 1.15;
 	}
 	.el-subnav,
 	.menubar_submenu { margin-left: 0; }
@@ -1193,16 +1193,16 @@ a:hover { color: var(--el-accent); }
 	.submenu {
 		display: inline-flex;
 		align-items: center;
-		min-height: 32px;
-		line-height: 1.2;
-		padding: 2px 0;
+		min-height: 24px;
+		line-height: 1.15;
+		padding: 0;
 	}
 	.el-subnav-item,
 	.el-subnav-sep {
 		display: inline-flex;
 		align-items: center;
-		min-height: 32px;
-		line-height: 1.2;
+		min-height: 24px;
+		line-height: 1.15;
 	}
 	.el-breadcrumbs a,
 	.el-breadcrumbs span {
