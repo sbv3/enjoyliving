@@ -29,6 +29,8 @@ function _mysql_connect_impl($hostname, $username, $password) {
     }
     // menu/sites are utf8; article text is latin1. utf8mb4 converts both to UTF-8.
     @mysqli_set_charset($conn, 'utf8mb4');
+    // CMS text columns use utf8_unicode_ci. The utf8mb4 default general_ci cannot compare with them.
+    @mysqli_query($conn, "SET collation_connection = 'utf8mb4_unicode_ci'");
     // CMS date fields use 0000-00-00 for "unset". Keep the rest of sql_mode.
     $mode_sql = @mysqli_query($conn, 'SELECT @@SESSION.sql_mode');
     if ($mode_sql) {

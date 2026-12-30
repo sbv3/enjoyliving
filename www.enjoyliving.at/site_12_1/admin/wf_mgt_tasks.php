@@ -47,7 +47,7 @@ if(test_right($_SESSION['user'],"enter_workflow_admin")!="true")
 	<!--Taste-->
 		<div style="background-image:url(/site_12_1/css/Element_Tops_Schatten.png);background-repeat:repeat-x;height:34px;width:34px;float:left"></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_links.png);width:4px;height:34px;float:left"></div>
-		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="user_admin_group_assign.php">Workflow übersicht</a></div>
+		<div style="background-image:url(/site_12_1/css/Element_Tops_taste_Mitte.png);background-repeat:repeat-x;height:18px; min-width:200px; float:left; text-align:left; padding:8px"><a href="wf_overview.php">Workflow übersicht</a></div>
 		<div style="background-image:url(/site_12_1/css/Element_Tops_rechts.png);width:4px;height:34px;float:left"></div>
 		<div style="clear:right"></div>
 	<!--Taste Ende-->
@@ -241,6 +241,10 @@ $table="wfl_tasks_templates";
 if($add==1)
 {
 $add=0;
+$wfl_add = (int) $wfl;
+if ($wfl_add > 0) {
+	mysql_query("insert into wfl_tasks_templates (wfl_id, title, description, user_group_id, due_date_distance, task_type, decision_a_task, decision_b_task, is_menu_id, money_value, next_task_id, comment_type) values ($wfl_add, 'neuer Schritt', '', 0, 7, 'Aktion', 0, 0, 0, 0, 0, 0)") or die(mysql_error());
+}
 }
 
     $query="select * from $table where wfl_id=$wfl order by id";

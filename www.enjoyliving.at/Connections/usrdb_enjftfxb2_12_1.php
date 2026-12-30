@@ -13,6 +13,8 @@ if (session_status() === PHP_SESSION_NONE) {
 if (!function_exists('get_magic_quotes_gpc')) { function get_magic_quotes_gpc() { return false; } }
 ini_set('default_charset', 'UTF-8');
 require_once(__DIR__ . '/mysql_shim.php');
+require_once(__DIR__ . '/browser_id.php');
+enjoyliving_ensure_browser_id();
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -1233,10 +1235,29 @@ return $theValue;
 ?>
 <?php
 function test_login($user,$password,$site_id){
-//	echo "select id from user_sites_x_groups where groups_id in (select groups_ID from user_users_x_groups where users_id=(select id from user_users where username='$user' and password='$password')) and sites_ID='$site_id'";
-	$users_pwd_query=mysql_query("select id from user_sites_x_groups where groups_id in (select groups_ID from user_users_x_groups where users_id=(select id from user_users where username='$user' and password='$password')) and sites_ID='$site_id'") or die (mysql_error());
-	if(mysql_num_rows($users_pwd_query)>0)
+	$user_sql = GetSQLValueString($user, "text");
+	$site_sql = GetSQLValueString($site_id, "int");
+	$user_row_q = mysql_query("select ID, password from user_users where username=$user_sql limit 1");
+	$user_row = ($user_row_q && mysql_num_rows($user_row_q) > 0) ? mysql_fetch_assoc($user_row_q) : null;
+	$password_ok = false;
+	if ($user_row) {
+		$stored = $user_row['password'];
+		if (strpos($stored, '$2y$') === 0 || strpos($stored, '$argon2') === 0) {
+			$password_ok = password_verify($password, $stored);
+		} else {
+			$password_ok = strlen((string) $stored) === strlen((string) $password) && hash_equals((string) $stored, (string) $password);
+		}
+	}
+	$users_pwd_query = false;
+	if ($password_ok) {
+		$users_pwd_query=mysql_query("select id from user_sites_x_groups where groups_id in (select groups_ID from user_users_x_groups where users_id=(select ID from user_users where username=$user_sql)) and sites_ID=$site_sql") or die (mysql_error());
+	}
+	if($users_pwd_query && mysql_num_rows($users_pwd_query)>0)
 	{	$result = "true";
+		if (strpos($user_row['password'], '$2y$') !== 0 && strpos($user_row['password'], '$argon2') !== 0) {
+			$new_hash = GetSQLValueString(password_hash($password, PASSWORD_DEFAULT), "text");
+			mysql_query("update user_users set password=$new_hash where ID=" . (int) $user_row['ID'] . " limit 1");
+		}
 		$_SESSION['user'] = $user;
 /*		$_SESSION['password'] = $password;*/
 		$_SESSION['site_id'] = $site_id;

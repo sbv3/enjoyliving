@@ -1,3 +1,2 @@
 <?php
-echo "abrechnung";
-?>
+echo 'Noch keine Abrechnung.';
