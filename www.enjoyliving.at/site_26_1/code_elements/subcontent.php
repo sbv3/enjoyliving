@@ -6,8 +6,8 @@ $scope="subcontent";
 <?php
 ###prepare for subpages
 #$url = $_SERVER['PHP_SELF'];
-$url=find_googleurl($active_menu_id)."/";
-$subpage = $_GET["subpage"];
+$url=el_preview_href(find_googleurl($active_menu_id))."/";
+$subpage = isset($_GET["subpage"]) ? $_GET["subpage"] : "";
 
 ###get list of menu_ids of all subpages
 $menu_ids_sub=menu_select($active_menu_id,"down",1,0,0,0);

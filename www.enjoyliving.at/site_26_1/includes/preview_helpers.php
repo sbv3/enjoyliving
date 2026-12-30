@@ -20,6 +20,41 @@ if (!function_exists('el_preview_href')) {
 	}
 }
 
+if (!function_exists('el_preview_split_subpage')) {
+	function el_preview_split_subpage($googleurl) {
+		$result = array('googleurl' => $googleurl, 'subpage' => '', 'getcode' => '');
+		if (!is_string($googleurl) || $googleurl === '') {
+			return $result;
+		}
+		if (preg_match('#^(.+\.html)/([0-9]+)(?:,([0-9]+))?/?$#', $googleurl, $match)) {
+			$result['googleurl'] = $match[1];
+			$result['subpage'] = $match[2];
+			if (isset($match[3])) {
+				$result['getcode'] = $match[3];
+			}
+		}
+		return $result;
+	}
+}
+
+if (!function_exists('el_preview_child_links')) {
+	function el_preview_child_links($menu_id) {
+		$children = menu_select($menu_id, 'down', '1', '1', '1', '1');
+		if (!is_array($children) || !isset($children['id']) || count($children['id']) === 0) {
+			return '';
+		}
+		$html = '';
+		$count = count($children['id']);
+		for ($i = 0; $i < $count; $i++) {
+			if (!isset($children['googleurl'][$i], $children['description'][$i])) {
+				continue;
+			}
+			$html .= '<a class="submenu" href="' . htmlspecialchars(el_preview_href($children['googleurl'][$i]), ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($children['description'][$i], ENT_QUOTES, 'UTF-8') . '</a>';
+		}
+		return $html;
+	}
+}
+
 if (!function_exists('el_preview_breadcrumbs')) {
 	function el_preview_breadcrumbs($menu_id, $home_menu_id) {
 		$ids = array();

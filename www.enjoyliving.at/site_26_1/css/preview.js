@@ -44,9 +44,60 @@
 
 	document.querySelectorAll(".el-preview form").forEach(function (form) {
 		form.addEventListener("submit", function (event) {
+			if (form.id === "el-search" && form.getAttribute("method") === "get") return;
 			event.preventDefault();
 		});
 	});
+
+	var searchForm = document.getElementById("el-search");
+	var searchToggle = document.getElementById("el-search-toggle");
+	var searchField = document.getElementById("el-search-field");
+	if (searchForm && searchToggle && searchField) {
+		searchToggle.addEventListener("click", function () {
+			var open = searchForm.classList.toggle("is-open");
+			searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+			if (open) searchField.focus();
+		});
+		searchForm.addEventListener("submit", function (event) {
+			if (!searchForm.classList.contains("is-open") || !searchField.value.trim()) {
+				event.preventDefault();
+				searchForm.classList.add("is-open");
+				searchToggle.setAttribute("aria-expanded", "true");
+				searchField.focus();
+			}
+		});
+	}
+
+	var shareBtn = document.getElementById("el-share-btn");
+	var shareStatus = document.getElementById("el-share-status");
+	if (shareBtn) {
+		shareBtn.addEventListener("click", function () {
+			var shareUrl = window.location.href;
+			var shareData = { title: document.title, url: shareUrl };
+			function fallbackShare() {
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(shareUrl).then(function () {
+						if (shareStatus) {
+							shareStatus.hidden = false;
+							setTimeout(function () { shareStatus.hidden = true; }, 1800);
+						}
+					}).catch(function () {
+						window.prompt("Link zum Teilen", shareUrl);
+					});
+					return;
+				}
+				window.prompt("Link zum Teilen", shareUrl);
+			}
+			if (navigator.share) {
+				navigator.share(shareData).catch(function (error) {
+					if (error && error.name === "AbortError") return;
+					fallbackShare();
+				});
+				return;
+			}
+			fallbackShare();
+		});
+	}
 
 	document.querySelectorAll(".el-main .content_v1_elements").forEach(function (block) {
 		if (!block.querySelector('img[src*="footer_img"]')) return;
