@@ -894,7 +894,17 @@ a.teaser_einleitung,
 	color: #23314A;
 }
 
-.el-main #form_tool,
+.el-main #form_tool {
+	display: block;
+	width: 100% !important;
+	max-width: 100%;
+	box-sizing: border-box;
+	background: var(--el-card) !important;
+	border: 1px solid var(--el-line);
+	border-radius: 6px;
+	padding: 16px;
+}
+
 .el-main table.bordertabletotal,
 .el-main table[bgcolor] {
 	width: 100% !important;
@@ -904,6 +914,18 @@ a.teaser_einleitung,
 	border-radius: 6px;
 	border-collapse: separate;
 	border-spacing: 0;
+}
+
+.el-main #form_tool table,
+.el-main #form_tool table.bordertabletotal,
+.el-main #form_tool table[bgcolor],
+.el-main table.bordertabletotal:has(#form_tool),
+.el-main table.bordertabletotal table {
+	width: 100% !important;
+	max-width: 100%;
+	background: transparent !important;
+	border: 0;
+	border-radius: 0;
 }
 
 .el-main table[bgcolor] td,
@@ -1592,18 +1614,135 @@ a.teaser_einleitung,
 }
 
 .el-main form#form1,
-.el-main form[name="form1"] {
+.el-main form.el-search-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 10px;
+	width: 100%;
+	margin: 0 0 16px;
+}
+
+.el-main form#form1 input[name="suchbegriff"],
+.el-main form.el-search-form input[name="suchbegriff"] {
+	flex: 1 1 180px;
+	width: auto !important;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	height: auto !important;
+	padding: 10px 12px !important;
+	border: 1px solid var(--el-line) !important;
+	border-radius: 5px;
+	background: var(--el-paper);
+	font-family: var(--el-sans) !important;
+	font-size: 16px !important;
+	color: var(--el-ink);
+}
+
+.el-main form#form1 input[type="submit"],
+.el-main form.el-search-form input[type="submit"] {
+	flex: 0 0 auto;
+	margin-top: 0;
+	min-height: 44px;
+	height: auto !important;
+}
+
+.el-search-count {
+	margin: 0 0 12px;
+	color: var(--el-ink);
+	font-size: 16px;
+}
+
+.el-search-pager {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: space-between;
 	gap: 10px;
-	width: 100%;
+	margin: 0 0 16px;
+	padding: 10px 12px;
+	background: var(--el-card);
+	border: 1px solid var(--el-line);
+	border-radius: 6px;
 }
 
-.el-main input[name="suchbegriff"] {
-	flex: 1 1 180px;
-	width: 100%;
-	max-width: 100%;
+.el-search-pager-label {
+	color: var(--el-ink);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.el-search-pager-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.el-search-pager form {
+	display: block;
+	width: auto;
+	margin: 0;
+}
+
+.el-search-pager input[type="submit"] {
+	margin-top: 0;
+	min-height: 40px;
+	padding: 8px 14px;
+}
+
+.el-search-hit {
+	display: grid;
+	grid-template-columns: 88px minmax(0, 1fr);
+	gap: 12px 14px;
+	align-items: start;
+	padding: 14px 0;
+	border-top: 1px solid var(--el-line);
+}
+
+.el-search-hit-image {
+	display: block;
+	width: 88px;
+	height: 88px;
+	overflow: hidden;
+	border-radius: 5px;
+	background: #f3d6d8;
+}
+
+.el-search-hit-image img {
+	display: block;
+	width: 88px !important;
+	height: 88px !important;
+	max-width: none !important;
+	object-fit: cover;
+}
+
+.el-search-hit-body {
+	min-width: 0;
+}
+
+.el-search-hit-body .teaser_einleitung,
+.el-search-hit-body .teasertext {
+	overflow: visible;
+	white-space: normal;
+}
+
+.el-search-hit-type {
+	display: inline-block;
+	margin-top: 6px;
+	color: var(--el-quiet);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.el-main div[style*="background-color:#E5F1FD"],
+.el-main div[style*="background-color:#e5f1fd"] {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: auto !important;
+	background: transparent !important;
 }
 
 .el-main div[style*="width:610px"] {
@@ -1669,7 +1808,7 @@ a.teaser_einleitung,
 	.el-main form[name="orderform"] tr,
 	.el-main form[name="orderform"] td {
 		height: auto !important;
-		padding: 4px 0;
+		padding: 6px 0;
 	}
 	.el-main form[name="orderform"] select,
 	.el-main form[name="orderform"] input.form-normal {
