@@ -62,14 +62,22 @@ $home_href = el_preview_href('/home.html');
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+(function () {
+	var ua = navigator.userAgent || "";
+	if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+		document.documentElement.classList.add("el-ios");
+	}
+})();
+</script>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="alternate" type="application/rss+xml" title="EnjoyLiving" href="<?php echo htmlspecialchars((isset($href_root) ? $href_root : '') . '/xml/rss.xml', ENT_QUOTES, 'UTF-8'); ?>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261230t" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261230x" />
 <script src="/Connections/jquery-1.9.1.js"></script>
-<script src="/site_26_1/css/preview.js?v=20261230l" defer></script>
+<script src="/site_26_1/css/preview.js?v=20261230n" defer></script>
 <?php
 $location = mysql_query("select metatag_title, metatag_keywords, metatag_description from menu where id='$menu_id'") or die ("x2");
 while ($locationshow = mysql_fetch_object($location)) {

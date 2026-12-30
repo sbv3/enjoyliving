@@ -1,11 +1,28 @@
 (function () {
 	var toggle = document.getElementById("el-menu-toggle");
 	var nav = document.getElementById("menu");
+	var channelList = document.getElementById("el-channel-list");
+	function setMenuOpen(open) {
+		if (!toggle || !nav) return;
+		nav.classList.toggle("is-open", open);
+		document.body.classList.toggle("el-menu-open", open);
+		toggle.setAttribute("aria-expanded", open ? "true" : "false");
+	}
+	function placeMenu() {
+		if (!nav || !channelList) return;
+		if (window.innerWidth < 1220) {
+			if (channelList.parentNode !== document.body) document.body.appendChild(channelList);
+		} else {
+			if (channelList.parentNode !== nav) nav.appendChild(channelList);
+			setMenuOpen(false);
+		}
+	}
 	if (toggle && nav) {
+		placeMenu();
 		toggle.addEventListener("click", function () {
-			var open = nav.classList.toggle("is-open");
-			toggle.setAttribute("aria-expanded", open ? "true" : "false");
+			setMenuOpen(!nav.classList.contains("is-open"));
 		});
+		window.addEventListener("resize", placeMenu);
 	}
 
 	function previewHref(href) {

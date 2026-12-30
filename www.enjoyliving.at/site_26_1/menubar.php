@@ -33,7 +33,13 @@ for ($i = 0; $i < count($menubar['id']); $i++) {
 }
 ?>
 <nav class="el-nav" id="menu" aria-label="Kanäle">
-	<button type="button" class="el-menu-toggle" id="el-menu-toggle" aria-controls="el-channel-list" aria-expanded="false">Menü</button>
+	<button type="button" class="el-menu-toggle" id="el-menu-toggle" aria-controls="el-channel-list" aria-expanded="false" aria-label="Menü">
+		<span class="el-menu-toggle-icon" aria-hidden="true">
+			<span></span>
+			<span></span>
+			<span></span>
+		</span>
+	</button>
 	<ul class="el-channel-list" id="el-channel-list">
 		<?php foreach ($channels as $channel) {
 			$selected = ((int)$channel['id'] === (int)$parent_channel_id) ? ' is-active' : '';

@@ -1,18 +1,19 @@
 /* EnjoyLiving preview magazine layout. Production pages keep site_12_1 CSS. */
 
 :root {
-	--el-bg: #f6f1e8;
-	--el-paper: #fffdf9;
+	--el-bg: #faf6ef;
+	--el-paper: #fffefb;
 	--el-ink: #221c16;
 	--el-muted: #5c5148;
-	--el-line: #e6dccf;
-	--el-accent: #be3d0a;
-	--el-accent-dark: #9a3412;
-	--el-card: #f3ebe1;
+	--el-line: #eadfd2;
+	--el-accent: #c44c10;
+	--el-accent-dark: #a33e12;
+	--el-card: #f7f0e6;
 	--el-shadow: 0 10px 30px rgba(120, 52, 12, 0.10);
 	--el-radius: 14px;
 	--el-serif: "Fraunces", Georgia, "Times New Roman", serif;
 	--el-sans: "Source Sans 3", "Segoe UI", sans-serif;
+	--el-drawer: min(280px, 78vw);
 }
 
 * { box-sizing: border-box; }
@@ -39,6 +40,7 @@ a:hover { color: var(--el-accent); }
 	width: 100%;
 	margin: 0 0 48px;
 	padding-inline: clamp(16px, 2.2vw, 36px);
+	transition: transform 0.28s ease;
 }
 
 .el-header {
@@ -48,7 +50,7 @@ a:hover { color: var(--el-accent); }
 	display: flex;
 	align-items: center;
 	flex-wrap: nowrap;
-	gap: 16px;
+	gap: 12px;
 	margin: 10px calc(10px - clamp(16px, 2.2vw, 36px)) 14px;
 	padding: 10px clamp(16px, 2.2vw, 36px);
 	background: #b67a5e;
@@ -64,13 +66,13 @@ a:hover { color: var(--el-accent); }
 	flex: 0 0 auto;
 	min-width: 0;
 	min-height: 44px;
-	max-width: min(280px, 46vw);
+	max-width: min(260px, 42vw);
 }
 
 .el-wordmark img {
 	display: block;
 	width: auto;
-	height: 58px;
+	height: 72px;
 	max-width: 100%;
 }
 
@@ -83,11 +85,27 @@ a:hover { color: var(--el-accent); }
 	background: transparent;
 }
 
+.el-menu-toggle-icon {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 18px;
+}
+
+.el-menu-toggle-icon span {
+	display: block;
+	width: 18px;
+	height: 2px;
+	border-radius: 1px;
+	background: currentColor;
+}
+
 .el-channel-list {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: center;
-	gap: 0 10px;
+	gap: 0 6px;
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -1091,6 +1109,9 @@ a:hover { color: var(--el-accent); }
 }
 
 @media (max-width: 1219px) {
+	body.el-menu-open .el-page {
+		transform: translateX(calc(-1 * var(--el-drawer)));
+	}
 	.el-header {
 		display: flex;
 		flex-wrap: wrap;
@@ -1103,10 +1124,10 @@ a:hover { color: var(--el-accent); }
 		align-items: center;
 		min-height: 44px;
 		margin-right: auto;
-		max-width: min(220px, 54vw);
+		max-width: min(250px, 62vw);
 	}
 	.el-wordmark img {
-		height: 48px;
+		height: 66px;
 	}
 	.el-nav { display: contents; }
 	.el-menu-toggle {
@@ -1114,30 +1135,43 @@ a:hover { color: var(--el-accent); }
 		align-items: center;
 		justify-content: center;
 		order: 3;
+		width: 44px;
+		height: 44px;
 		min-width: 44px;
 		min-height: 44px;
 		appearance: none;
 		-webkit-appearance: none;
-		border: 1px solid rgba(255,255,255,0.7);
+		border: 0;
 		background: transparent;
 		color: #fff;
-		border-radius: 999px;
-		padding: 8px 16px;
+		border-radius: 0;
+		padding: 0;
 		font: inherit;
-		font-size: 15px;
-		font-weight: 600;
 	}
 	.el-channel-list {
-		display: none;
+		display: flex;
+		position: fixed;
+		top: 0;
+		right: 0;
+		z-index: 50;
 		order: 4;
-		flex: 1 0 100%;
-		width: 100%;
+		width: var(--el-drawer);
+		height: 100%;
 		flex-direction: column;
 		flex-wrap: nowrap;
 		gap: 0;
-		padding-top: 4px;
+		padding: 28px 18px 24px;
+		background: #b67a5e;
+		box-shadow: -12px 0 28px rgba(90, 42, 22, 0.22);
+		overflow-y: auto;
+		transform: translateX(100%);
+		transition: transform 0.28s ease, visibility 0.28s ease;
+		visibility: hidden;
 	}
-	.el-nav.is-open .el-channel-list { display: flex; }
+	body.el-menu-open .el-channel-list {
+		transform: translateX(0);
+		visibility: visible;
+	}
 	.el-channel a {
 		display: flex;
 		align-items: center;
@@ -1318,6 +1352,17 @@ a:hover { color: var(--el-accent); }
 		gap: 10px;
 	}
 	.el-channel-list { order: 4; }
+}
+
+@media (max-width: 1219px) {
+	html.el-ios .el-menu-toggle { order: 2; }
+	html.el-ios .el-header-actions {
+		order: 3;
+		flex: 1 0 100%;
+		justify-content: flex-end;
+		gap: 10px;
+		margin-left: 0;
+	}
 }
 
 @media (min-width: 980px) and (max-width: 1219px) {
