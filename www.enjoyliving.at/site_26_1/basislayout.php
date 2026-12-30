@@ -75,7 +75,7 @@ $home_href = el_preview_href('/home.html');
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261231c" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261231d" />
 <script src="/Connections/jquery-1.9.1.js"></script>
 <script src="/site_26_1/css/preview.js?v=20261231c" defer></script>
 <?php
@@ -100,7 +100,7 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 <body class="basislayout_body el-preview">
 <div class="el-page">
 	<header class="el-header">
-		<a class="el-wordmark" href="<?php echo htmlspecialchars($home_href, ENT_QUOTES, 'UTF-8'); ?>"><img src="/site_26_1/css/enjoyliving-logo-pink.png" alt="EnjoyLiving" width="431" height="125" /></a>
+		<a class="el-wordmark" href="<?php echo htmlspecialchars($home_href, ENT_QUOTES, 'UTF-8'); ?>"><img src="/site_26_1/css/enjoyliving-logo-white.png" alt="EnjoyLiving" width="431" height="125" /></a>
 		<?php include __DIR__ . '/menubar.php'; ?>
 		<div class="el-header-actions">
 			<form class="el-search" id="el-search" method="get" action="<?php echo htmlspecialchars($search_href, ENT_QUOTES, 'UTF-8'); ?>" role="search">

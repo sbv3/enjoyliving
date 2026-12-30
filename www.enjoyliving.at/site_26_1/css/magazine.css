@@ -1,7 +1,7 @@
 /* EnjoyLiving preview magazine layout. Production pages keep site_12_1 CSS. */
 
 :root {
-	--el-bg: #8FA1B1;
+	--el-bg: #C7D0D8;
 	--el-paper: #ffffff;
 	--el-ink: #23314A;
 	--el-muted: #23314A;
@@ -38,6 +38,14 @@ img { max-width: 100%; height: auto; border: 0; }
 
 a { color: var(--el-ink); text-decoration: none; }
 a:hover { color: var(--el-accent-text); }
+
+h1, h2, h3,
+.titel,
+.teaser_einleitung,
+a.teaser_einleitung,
+.el-sidebar-card h2 {
+	color: #23314A;
+}
 
 .el-page {
 	width: 100%;
@@ -382,6 +390,7 @@ a:hover { color: var(--el-accent-text); }
 	font-size: 28px;
 	line-height: 1.15;
 	margin: 6px 0 16px;
+	color: #23314A;
 }
 
 .content_v1,
@@ -874,6 +883,7 @@ a:hover { color: var(--el-accent-text); }
 	font-size: clamp(28px, 3vw, 40px);
 	line-height: 1.15;
 	margin: 0 0 16px;
+	color: #23314A;
 }
 
 .el-main #form_tool,
