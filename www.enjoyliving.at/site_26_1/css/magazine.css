@@ -3,13 +3,13 @@
 :root {
 	--el-bg: #f6f1e8;
 	--el-paper: #fffdf9;
-	--el-ink: #2b241c;
-	--el-muted: #7a6d60;
+	--el-ink: #221c16;
+	--el-muted: #5c5148;
 	--el-line: #e6dccf;
-	--el-accent: #8c4a32;
-	--el-accent-dark: #6f3824;
+	--el-accent: #be3d0a;
+	--el-accent-dark: #9a3412;
 	--el-card: #f3ebe1;
-	--el-shadow: 0 10px 30px rgba(70, 48, 28, 0.08);
+	--el-shadow: 0 10px 30px rgba(120, 52, 12, 0.10);
 	--el-radius: 14px;
 	--el-serif: "Fraunces", Georgia, "Times New Roman", serif;
 	--el-sans: "Source Sans 3", "Segoe UI", sans-serif;
@@ -36,8 +36,8 @@ a { color: var(--el-ink); text-decoration: none; }
 a:hover { color: var(--el-accent); }
 
 .el-preview-banner {
-	background: #3d3228;
-	color: #f6f1e8;
+	background: var(--el-accent);
+	color: #fff;
 	text-align: center;
 	font-size: 13px;
 	letter-spacing: 0.02em;
@@ -63,12 +63,20 @@ a:hover { color: var(--el-accent); }
 }
 
 .el-wordmark {
-	font-family: var(--el-serif);
-	font-size: 26px;
-	font-weight: 650;
-	letter-spacing: -0.03em;
-	white-space: nowrap;
-	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	flex: 0 1 auto;
+	min-width: 0;
+	min-height: 44px;
+	max-width: min(220px, 42vw);
+}
+
+.el-wordmark img {
+	display: block;
+	width: auto;
+	height: 42px;
+	max-width: 100%;
+	mix-blend-mode: multiply;
 }
 
 .el-nav { flex: 1 1 auto; min-width: 0; }
@@ -95,7 +103,7 @@ a:hover { color: var(--el-accent); }
 	display: inline-block;
 	font-size: 14px;
 	font-weight: 600;
-	color: #4d433a;
+	color: #3a322c;
 	white-space: nowrap;
 	padding: 4px 0 6px;
 }
@@ -154,7 +162,7 @@ a:hover { color: var(--el-accent); }
 }
 
 .el-breadcrumbs a { color: var(--el-muted); }
-.el-crumb-sep { margin: 0 8px; color: #b3a596; }
+.el-crumb-sep { margin: 0 8px; color: var(--el-muted); }
 
 .el-subnav,
 .menubar_submenu {
@@ -281,7 +289,7 @@ a:hover { color: var(--el-accent); }
 	font-weight: 500;
 	font-size: 22px;
 	line-height: 1.4;
-	color: #5c5147;
+	color: #4a4038;
 	padding-bottom: 18px;
 }
 
@@ -452,7 +460,7 @@ a:hover { color: var(--el-accent); }
 
 .el-main a.teasertext {
 	display: block;
-	color: #4d433a;
+	color: #3f342c;
 	font-family: var(--el-sans);
 	font-size: 15px;
 	line-height: 1.45;
@@ -736,7 +744,7 @@ a:hover { color: var(--el-accent); }
 	-webkit-appearance: none;
 	width: min(100%, 220px);
 	max-width: 100%;
-	border: 1px solid #d8cbbd;
+	border: 1px solid var(--el-line);
 	border-radius: 10px;
 	background: var(--el-paper);
 	padding: 10px 12px;
@@ -898,7 +906,7 @@ a:hover { color: var(--el-accent); }
 .el-sidebar .teasertext {
 	display: block;
 	margin-top: 6px;
-	color: #4d433a;
+	color: #3f342c;
 }
 
 .el-footer,
@@ -946,8 +954,11 @@ a:hover { color: var(--el-accent); }
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		font-size: 24px;
 		margin-right: auto;
+		max-width: min(200px, 52vw);
+	}
+	.el-wordmark img {
+		height: 36px;
 	}
 	.el-nav { display: contents; }
 	.el-menu-toggle {
