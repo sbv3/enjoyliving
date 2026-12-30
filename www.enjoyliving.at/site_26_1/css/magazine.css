@@ -1239,8 +1239,15 @@ a.teaser_einleitung,
 	}
 	.el-channel-list .el-search {
 		flex: 1 1 auto;
+		flex-direction: row;
 		justify-content: flex-start;
 		min-width: 0;
+	}
+	.el-channel-list .el-search-toggle {
+		order: -1;
+	}
+	.el-channel-list .el-search.is-open .el-search-toggle {
+		transform: translateX(4px);
 	}
 	.el-channel-list .el-search-toggle,
 	.el-channel-list .el-icon-btn,
@@ -1251,6 +1258,19 @@ a.teaser_einleitung,
 		width: min(148px, 38vw);
 		padding: 0 12px;
 		opacity: 1;
+	}
+	.el-channel-list > .el-header-actions .el-icon-btn,
+	.el-channel-list > .el-header-actions .el-share-status {
+		transition: opacity 0.2s ease, width 0.2s ease, min-width 0.2s ease, padding 0.2s ease;
+	}
+	.el-channel-list > .el-header-actions.is-search-tight .el-icon-btn,
+	.el-channel-list > .el-header-actions.is-search-tight .el-share-status {
+		opacity: 0;
+		pointer-events: none;
+		width: 0;
+		min-width: 0;
+		padding: 0;
+		overflow: hidden;
 	}
 	.el-icon-link,
 	.el-button {

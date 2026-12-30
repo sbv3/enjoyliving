@@ -91,16 +91,44 @@
 		searchForm.classList.toggle("is-open", open);
 		searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
 		if (header) header.classList.toggle("is-search-open", open);
-		if (!open) searchField.style.width = "";
+		if (!open) {
+			searchField.style.width = "";
+			var closedActions = document.querySelector(".el-header-actions");
+			if (closedActions) closedActions.classList.remove("is-search-tight");
+		}
 		if (open) {
 			fitSearchField();
 			searchField.focus();
 		}
 	}
+	function fitPhoneSearch() {
+		var actions = document.querySelector(".el-header-actions");
+		if (!actions) return;
+		actions.classList.remove("is-search-tight");
+		searchField.style.width = "";
+		var rowWidth = actions.clientWidth;
+		var toggleWidth = searchToggle.getBoundingClientRect().width;
+		var iconWidth = 0;
+		actions.querySelectorAll(".el-icon-btn").forEach(function (icon) {
+			iconWidth += icon.getBoundingClientRect().width;
+		});
+		var desired = Math.min(148, Math.round(window.innerWidth * 0.38));
+		var needed = toggleWidth + desired + iconWidth + 18;
+		if (needed > rowWidth) {
+			actions.classList.add("is-search-tight");
+			searchField.style.width = Math.max(72, Math.floor(rowWidth - toggleWidth - 12)) + "px";
+			return;
+		}
+		searchField.style.width = desired + "px";
+	}
 	function fitSearchField() {
-		if (!searchForm.classList.contains("is-open")) return;
+		if (!searchForm.classList.contains("is-open")) {
+			var idleActions = document.querySelector(".el-header-actions");
+			if (idleActions) idleActions.classList.remove("is-search-tight");
+			return;
+		}
 		if (window.innerWidth < 1220) {
-			searchField.style.width = "";
+			fitPhoneSearch();
 			return;
 		}
 		var channels = document.querySelectorAll(".el-channel a");
