@@ -87,8 +87,14 @@ if($used_menu_id!=""){
 			while ($zeiges=mysql_fetch_object($php_snippet)){
 				$scope="seitencontent";
 				$evalfile=$zeiges->php_snippet;
+				if ($evalfile !== '' && $evalfile[0] !== '/' && strpos($evalfile, ':') === false) {
+					$resolved_snippet = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/site_12_1/' . ltrim($evalfile, '/');
+					if (file_exists($resolved_snippet)) {
+						$evalfile = $resolved_snippet;
+					}
+				}
 				ob_start();
-				eval("include '$evalfile';");
+				include $evalfile;
 				$seitencontentblock = ob_get_contents();
 				ob_end_clean();
 							

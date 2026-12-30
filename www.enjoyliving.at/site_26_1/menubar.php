@@ -44,20 +44,4 @@ for ($i = 0; $i < count($menubar['id']); $i++) {
 		<?php } ?>
 	</ul>
 </nav>
-<?php
-if ($menu_id != $home_menu_id && $menu_id != 0 && $parent_channel_id !== null) {
-	$rubriken = menu_select($parent_channel_id, 'down', '1', '1', '1', '1');
-	if (!is_array($rubriken) || !isset($rubriken['id'])) {
-		$rubriken = array('id'=>array(), 'description'=>array(), 'googleurl'=>array(), 'level_down'=>array());
-	}
-	if (count($rubriken['id']) > 0) {
-		echo '<div class="menubar_submenu el-subnav">';
-		$subcount = 0;
-		while ($subcount < count($rubriken['id']) && isset($rubriken['googleurl'][$subcount], $rubriken['description'][$subcount])) {
-			echo '<a class="submenu" href="' . htmlspecialchars(el_preview_href($rubriken['googleurl'][$subcount]), ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($rubriken['description'][$subcount], ENT_QUOTES, 'UTF-8') . '</a>';
-			$subcount++;
-		}
-		echo '</div>';
-	}
-}
-?>
+

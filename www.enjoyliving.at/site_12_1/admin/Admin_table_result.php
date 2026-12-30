@@ -12,6 +12,7 @@ if($task=="update")
 	if($_GET['value']==""){$value=$_POST['value'];} else {$value=$_GET['value'];}
 
 if($field!="" && $tabelle!=""){
+	if($tabelle=="user_users" && $field=="password"){$value=password_hash($value, PASSWORD_DEFAULT);}
 	$updateSQL=sprintf("update $tabelle SET `$field`=%s where ID=%s limit 1",
 		GetSQLValueString($value,"text"),
 		GetSQLValueString($id,"int"));
@@ -226,12 +227,17 @@ elseif($task=="add_wfl_group")
 {
 	$wfl_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
-	$wfl_id_query=mysql_query("select id from wfl_workflows_templates where title=$wfl_sql") or die (mysql_error());
-	$totalRows_wfl_id_query = mysql_num_rows($wfl_id_query);
-	if($totalRows_wfl_id_query == 1)
+	$wfl_raw = isset($_GET['value']) ? $_GET['value'] : '';
+	if (ctype_digit((string) $wfl_raw)) {
+		$wfl_id = (int) $wfl_raw;
+	} else {
+		$wfl_id_query=mysql_query("select id from wfl_workflows_templates where title=$wfl_sql") or die (mysql_error());
+		$totalRows_wfl_id_query = mysql_num_rows($wfl_id_query);
+		if($totalRows_wfl_id_query == 1)
           {while($row = mysql_fetch_assoc($wfl_id_query))
      		{$wfl_id=$row['id'];}
 		}
+	}
 	if($wfl_id!=""){
 		$test_wfl_x_group=mysql_query("select * from wfl_workflow_templates_x_user_groups where wfl_workflows_templates_id='$wfl_id' and user_groups_id='$id_sql'")or die(mysql_error());
 		$totalRows_test_wfl_x_group = mysql_num_rows($test_wfl_x_group);
@@ -245,12 +251,17 @@ elseif($task=="delete_wfl_group")
 {
 	$wfl_sql=GetSQLValueString($_GET['value'],"text");
 	$id_sql=GetSQLValueString($usergroupid,"int");
-	$wfl_id_query=mysql_query("select id from wfl_workflows_templates where title=$wfl_sql") or die (mysql_error());
-	$totalRows_wfl_id_query = mysql_num_rows($wfl_id_query);
-	if($totalRows_wfl_id_query == 1)
+	$wfl_raw = isset($_GET['value']) ? $_GET['value'] : '';
+	if (ctype_digit((string) $wfl_raw)) {
+		$wfl_id = (int) $wfl_raw;
+	} else {
+		$wfl_id_query=mysql_query("select id from wfl_workflows_templates where title=$wfl_sql") or die (mysql_error());
+		$totalRows_wfl_id_query = mysql_num_rows($wfl_id_query);
+		if($totalRows_wfl_id_query == 1)
           {while($row = mysql_fetch_assoc($wfl_id_query))
      		{$wfl_id=$row['id'];}
 		}
+	}
 	if($wfl_id!=""){
 		$test_wfl_x_group=mysql_query("select * from wfl_workflow_templates_x_user_groups where wfl_workflows_templates_id='$wfl_id' and user_groups_id='$id_sql'")or die(mysql_error());
 		$totalRows_test_wfl_x_group = mysql_num_rows($test_wfl_x_group);

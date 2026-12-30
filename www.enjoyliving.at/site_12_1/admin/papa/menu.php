@@ -397,6 +397,7 @@ $site_avail_q=mysql_query("select * from sites where id!=$site_id and id in (sel
 			<?php if(test_right($_SESSION['user'],"enter_newsletter/gewinnspiele")=="true"){?><p><input type="button" value="Newsletter/Gewinnspiele" onClick="parent.location=('/site_12_1/admin/newsletter_admin.php')"></p><?php }?>
 			<?php if(test_right($_SESSION['user'],"enter_verwaiste_google_URL")=="true"){?><p><input type="button" value="verwaiste Googleurls" onClick="parent.location=('/site_12_1/admin/updgoogleurl.php')"></p><?php }?>
 			<?php if(test_right($_SESSION['user'],"enter_workflow_admin")=="true"){?><p><input type="button" value="Workflow admin" onClick="parent.location=('/site_12_1/admin/wf_mgt_workflows.php')"></p><?php }?>
+			<?php if(test_right($_SESSION['user'],"execute_workflow")=="true" || test_right($_SESSION['user'],"enter_workflow_admin")=="true"){?><p><input type="button" value="Meine Aufgaben" onClick="parent.location=('/site_12_1/admin/wf_work.php')"></p><?php }?>
 		</td> 
 		<td align="center" style="width:390px;">
 			<form method="get" name="suche" target="_self" style="margin-bottom:-1px;">
