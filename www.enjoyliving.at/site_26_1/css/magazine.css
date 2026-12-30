@@ -813,7 +813,7 @@ a:hover { color: var(--el-accent); }
 	border-bottom: 1px solid var(--el-line);
 }
 
-.el-sidebar [class*="teaser_management_box"]:last-of-type {
+.el-sidebar [class^="slide_"]:not(:has(~ [class^="slide_"])) [class*="teaser_management_box"] {
 	margin-bottom: 0;
 	padding-bottom: 0;
 	border-bottom: 0;
