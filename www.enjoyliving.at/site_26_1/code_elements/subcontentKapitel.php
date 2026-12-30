@@ -6,8 +6,8 @@ $scope="subcontent";
 <?php
 ###prepare for subpages
 #$url = $_SERVER['PHP_SELF'];
-$url=find_googleurl($active_menu_id)."/";
-$subpage = $_GET["subpage"];
+$url=el_preview_href(find_googleurl($active_menu_id))."/";
+$subpage = isset($_GET["subpage"]) ? $_GET["subpage"] : "";
 
 ###get list of menu_ids of all subpages
 $menu_ids_sub=menu_select($active_menu_id,"down",1,0,0,0);
@@ -21,9 +21,9 @@ $menu_id_sub_row_count=mysql_num_rows($menu_id_sub);
 $row_pointer=$subpage;
 
 ###setup navigation buttons
-if($row_pointer==null or $row_pointer==1){$row_pointer=1;$prev="";} else {$prev1=$row_pointer-1;$prev="<a href='$url$prev1'><img src='$href_root/site_12_1/css/foto_back.gif' border='0'></a>";}
+if($row_pointer==null or $row_pointer==1){$row_pointer=1;$prev="";} else {$prev1=$row_pointer-1;$prev="<a class='el-gallery-btn' href='$url$prev1' aria-label='Vorheriges Bild'>Zurück</a>";}
 
-if($row_pointer==$menu_id_sub_row_count){$next="";} else {$next1=$row_pointer+1;$next="<a href='$url$next1'><img src='$href_root/site_12_1/css/foto_vor.gif' border='0'></a>";}
+if($row_pointer==$menu_id_sub_row_count){$next="";} else {$next1=$row_pointer+1;$next="<a class='el-gallery-btn' href='$url$next1' aria-label='Nächstes Bild'>Weiter</a>";}
 
 ###define which subpage (menu_id) to show out of all menu_ids found
 if ($menu_id_sub_row_count>0){mysql_data_seek($menu_id_sub, $row_pointer-1);}
@@ -31,9 +31,8 @@ $row=mysql_fetch_row($menu_id_sub);
 $menu_id_sub=$row[0];
 
 
-$navi="<div style='float:left;width:100px;'>$prev &nbsp;</div><div style='float:left;width:400px;padding-top:15px;text-align:center'>$row_pointer von $menu_id_sub_row_count</div><div style='float:left;width:100px;text-align:right'>$next &nbsp;</div>";
+$navi="<nav class='el-gallery-nav' aria-label='Fotostrecke'><div class='el-gallery-prev'>$prev</div><div class='el-gallery-count'>$row_pointer von $menu_id_sub_row_count</div><div class='el-gallery-next'>$next</div></nav>";
 echo $navi;
-echo "<div style='height:2px;clear:both'></div>";
 
 ?>
 	<?php
@@ -102,9 +101,8 @@ echo "<div style='height:2px;clear:both'></div>";
 	?><div id="xxx">
 <!--</div><img src="/site_12_1/css/subcontent_bottom.jpg" width="619" height="8" align="left"/>--><?php 
 	
-$navi="<div style='float:left;width:100px;'>$prev &nbsp;</div><div style='float:left;width:400px;padding-top:15px;text-align:center'>$row_pointer von $menu_id_sub_row_count</div><div style='float:left;width:100px;text-align:right'>$next &nbsp;</div>";
+$navi="<nav class='el-gallery-nav' aria-label='Fotostrecke'><div class='el-gallery-prev'>$prev</div><div class='el-gallery-count'>$row_pointer von $menu_id_sub_row_count</div><div class='el-gallery-next'>$next</div></nav>";
 echo $navi;
-echo "<div style='height:2px;clear:both'></div><br>";
 
 ?>
 </div>

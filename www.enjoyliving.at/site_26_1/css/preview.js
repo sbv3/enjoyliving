@@ -1,11 +1,33 @@
 (function () {
 	var toggle = document.getElementById("el-menu-toggle");
 	var nav = document.getElementById("menu");
+	var channelList = document.getElementById("el-channel-list");
+	function setMenuOpen(open) {
+		if (!toggle || !nav) return;
+		nav.classList.toggle("is-open", open);
+		document.body.classList.toggle("el-menu-open", open);
+		toggle.setAttribute("aria-expanded", open ? "true" : "false");
+		updateHeaderRadius();
+	}
+	function placeMenu() {
+		if (!nav || !channelList) return;
+		var headerBar = document.querySelector(".el-header");
+		var actions = document.querySelector(".el-header-actions");
+		if (window.innerWidth < 1220) {
+			if (channelList.parentNode !== document.body) document.body.appendChild(channelList);
+			if (actions && actions.parentNode !== channelList) channelList.insertBefore(actions, channelList.firstChild);
+		} else {
+			if (actions && headerBar && actions.parentNode !== headerBar) headerBar.appendChild(actions);
+			if (channelList.parentNode !== nav) nav.appendChild(channelList);
+			setMenuOpen(false);
+		}
+	}
 	if (toggle && nav) {
+		placeMenu();
 		toggle.addEventListener("click", function () {
-			var open = nav.classList.toggle("is-open");
-			toggle.setAttribute("aria-expanded", open ? "true" : "false");
+			setMenuOpen(!nav.classList.contains("is-open"));
 		});
+		window.addEventListener("resize", placeMenu);
 	}
 
 	function previewHref(href) {
@@ -24,14 +46,163 @@
 		link.setAttribute("href", previewHref(link.getAttribute("href")));
 	});
 
-	var body = document.querySelector(".el-main .artikeltext, .el-main .content_v1_elements p, .el-main .content_v1 p");
-	if (body && body.textContent.trim().length > 40) {
-		body.classList.add("el-dropcap");
+	document.querySelectorAll(".el-main a.teasertext").forEach(function (link) {
+		if (link.textContent.replace(/\s+/g, " ").trim().indexOf("Artikel lesen") !== -1) {
+			link.classList.add("el-readmore");
+		}
+	});
+
+	var paragraphs = document.querySelectorAll(".el-main .content_v1 p");
+	for (var i = 0; i < paragraphs.length; i++) {
+		var paragraph = paragraphs[i];
+		var text = paragraph.textContent.trim();
+		var strong = paragraph.querySelector("strong");
+		var headingLike = text.length < 90 || (strong && strong.textContent.trim().length >= text.length * 0.7);
+		if (!headingLike && text.length > 40) {
+			paragraph.classList.add("el-dropcap");
+			break;
+		}
 	}
 
 	document.querySelectorAll(".el-preview form").forEach(function (form) {
 		form.addEventListener("submit", function (event) {
+			if (form.id === "el-search" && form.getAttribute("method") === "get") return;
 			event.preventDefault();
+		});
+	});
+
+	var searchForm = document.getElementById("el-search");
+	var searchToggle = document.getElementById("el-search-toggle");
+	var searchField = document.getElementById("el-search-field");
+	var header = document.querySelector(".el-header");
+	function updateHeaderRadius() {
+		if (!header) return;
+		var menuOpen = document.body.classList.contains("el-menu-open") && window.innerWidth < 1220;
+		if (menuOpen) {
+			header.style.borderRadius = "0 0 7px 0";
+			return;
+		}
+		header.style.borderRadius = "0 0 7px 7px";
+	}
+	updateHeaderRadius();
+	window.addEventListener("scroll", updateHeaderRadius, { passive: true });
+	window.addEventListener("resize", updateHeaderRadius);
+	function setSearchOpen(open) {
+		searchForm.classList.toggle("is-open", open);
+		searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+		if (header) header.classList.toggle("is-search-open", open);
+		if (!open) {
+			searchField.style.width = "";
+			var closedActions = document.querySelector(".el-header-actions");
+			if (closedActions) closedActions.classList.remove("is-search-tight");
+		}
+		if (open) {
+			fitSearchField();
+			searchField.focus();
+		}
+	}
+	function fitPhoneSearch() {
+		var actions = document.querySelector(".el-header-actions");
+		if (!actions) return;
+		actions.classList.remove("is-search-tight");
+		searchField.style.width = "";
+		var rowWidth = actions.clientWidth;
+		var toggleWidth = searchToggle.getBoundingClientRect().width;
+		var iconWidth = 0;
+		actions.querySelectorAll(".el-icon-btn").forEach(function (icon) {
+			iconWidth += icon.getBoundingClientRect().width;
+		});
+		var desired = Math.min(148, Math.round(window.innerWidth * 0.38));
+		var needed = toggleWidth + desired + iconWidth + 18;
+		if (needed > rowWidth) {
+			actions.classList.add("is-search-tight");
+			searchField.style.width = Math.max(72, Math.floor(rowWidth - toggleWidth - 12)) + "px";
+			return;
+		}
+		searchField.style.width = desired + "px";
+	}
+	function fitSearchField() {
+		if (!searchForm.classList.contains("is-open")) {
+			var idleActions = document.querySelector(".el-header-actions");
+			if (idleActions) idleActions.classList.remove("is-search-tight");
+			return;
+		}
+		if (window.innerWidth < 1220) {
+			fitPhoneSearch();
+			return;
+		}
+		var channels = document.querySelectorAll(".el-channel a");
+		var last = channels.length ? channels[channels.length - 1] : null;
+		var nav = document.querySelector(".el-nav");
+		if (!last) return;
+		var gap = 12;
+		var available = Math.floor(searchToggle.getBoundingClientRect().left - last.getBoundingClientRect().right - gap);
+		var width = Math.max(72, Math.min(168, available));
+		searchField.style.width = width + "px";
+		if (nav) {
+			var overflow = last.getBoundingClientRect().right - nav.getBoundingClientRect().right;
+			if (overflow > 0) {
+				width = Math.max(72, width - Math.ceil(overflow) - 4);
+				searchField.style.width = width + "px";
+			}
+		}
+	}
+	if (searchForm && searchToggle && searchField) {
+		searchToggle.addEventListener("click", function () {
+			setSearchOpen(!searchForm.classList.contains("is-open"));
+		});
+		searchForm.addEventListener("submit", function (event) {
+			if (!searchForm.classList.contains("is-open") || !searchField.value.trim()) {
+				event.preventDefault();
+				setSearchOpen(true);
+			}
+		});
+		window.addEventListener("resize", fitSearchField);
+	}
+
+	var shareBtn = document.getElementById("el-share-btn");
+	var shareStatus = document.getElementById("el-share-status");
+	if (shareBtn) {
+		shareBtn.addEventListener("click", function () {
+			var shareUrl = window.location.href;
+			var shareData = { title: document.title, url: shareUrl };
+			function fallbackShare() {
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(shareUrl).then(function () {
+						if (shareStatus) {
+							shareStatus.hidden = false;
+							setTimeout(function () { shareStatus.hidden = true; }, 1800);
+						}
+					}).catch(function () {
+						window.prompt("Link zum Teilen", shareUrl);
+					});
+					return;
+				}
+				window.prompt("Link zum Teilen", shareUrl);
+			}
+			if (navigator.share) {
+				navigator.share(shareData).catch(function (error) {
+					if (error && error.name === "AbortError") return;
+					fallbackShare();
+				});
+				return;
+			}
+			fallbackShare();
+		});
+	}
+
+	document.querySelectorAll(".el-main .content_v1_elements").forEach(function (block) {
+		if (!block.querySelector('img[src*="footer_img"]')) return;
+		block.querySelectorAll("br").forEach(function (br) {
+			br.style.display = "none";
+		});
+	});
+
+	document.querySelectorAll(".el-main .titel").forEach(function (title) {
+		var block = title.closest(".content_v1") || title.parentElement;
+		if (!block) return;
+		block.querySelectorAll("h1").forEach(function (heading) {
+			heading.hidden = true;
 		});
 	});
 })();

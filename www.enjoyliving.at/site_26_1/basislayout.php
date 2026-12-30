@@ -30,6 +30,19 @@ if (strpos($googleurl, '/vorschau/') === 0) {
 		$googleurl = '/home.html';
 	}
 }
+$preview_route = el_preview_split_subpage($googleurl);
+$googleurl = $preview_route['googleurl'];
+if ($preview_route['subpage'] !== '') {
+	$_GET['subpage'] = $preview_route['subpage'];
+	$subpage = $preview_route['subpage'];
+}
+if ($preview_route['getcode'] !== '') {
+	$_GET['getcode'] = $preview_route['getcode'];
+	$getcode = $preview_route['getcode'];
+}
+if (isset($_GET['subpage']) && $_GET['subpage'] !== '') {
+	$subpage = $_GET['subpage'];
+}
 
 $active_menu_id = isset($home_menu_id) ? $home_menu_id : '';
 $active_menu_id_select = mysql_query("select googleurl.menu_id from googleurl, menu_hierarchy where googleurl='$googleurl' and menu_hierarchy.menu_id=googleurl.menu_id and menu_hierarchy.site_id=$site_id and menu_hierarchy.site_id=googleurl.site_id order by (googleurl.menu_id=". (int)$home_menu_id .") desc, create_date desc limit 1") or die ("x1");
@@ -49,14 +62,22 @@ $home_href = el_preview_href('/home.html');
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+(function () {
+	var ua = navigator.userAgent || "";
+	if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+		document.documentElement.classList.add("el-ios");
+	}
+})();
+</script>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="alternate" type="application/rss+xml" title="EnjoyLiving" href="<?php echo htmlspecialchars((isset($href_root) ? $href_root : '') . '/xml/rss.xml', ENT_QUOTES, 'UTF-8'); ?>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261231r" />
 <script src="/Connections/jquery-1.9.1.js"></script>
-<script src="/site_26_1/css/preview.js" defer></script>
+<script src="/site_26_1/css/preview.js?v=20261231g" defer></script>
 <?php
 $location = mysql_query("select metatag_title, metatag_keywords, metatag_description from menu where id='$menu_id'") or die ("x2");
 while ($locationshow = mysql_fetch_object($location)) {
@@ -77,20 +98,42 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 </script>
 </head>
 <body class="basislayout_body el-preview">
-<div class="el-preview-banner">Vorschau des neuen Magazinlayouts. Die Live-Seite bleibt unverändert.</div>
 <div class="el-page">
 	<header class="el-header">
-		<a class="el-wordmark" href="<?php echo htmlspecialchars($home_href, ENT_QUOTES, 'UTF-8'); ?>">EnjoyLiving</a>
+		<a class="el-wordmark" href="<?php echo htmlspecialchars($home_href, ENT_QUOTES, 'UTF-8'); ?>"><img src="/site_26_1/css/enjoyliving-wordmark.png?v=20261231c" alt="EnjoyLiving" width="852" height="252" /></a>
 		<?php include __DIR__ . '/menubar.php'; ?>
 		<div class="el-header-actions">
-			<a class="el-icon-link" href="<?php echo htmlspecialchars($search_href, ENT_QUOTES, 'UTF-8'); ?>">Suche</a>
-			<a class="el-button" href="<?php echo htmlspecialchars($newsletter_href, ENT_QUOTES, 'UTF-8'); ?>">Newsletter</a>
+			<form class="el-search" id="el-search" method="get" action="<?php echo htmlspecialchars($search_href, ENT_QUOTES, 'UTF-8'); ?>" role="search">
+				<input class="el-search-field" id="el-search-field" name="suchbegriff" type="search" maxlength="80" placeholder="Suchen" aria-label="Suchbegriff" />
+				<button type="button" class="el-search-toggle" id="el-search-toggle" aria-expanded="false" aria-controls="el-search-field" aria-label="Suche">
+					<svg class="el-search-lens" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16.5 L21 21.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+				</button>
+			</form>
+			<a class="el-icon-btn" href="<?php echo htmlspecialchars($newsletter_href, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Newsletter">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7.5 L12 13 L20 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			</a>
+			<button type="button" class="el-icon-btn" id="el-share-btn" aria-label="Teilen">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7 L12 3.5 L16 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11.5 H5.5 A1.5 1.5 0 0 0 4 13 V19 A1.5 1.5 0 0 0 5.5 20.5 H18.5 A1.5 1.5 0 0 0 20 19 V13 A1.5 1.5 0 0 0 18.5 11.5 H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			</button>
+			<span class="el-share-status" id="el-share-status" hidden>Link kopiert</span>
 		</div>
 	</header>
-
-	<div class="basislayout_whereami_container el-breadcrumbs">
-		<?php echo el_preview_breadcrumbs($menu_id, $home_menu_id); ?>
-	</div>
+	<?php
+	$child_links = '';
+	if ((int)$menu_id !== (int)$home_menu_id && (int)$menu_id !== 0) {
+		$child_links = el_preview_child_links($menu_id);
+	}
+	?>
+	<nav class="el-trail basislayout_whereami_container" aria-label="Seitenpfad">
+		<div class="el-breadcrumbs">
+			<?php echo el_preview_breadcrumbs($menu_id, $home_menu_id); ?>
+		</div>
+		<?php if ($child_links !== '') { ?>
+		<div class="el-subnav menubar_submenu">
+			<?php echo $child_links; ?>
+		</div>
+		<?php } ?>
+	</nav>
 
 	<div id="Sponsorbanner" class="basislayout_sponsorbanner_container">
 	<?php
@@ -124,17 +167,13 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 			}
 		}
 	}
+	$used_menu_id = '';
 	?>
 	</div>
 
 	<div class="el-layout">
 		<main class="basislayout_contentcontainer1 el-main" id="contentcontainer2">
 			<?php include $adminpath . 'site_26_1/content_V1.php'; ?>
-			<div class="el-share">
-				<span>Share options</span>
-				<a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo rawurlencode((isset($href_root)?$href_root:'') . $_SERVER['REQUEST_URI']); ?>" target="_blank" rel="noopener">Facebook</a>
-				<a href="mailto:?subject=<?php echo rawurlencode('EnjoyLiving'); ?>&amp;body=<?php echo rawurlencode((isset($href_root)?$href_root:'') . $_SERVER['REQUEST_URI']); ?>">E-Mail</a>
-			</div>
 		</main>
 		<aside class="basislayout_seitencontent_container el-sidebar">
 			<div class="el-sidebar-card">

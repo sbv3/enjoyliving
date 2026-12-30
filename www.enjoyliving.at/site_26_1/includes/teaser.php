@@ -1,5 +1,38 @@
 <?php $adminpath=$_SERVER['DOCUMENT_ROOT'];
 ///////////////////////////////////Prep Queries
+// Preview only: draw Garten und Terrasse element 36408 with Teaser neu.
+// The stored layout, picks, sort, and menu_teaser overrides stay unchanged.
+if (isset($elem_id) && (int)$elem_id === 36408 && isset($texts[1]) && (string)$texts[1] === '2') {
+	$teaser_neu_count = (isset($texts[2]) && $texts[2] !== '') ? $texts[2] : '6';
+	$texts = array('');
+	$teaser_neu_texts = array(
+		1 => '2',
+		2 => '1',
+		3 => '1',
+		4 => '1',
+		5 => '1',
+		6 => '1',
+		7 => '1',
+		8 => '0',
+		9 => '999',
+		10 => '0',
+		11 => '0',
+		12 => '0',
+		13 => '0',
+		14 => '',
+		15 => $teaser_neu_count,
+		16 => 'false',
+		17 => '1',
+		18 => 'false',
+		19 => 'false',
+		20 => '',
+	);
+	foreach ($teaser_neu_texts as $teaser_neu_index => $teaser_neu_value) {
+		$texts[$teaser_neu_index] = $teaser_neu_value;
+	}
+	include __DIR__ . '/teaser_mgt.php';
+	return;
+}
 $auto_manual = '';
 if($texts[1]!="")
 {
