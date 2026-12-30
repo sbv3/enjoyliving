@@ -731,7 +731,9 @@ a:hover { color: var(--el-accent); }
 }
 
 .el-sidebar img {
+	display: block;
 	width: 100% !important;
+	max-width: 100% !important;
 	height: auto !important;
 	border-radius: 12px;
 }
@@ -739,9 +741,45 @@ a:hover { color: var(--el-accent); }
 .el-sidebar .teaser_clipping_width,
 .el-sidebar .teaser_clipping_width_hight,
 .el-sidebar .output_hoehe,
-.el-sidebar .output_hoehe a {
+.el-sidebar .output_hoehe a,
+.el-sidebar [id^="img_vertical_"],
+.el-sidebar [id^="img_horizontal_"] {
+	display: block;
+	width: 100% !important;
+	max-width: 100% !important;
+	float: none !important;
 	overflow: hidden;
 	border-radius: 12px;
+}
+
+.el-sidebar .teaser_clipping_width_hight {
+	aspect-ratio: 16 / 10;
+	height: auto !important;
+}
+
+.el-sidebar .teaser_clipping_width_hight .output_hoehe,
+.el-sidebar .teaser_clipping_width_hight .output_hoehe a,
+.el-sidebar .teaser_clipping_width_hight [id^="img_vertical_"],
+.el-sidebar .teaser_clipping_width_hight [id^="img_horizontal_"],
+.el-sidebar .teaser_clipping_width_hight [id^="img_vertical_"] > div,
+.el-sidebar .teaser_clipping_width_hight [id^="img_horizontal_"] > div {
+	display: block;
+	top: 0 !important;
+	left: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	overflow: hidden;
+}
+
+.el-sidebar .teaser_clipping_width_hight img {
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	object-fit: cover;
+}
+
+.el-sidebar .output_hoehe a {
+	min-height: 0;
 }
 
 .el-sidebar .slides_container,
@@ -947,10 +985,17 @@ a:hover { color: var(--el-accent); }
 	.el-breadcrumbs a,
 	.el-breadcrumbs span,
 	.kopf_fusszeile,
-	.el-sidebar a {
+	.el-sidebar .teaser_einleitung,
+	.el-sidebar .teasertext {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
+	}
+	.el-sidebar .output_hoehe a,
+	.el-sidebar .teaser_clipping_width_hight a {
+		display: block;
+		width: 100%;
+		min-height: 0;
 	}
 	.el-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 	.el-main, .basislayout_contentcontainer1 { padding: 16px 12px 20px; }
@@ -993,7 +1038,7 @@ a:hover { color: var(--el-accent); }
 		padding: 16px 0 18px;
 	}
 	.el-main :has(> [class^="slide_"]) {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 		gap: 14px;
 	}
 	.el-main .content_v1_elements:has(img[src*="footer_img"]) div[style*="float:right"] {
