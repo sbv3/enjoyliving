@@ -69,7 +69,7 @@ $preview_first_page = in_array($request_path, array('/vorschau', '/vorschau/', '
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261230m" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261230o" />
 <script src="/Connections/jquery-1.9.1.js"></script>
 <script src="/site_26_1/css/preview.js?v=20261230h" defer></script>
 <?php
@@ -127,6 +127,7 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 			<?php echo el_preview_breadcrumbs($menu_id, $home_menu_id); ?>
 		</div>
 		<?php if ($child_links !== '') { ?>
+		<span class="el-trail-sep" aria-hidden="true">&gt;&gt;</span>
 		<div class="el-subnav menubar_submenu">
 			<?php echo $child_links; ?>
 		</div>

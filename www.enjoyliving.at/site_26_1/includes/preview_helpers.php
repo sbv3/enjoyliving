@@ -43,13 +43,22 @@ if (!function_exists('el_preview_child_links')) {
 		if (!is_array($children) || !isset($children['id']) || count($children['id']) === 0) {
 			return '';
 		}
-		$html = '';
+		$parts = array();
 		$count = count($children['id']);
 		for ($i = 0; $i < $count; $i++) {
 			if (!isset($children['googleurl'][$i], $children['description'][$i])) {
 				continue;
 			}
-			$html .= '<a class="submenu" href="' . htmlspecialchars(el_preview_href($children['googleurl'][$i]), ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($children['description'][$i], ENT_QUOTES, 'UTF-8') . '</a>';
+			$parts[] = '<a class="submenu" href="' . htmlspecialchars(el_preview_href($children['googleurl'][$i]), ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($children['description'][$i], ENT_QUOTES, 'UTF-8') . '</a>';
+		}
+		$html = '';
+		$last = count($parts) - 1;
+		for ($i = 0; $i <= $last; $i++) {
+			if ($i < $last) {
+				$html .= '<span class="el-subnav-item">' . $parts[$i] . '<span class="el-subnav-sep" aria-hidden="true">|</span></span>';
+			} else {
+				$html .= $parts[$i];
+			}
 		}
 		return $html;
 	}
