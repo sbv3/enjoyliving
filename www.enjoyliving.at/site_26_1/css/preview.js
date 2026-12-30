@@ -75,19 +75,14 @@
 	var searchToggle = document.getElementById("el-search-toggle");
 	var searchField = document.getElementById("el-search-field");
 	var header = document.querySelector(".el-header");
-	var headerRestTop = 10;
 	function updateHeaderRadius() {
 		if (!header) return;
-		if (window.scrollY <= 0) headerRestTop = Math.max(1, header.getBoundingClientRect().top);
-		var top = header.getBoundingClientRect().top;
-		var progress = Math.max(0, Math.min(1, 1 - (top / headerRestTop)));
-		var topRadius = Math.round(14 * (1 - progress) * 10) / 10;
 		var menuOpen = document.body.classList.contains("el-menu-open") && window.innerWidth < 1220;
 		if (menuOpen) {
-			header.style.borderRadius = topRadius + "px 0 0 14px";
+			header.style.borderRadius = "0 0 7px 0";
 			return;
 		}
-		header.style.borderRadius = topRadius + "px " + topRadius + "px 14px 14px";
+		header.style.borderRadius = "0 0 7px 7px";
 	}
 	updateHeaderRadius();
 	window.addEventListener("scroll", updateHeaderRadius, { passive: true });
