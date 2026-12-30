@@ -1725,6 +1725,8 @@ a.teaser_einleitung,
 .el-search-hit-body .teasertext {
 	overflow: visible;
 	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: break-word;
 }
 
 .el-search-hit-type {

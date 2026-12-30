@@ -93,26 +93,88 @@ if (!function_exists('el_preview_breadcrumbs')) {
 	}
 }
 
+if (!function_exists('el_preview_windows1252_bytes')) {
+	function el_preview_windows1252_bytes($text) {
+		if (function_exists('iconv')) {
+			$bytes = @iconv('UTF-8', 'Windows-1252', $text);
+			if ($bytes !== false) {
+				return $bytes;
+			}
+		}
+		if (function_exists('mb_convert_encoding')) {
+			$bytes = @mb_convert_encoding($text, 'Windows-1252', 'UTF-8');
+			if (is_string($bytes) && $bytes !== '') {
+				return $bytes;
+			}
+		}
+		return false;
+	}
+}
+
+if (!function_exists('el_preview_mojibake_bytes')) {
+	function el_preview_mojibake_bytes($text) {
+		$latin1 = @iconv('UTF-8', 'ISO-8859-1', $text);
+		if ($latin1 !== false) {
+			return $latin1;
+		}
+		return el_preview_windows1252_bytes($text);
+	}
+}
+
+if (!function_exists('el_preview_repair_mojibake')) {
+	function el_preview_repair_mojibake($html) {
+		if (!is_string($html) || $html === '' || !preg_match('/Ã|Â|â/u', $html)) {
+			return $html;
+		}
+		$length = function_exists('mb_strlen') ? mb_strlen($html, 'UTF-8') : strlen($html);
+		$out = '';
+		$i = 0;
+		while ($i < $length) {
+			$ch = function_exists('mb_substr') ? mb_substr($html, $i, 1, 'UTF-8') : $html[$i];
+			if ($ch === 'Ã' || $ch === 'Â' || $ch === 'â') {
+				$j = $i + 1;
+				while ($j < $length) {
+					$next = mb_substr($html, $j, 1, 'UTF-8');
+					$next_ord = function_exists('mb_ord') ? mb_ord($next, 'UTF-8') : null;
+					if ($next_ord !== null && $next_ord < 128) {
+						break;
+					}
+					if (el_preview_mojibake_bytes($next) === false) {
+						break;
+					}
+					$j++;
+				}
+				$chunk = mb_substr($html, $i, $j - $i, 'UTF-8');
+				$bytes = el_preview_mojibake_bytes($chunk);
+				if (is_string($bytes) && $bytes !== '' && preg_match('//u', $bytes) && (!function_exists('mb_check_encoding') || mb_check_encoding($bytes, 'UTF-8'))) {
+					$out .= $bytes;
+					$i = $j;
+					continue;
+				}
+			}
+			$out .= $ch;
+			$i++;
+		}
+		return $out;
+	}
+}
+
 if (!function_exists('el_preview_to_utf8')) {
 	function el_preview_to_utf8($html) {
 		if (!is_string($html) || $html === '') {
 			return $html;
 		}
-		if (function_exists('mb_check_encoding') && mb_check_encoding($html, 'UTF-8')) {
-			return $html;
-		}
-		if (@preg_match('//u', $html)) {
-			return $html;
-		}
-		if (function_exists('mb_convert_encoding')) {
-			return mb_convert_encoding($html, 'UTF-8', 'ISO-8859-1');
-		}
-		if (function_exists('iconv')) {
-			$converted = @iconv('ISO-8859-1', 'UTF-8//TRANSLIT', $html);
-			if ($converted !== false) {
-				return $converted;
+		$is_utf8 = (function_exists('mb_check_encoding') && mb_check_encoding($html, 'UTF-8')) || @preg_match('//u', $html);
+		if (!$is_utf8) {
+			if (function_exists('mb_convert_encoding')) {
+				$html = mb_convert_encoding($html, 'UTF-8', 'ISO-8859-1');
+			} elseif (function_exists('iconv')) {
+				$converted = @iconv('ISO-8859-1', 'UTF-8//TRANSLIT', $html);
+				if ($converted !== false) {
+					$html = $converted;
+				}
 			}
 		}
-		return $html;
+		return el_preview_repair_mojibake($html);
 	}
 }

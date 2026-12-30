@@ -93,8 +93,7 @@ if($used_menu_id!=""){
 				}
 				ob_start();
 				include $evalfile;
-				$seitencontentblock = ob_get_contents();
-				ob_end_clean();
+				$seitencontentblock = el_preview_to_utf8(ob_get_clean());
 							
 				if(strchr($zeiges->type,"in padding"))
 				{
