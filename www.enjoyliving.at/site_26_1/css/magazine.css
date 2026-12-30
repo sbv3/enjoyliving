@@ -1,16 +1,16 @@
 /* EnjoyLiving preview magazine layout. Production pages keep site_12_1 CSS. */
 
 :root {
-	--el-bg: #f4f6f8;
+	--el-bg: #8FA1B1;
 	--el-paper: #ffffff;
 	--el-ink: #23314A;
-	--el-muted: #627286;
+	--el-muted: #23314A;
 	--el-quiet: #8FA1B1;
-	--el-line: #8FA1B1;
+	--el-line: #DB8084;
 	--el-accent: #DB8084;
 	--el-accent-dark: #E19498;
-	--el-accent-text: #95626E;
-	--el-card: #e8eef2;
+	--el-accent-text: #23314A;
+	--el-card: #ffffff;
 	--el-header: #23314A;
 	--el-shadow: 0 10px 30px rgba(35, 49, 74, 0.10);
 	--el-radius: 14px;
@@ -133,7 +133,7 @@ a:hover { color: var(--el-accent-text); }
 	bottom: 0;
 	width: 0;
 	height: 2px;
-	background: #fff;
+	background: #DB8084;
 	transform: translateX(-50%);
 	transition: width 0.28s ease;
 }
