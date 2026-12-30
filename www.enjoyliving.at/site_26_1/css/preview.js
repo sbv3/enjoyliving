@@ -53,16 +53,18 @@
 	var searchToggle = document.getElementById("el-search-toggle");
 	var searchField = document.getElementById("el-search-field");
 	var header = document.querySelector(".el-header");
-	function updateHeaderStuck() {
+	var headerRestTop = 10;
+	function updateHeaderRadius() {
 		if (!header) return;
-		var stuck = window.scrollY > 0 && header.getBoundingClientRect().top <= 0.5;
-		var changed = header.classList.contains("is-stuck") !== stuck;
-		header.classList.toggle("is-stuck", stuck);
-		if (changed && typeof fitSearchField === "function") fitSearchField();
+		if (window.scrollY <= 0) headerRestTop = Math.max(1, header.getBoundingClientRect().top);
+		var top = header.getBoundingClientRect().top;
+		var progress = Math.max(0, Math.min(1, 1 - (top / headerRestTop)));
+		var topRadius = Math.round(18 * (1 - progress) * 10) / 10;
+		header.style.borderRadius = topRadius + "px " + topRadius + "px 18px 18px";
 	}
-	updateHeaderStuck();
-	window.addEventListener("scroll", updateHeaderStuck, { passive: true });
-	window.addEventListener("resize", updateHeaderStuck);
+	updateHeaderRadius();
+	window.addEventListener("scroll", updateHeaderRadius, { passive: true });
+	window.addEventListener("resize", updateHeaderRadius);
 	function setSearchOpen(open) {
 		searchForm.classList.toggle("is-open", open);
 		searchToggle.setAttribute("aria-expanded", open ? "true" : "false");

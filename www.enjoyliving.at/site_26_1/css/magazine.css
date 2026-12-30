@@ -57,10 +57,6 @@ a:hover { color: var(--el-accent); }
 	box-shadow: 0 8px 20px rgba(90, 42, 22, 0.18);
 	color: #fff;
 }
-.el-header.is-stuck {
-	margin: 0 calc(-1 * clamp(16px, 2.2vw, 36px)) 14px;
-	border-radius: 0 0 18px 18px;
-}
 
 .el-wordmark {
 	display: inline-flex;
@@ -1177,7 +1173,6 @@ a:hover { color: var(--el-accent); }
 @media (max-width: 979px) {
 	.el-page { width: 100%; margin-top: 0; padding-inline: 14px; }
 	.el-header { margin-inline: -4px; }
-	.el-header.is-stuck { margin-inline: -14px; }
 	.el-trail,
 	.el-subnav,
 	.menubar_submenu {
