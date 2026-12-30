@@ -1,7 +1,7 @@
 /* EnjoyLiving preview magazine layout. Production pages keep site_12_1 CSS. */
 
 :root {
-	--el-bg: #F4D9DA;
+	--el-bg: #F8E6E7;
 	--el-paper: #ffffff;
 	--el-ink: #23314A;
 	--el-muted: #23314A;
@@ -11,7 +11,7 @@
 	--el-accent-dark: #E19498;
 	--el-accent-text: #23314A;
 	--el-card: #ffffff;
-	--el-header: #23314A;
+	--el-header: #DB8084;
 	--el-shadow: 0 10px 30px rgba(35, 49, 74, 0.10);
 	--el-radius: 14px;
 	--el-serif: "Fraunces", Georgia, "Times New Roman", serif;
@@ -69,7 +69,7 @@ a.teaser_einleitung,
 	border: 0;
 	border-radius: 14px;
 	box-shadow: 0 8px 20px rgba(35, 49, 74, 0.18);
-	color: #fff;
+	color: #23314A;
 }
 
 .el-wordmark {
@@ -93,7 +93,7 @@ a.teaser_einleitung,
 	display: none;
 	appearance: none;
 	-webkit-appearance: none;
-	color: #fff;
+	color: #23314A;
 	background: transparent;
 }
 
@@ -129,7 +129,7 @@ a.teaser_einleitung,
 	align-items: center;
 	font-size: 14px;
 	font-weight: 600;
-	color: #fff;
+	color: #23314A;
 	white-space: nowrap;
 	padding: 4px 0 6px;
 }
@@ -141,7 +141,7 @@ a.teaser_einleitung,
 	bottom: 0;
 	width: 0;
 	height: 2px;
-	background: #DB8084;
+	background: #23314A;
 	transform: translateX(-50%);
 	transition: width 0.28s ease;
 }
@@ -152,7 +152,7 @@ a.teaser_einleitung,
 }
 
 .el-channel.is-active a,
-.el-channel a:hover { color: #fff; }
+.el-channel a:hover { color: #23314A; }
 
 .el-header-actions {
 	display: flex;
@@ -162,7 +162,7 @@ a.teaser_einleitung,
 	flex: 0 0 auto;
 }
 
-.el-icon-link { font-size: 15px; font-weight: 600; color: #fff; }
+.el-icon-link { font-size: 15px; font-weight: 600; color: #23314A; }
 
 .el-search {
 	display: flex;
@@ -183,7 +183,7 @@ a.teaser_einleitung,
 	padding: 0 8px;
 	border: 0;
 	background: transparent;
-	color: #fff;
+	color: #23314A;
 	font: inherit;
 	font-size: 15px;
 	font-weight: 600;
@@ -242,7 +242,7 @@ a.teaser_einleitung,
 }
 
 .el-share-status {
-	color: #fff;
+	color: #23314A;
 	font-size: 13px;
 	font-weight: 600;
 }
@@ -1131,25 +1131,25 @@ a.teaser_einleitung,
 		margin-right: calc(-1 * clamp(16px, 2.2vw, 36px));
 		border-top-right-radius: 0;
 		border-bottom-right-radius: 0;
-		background: #23314A;
+		background: #DB8084;
 		box-shadow: 0 8px 16px rgba(35, 49, 74, 0.12);
 	}
 	.el-header {
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		align-items: center;
 		gap: 8px 10px;
-		padding: 8px 12px;
+		padding: 6px 12px;
 	}
 	.el-wordmark {
 		display: inline-flex;
 		align-items: center;
-		min-height: 44px;
+		min-height: 0;
 		margin-right: auto;
 		max-width: min(250px, 62vw);
 	}
 	.el-wordmark img {
-		height: 66px;
+		height: 48px;
 	}
 	.el-nav { display: contents; }
 	.el-menu-toggle {
@@ -1165,7 +1165,7 @@ a.teaser_einleitung,
 		-webkit-appearance: none;
 		border: 0;
 		background: transparent;
-		color: #fff;
+		color: #23314A;
 		border-radius: 0;
 		padding: 0;
 		font: inherit;
@@ -1182,7 +1182,7 @@ a.teaser_einleitung,
 		flex-direction: column;
 		flex-wrap: nowrap;
 		gap: 0;
-		padding: 28px 18px 24px;
+		padding: 18px 18px 24px;
 		background: #23314A;
 		box-shadow: none;
 		overflow-y: auto;
@@ -1204,14 +1204,31 @@ a.teaser_einleitung,
 		color: #fff;
 	}
 	.el-channel a::after { display: none; }
-	.el-header-actions {
-		order: 2;
+	.el-channel-list > .el-header-actions {
+		order: 0;
 		display: flex;
 		align-items: center;
-		justify-content: flex-end;
-		gap: 8px;
-		margin-left: 0;
+		justify-content: flex-start;
+		gap: 4px;
+		margin: 0 0 8px;
+		padding: 0 0 10px;
+		width: 100%;
 		flex: 0 0 auto;
+	}
+	.el-channel-list .el-search {
+		flex: 1 1 auto;
+		justify-content: flex-start;
+		min-width: 0;
+	}
+	.el-channel-list .el-search-toggle,
+	.el-channel-list .el-icon-btn,
+	.el-channel-list .el-share-status {
+		color: #fff;
+	}
+	.el-channel-list .el-search.is-open .el-search-field {
+		width: min(148px, 38vw);
+		padding: 0 12px;
+		opacity: 1;
 	}
 	.el-icon-link,
 	.el-button {
@@ -1368,24 +1385,11 @@ a.teaser_einleitung,
 
 @media (max-width: 560px) {
 	.el-menu-toggle { order: 2; }
-	.el-header-actions {
-		order: 3;
-		flex: 1 0 100%;
-		justify-content: flex-start;
-		gap: 10px;
-	}
 	.el-channel-list { order: 4; }
 }
 
 @media (max-width: 1219px) {
 	html.el-ios .el-menu-toggle { order: 2; }
-	html.el-ios .el-header-actions {
-		order: 3;
-		flex: 1 0 100%;
-		justify-content: flex-end;
-		gap: 10px;
-		margin-left: 0;
-	}
 }
 
 @media (min-width: 980px) and (max-width: 1219px) {

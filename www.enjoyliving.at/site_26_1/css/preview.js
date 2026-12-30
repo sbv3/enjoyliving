@@ -11,9 +11,13 @@
 	}
 	function placeMenu() {
 		if (!nav || !channelList) return;
+		var headerBar = document.querySelector(".el-header");
+		var actions = document.querySelector(".el-header-actions");
 		if (window.innerWidth < 1220) {
 			if (channelList.parentNode !== document.body) document.body.appendChild(channelList);
+			if (actions && actions.parentNode !== channelList) channelList.insertBefore(actions, channelList.firstChild);
 		} else {
+			if (actions && headerBar && actions.parentNode !== headerBar) headerBar.appendChild(actions);
 			if (channelList.parentNode !== nav) nav.appendChild(channelList);
 			setMenuOpen(false);
 		}
