@@ -26,6 +26,8 @@ html, body {
 	font-size: 17px;
 	line-height: 1.6;
 	overflow-x: hidden;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
 
 img { max-width: 100%; height: auto; border: 0; }
@@ -378,6 +380,52 @@ a:hover { color: var(--el-accent); }
 .artikelbeschriftung {
 	color: var(--el-muted);
 	font-size: 14px;
+}
+
+.el-main .artikelbox {
+	float: left;
+	width: 220px;
+	max-width: 42%;
+	margin: 0 18px 16px 0;
+}
+
+.el-main .artikelbox > div[style*="width:200px"] {
+	width: 100% !important;
+}
+
+.el-main .artikelbox img,
+.el-main .artikelbild img,
+.el-main img.artikelbild {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	border-radius: 12px;
+}
+
+.el-main .artikelbox b,
+.el-main .artikelbox b[style*="color"],
+.el-main b[style*="73ACE1"],
+.el-main [style*="color:#73ACE1"],
+.el-main [style*="color: #73ACE1"] {
+	color: var(--el-ink) !important;
+}
+
+.el-main .artikelbox .teasertext,
+.el-main .artikelbox a {
+	color: var(--el-ink);
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.el-main .artikeltext {
+	overflow-wrap: break-word;
+}
+
+.el-main .image_teaser img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
 }
 
 .el-main .teaser_parent {
@@ -1001,7 +1049,8 @@ a:hover { color: var(--el-accent); }
 	.el-main, .basislayout_contentcontainer1 { padding: 16px 12px 20px; }
 	.el-sidebar-card { padding: 16px 12px 14px; }
 	.titel { font-size: 30px; }
-	.einleitung { font-size: 18px; }
+	.el-main .content_v1_elements .einleitung,
+	.einleitung { font-size: 17px; }
 	.el-main .teaser_box,
 	.el-main [class*="teaser_management_box"],
 	.el-main #texte_container,
@@ -1051,6 +1100,44 @@ a:hover { color: var(--el-accent); }
 		padding-bottom: 12px;
 	}
 	.el-main .teaser_einleitung { font-size: 20px; }
+}
+
+@media (max-width: 700px) {
+	.el-main .artikelbox,
+	.el-main .artikelbild,
+	.el-main img.artikelbild {
+		float: none !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		margin: 0 0 16px;
+	}
+	.el-main .artikeltext,
+	.el-main .clear_left {
+		clear: both;
+	}
+	.el-main .artikeltext,
+	.el-main .artikeltext p,
+	.el-main .content_v1_elements p {
+		font-size: 16px;
+		line-height: 1.55;
+	}
+	.el-dropcap::first-letter {
+		font-size: 40px;
+		line-height: 0.86;
+		padding: 2px 6px 0 0;
+	}
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+	.el-main .image_teaser img,
+	.el-main .artikelbild img,
+	.el-main img.artikelbild {
+		width: 100% !important;
+		max-height: 46vh;
+		height: auto !important;
+		object-fit: cover;
+		object-position: center;
+	}
 }
 
 @media (max-width: 560px) {
