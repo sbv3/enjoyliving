@@ -56,7 +56,9 @@
 	function updateHeaderStuck() {
 		if (!header) return;
 		var stuck = window.scrollY > 0 && header.getBoundingClientRect().top <= 0.5;
+		var changed = header.classList.contains("is-stuck") !== stuck;
 		header.classList.toggle("is-stuck", stuck);
+		if (changed && typeof fitSearchField === "function") fitSearchField();
 	}
 	updateHeaderStuck();
 	window.addEventListener("scroll", updateHeaderStuck, { passive: true });

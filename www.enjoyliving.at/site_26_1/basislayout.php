@@ -56,8 +56,6 @@ if (checkBot($user_agent)) { $bot = 1; } else { $bot = 0; }
 $newsletter_href = el_preview_href('/newsletter/');
 $search_href = el_preview_href('/suche/');
 $home_href = el_preview_href('/home.html');
-$request_path = parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH);
-$preview_first_page = in_array($request_path, array('/vorschau', '/vorschau/', '/vorschau/home.html'), true);
 ?>
 <!DOCTYPE html>
 <html lang="de">
@@ -69,9 +67,9 @@ $preview_first_page = in_array($request_path, array('/vorschau', '/vorschau/', '
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261230p" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20261230q" />
 <script src="/Connections/jquery-1.9.1.js"></script>
-<script src="/site_26_1/css/preview.js?v=20261230j" defer></script>
+<script src="/site_26_1/css/preview.js?v=20261230k" defer></script>
 <?php
 $location = mysql_query("select metatag_title, metatag_keywords, metatag_description from menu where id='$menu_id'") or die ("x2");
 while ($locationshow = mysql_fetch_object($location)) {
@@ -92,9 +90,6 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 </script>
 </head>
 <body class="basislayout_body el-preview">
-<?php if (!$preview_first_page) { ?>
-<div class="el-preview-banner">Vorschau des neuen Magazinlayouts. Die Live-Seite bleibt unverändert.</div>
-<?php } ?>
 <div class="el-page">
 	<header class="el-header">
 		<a class="el-wordmark" href="<?php echo htmlspecialchars($home_href, ENT_QUOTES, 'UTF-8'); ?>"><img src="/site_26_1/css/enjoyliving-logo-white.png" alt="EnjoyLiving" width="431" height="125" /></a>

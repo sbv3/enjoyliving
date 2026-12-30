@@ -35,15 +35,6 @@ img { max-width: 100%; height: auto; border: 0; }
 a { color: var(--el-ink); text-decoration: none; }
 a:hover { color: var(--el-accent); }
 
-.el-preview-banner {
-	background: var(--el-accent);
-	color: #fff;
-	text-align: center;
-	font-size: 13px;
-	letter-spacing: 0.02em;
-	padding: 8px 16px;
-}
-
 .el-page {
 	width: 100%;
 	margin: 0 0 48px;
@@ -58,7 +49,7 @@ a:hover { color: var(--el-accent); }
 	align-items: center;
 	flex-wrap: nowrap;
 	gap: 16px;
-	margin: 0 calc(-1 * clamp(16px, 2.2vw, 36px)) 14px;
+	margin: 10px calc(10px - clamp(16px, 2.2vw, 36px)) 14px;
 	padding: 10px clamp(16px, 2.2vw, 36px);
 	background: #b67a5e;
 	border: 0;
@@ -67,6 +58,7 @@ a:hover { color: var(--el-accent); }
 	color: #fff;
 }
 .el-header.is-stuck {
+	margin: 0 calc(-1 * clamp(16px, 2.2vw, 36px)) 14px;
 	border-radius: 0 0 18px 18px;
 }
 
@@ -1184,7 +1176,8 @@ a:hover { color: var(--el-accent); }
 
 @media (max-width: 979px) {
 	.el-page { width: 100%; margin-top: 0; padding-inline: 14px; }
-	.el-header { margin-inline: -14px; }
+	.el-header { margin-inline: -4px; }
+	.el-header.is-stuck { margin-inline: -14px; }
 	.el-trail,
 	.el-subnav,
 	.menubar_submenu {
