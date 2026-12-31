@@ -62,8 +62,84 @@ if (!function_exists('shop_text')) {
 	}
 }
 
+if (!function_exists('shop_catalog_from_file')) {
+	function shop_catalog_from_file($path) {
+		static $loaded = null;
+		if ($loaded !== null) {
+			return $loaded;
+		}
+		$loaded = array();
+		if (!is_file($path)) {
+			return $loaded;
+		}
+		$raw = json_decode((string)file_get_contents($path), true);
+		if (!is_array($raw) || empty($raw['products']) || !is_array($raw['products'])) {
+			return $loaded;
+		}
+		$img_base = '/site_26_1/shop_media/liabgmocht/';
+		foreach ($raw['products'] as $product) {
+			if (empty($product['slug'])) {
+				continue;
+			}
+			$images = array();
+			if (!empty($product['images']) && is_array($product['images'])) {
+				foreach ($product['images'] as $file) {
+					$file = basename((string)$file);
+					if ($file !== '') {
+						$images[] = $img_base . $file;
+					}
+				}
+			}
+			if (!$images) {
+				$images[] = $img_base . 'placeholder.jpg';
+			}
+			$slug = (string)$product['slug'];
+			$loaded[$slug] = array(
+				'slug' => $slug,
+				'sku' => isset($product['sku']) ? (string)$product['sku'] : '',
+				'name' => isset($product['name']) ? (string)$product['name'] : $slug,
+				'category' => isset($product['category']) ? (string)$product['category'] : 'schmuck',
+				'subcategory' => isset($product['subcategory']) ? (string)$product['subcategory'] : '',
+				'categories' => isset($product['categories']) && is_array($product['categories']) ? $product['categories'] : array(),
+				'price' => isset($product['price']) ? (float)$product['price'] : 0,
+				'old_price' => isset($product['old_price']) ? (float)$product['old_price'] : 0,
+				'stock' => isset($product['stock']) ? (string)$product['stock'] : 'Sofort versandfertig, Lieferzeit ca. 1-3 Werktage',
+				'image' => $images[0],
+				'images' => $images,
+				'short' => isset($product['short']) ? (string)$product['short'] : '',
+				'description' => isset($product['description']) ? (string)$product['description'] : '',
+				'details' => isset($product['details']) && is_array($product['details']) ? $product['details'] : array(),
+				'promo' => !empty($product['promo']),
+				'featured' => !empty($product['featured']),
+			);
+		}
+		return $loaded;
+	}
+}
+
+if (!function_exists('shop_store')) {
+	function shop_store() {
+		static $store = null;
+		if ($store !== null) {
+			return $store;
+		}
+		$store = array('products' => array(), 'articles' => array(), 'pages' => array(), 'logo' => '');
+		if (!defined('EL_SHOP_CATALOG') || !is_file(EL_SHOP_CATALOG)) {
+			return $store;
+		}
+		$raw = json_decode((string)file_get_contents(EL_SHOP_CATALOG), true);
+		if (is_array($raw)) {
+			$store = $raw;
+		}
+		return $store;
+	}
+}
+
 if (!function_exists('shop_catalog')) {
 	function shop_catalog() {
+		if (defined('EL_SHOP_CATALOG')) {
+			return shop_catalog_from_file(EL_SHOP_CATALOG);
+		}
 		$img = '/site_26_1/shop_media/';
 		return array(
 			'honig' => array(
@@ -189,7 +265,7 @@ if (!function_exists('shop_products')) {
 	function shop_products($category = '', $only = '') {
 		$list = array();
 		foreach (shop_catalog() as $product) {
-			if ($category !== '' && $category !== 'alle' && $product['category'] !== $category) {
+			if ($category !== '' && $category !== 'alle' && !shop_product_in_category($product, $category)) {
 				continue;
 			}
 			if ($only === 'promo' && empty($product['promo'])) {
@@ -222,6 +298,23 @@ if (!function_exists('shop_sort_products')) {
 	}
 }
 
+if (!function_exists('shop_product_in_category')) {
+	function shop_product_in_category($product, $category) {
+		if ($product['category'] === $category || (isset($product['subcategory']) && $product['subcategory'] === $category)) {
+			return true;
+		}
+		if (!empty($product['categories']) && is_array($product['categories'])) {
+			foreach ($product['categories'] as $path) {
+				$path = trim((string)$path, '/');
+				if ($path === $category || strpos($path, $category . '/') === 0 || substr($path, -strlen('/' . $category)) === '/' . $category) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+}
+
 if (!function_exists('shop_category_label')) {
 	function shop_category_label($category) {
 		$labels = array(
@@ -230,8 +323,31 @@ if (!function_exists('shop_category_label')) {
 			'genuss' => 'Tee & Genuss',
 			'bewegung' => 'Bewegung',
 			'geschenke' => 'Geschenke',
+			'schmuck' => 'Schmuck',
+			'kleine-nettigkeiten' => 'Kleine Nettigkeiten',
+			'geschenkeboxen' => 'Geschenkeboxen',
+			'genussvolles' => 'Genussvolles',
+			'ostern' => 'Ostern',
+			'halsketten' => 'Halsketten',
+			'weihnachten' => 'Weihnachten',
+			'standard' => 'Standard',
+			'statement' => 'Statement',
+			'vintage' => 'Vintage',
+			'herzklopfen' => 'Herzklopfen',
+			'farbenfroh' => 'Farbenfroh',
+			'1001-nacht' => '1001 Nacht',
+			'bestseller' => 'Bestseller',
 		);
 		return isset($labels[$category]) ? $labels[$category] : 'Alle Produkte';
+	}
+}
+
+if (!function_exists('shop_overview_categories')) {
+	function shop_overview_categories() {
+		if (defined('EL_SHOP_CATALOG')) {
+			return array('alle', 'schmuck', 'kleine-nettigkeiten', 'geschenkeboxen', 'genussvolles');
+		}
+		return array('alle', 'pflege', 'genuss', 'bewegung', 'geschenke');
 	}
 }
 
@@ -315,7 +431,8 @@ if (!function_exists('shop_shipping_cost')) {
 		if ($subtotal >= $free_from) {
 			return 0;
 		}
-		return ($country === 'DE') ? 6.90 : 4.30;
+		$de = (defined('EL_SHOP_BASE') && EL_SHOP_BASE === '/vorschau3') ? 11.30 : 6.90;
+		return ($country === 'DE') ? $de : 4.30;
 	}
 }
 
@@ -332,6 +449,15 @@ if (!function_exists('shop_demo_orders')) {
 		$honig = shop_product('honig');
 		$kerze = shop_product('kerze');
 		$tee = shop_product('tee');
+		if (!$honig || !$kerze || !$tee) {
+			$fallback = array_values(shop_catalog());
+			$honig = isset($fallback[0]) ? $fallback[0] : null;
+			$kerze = isset($fallback[1]) ? $fallback[1] : $honig;
+			$tee = isset($fallback[2]) ? $fallback[2] : $honig;
+		}
+		if (!$honig) {
+			return array();
+		}
 		return array(
 			array(
 				'id' => 'EL-2026-1042',
@@ -351,12 +477,12 @@ if (!function_exists('shop_demo_orders')) {
 					'country' => 'Österreich',
 				),
 				'items' => array(
-					array('product' => $honig, 'qty' => 2, 'line' => 17.80),
-					array('product' => $kerze, 'qty' => 1, 'line' => 14.90),
+					array('product' => $honig, 'qty' => 2, 'line' => $honig['price'] * 2),
+					array('product' => $kerze, 'qty' => 1, 'line' => $kerze['price']),
 				),
-				'subtotal' => 32.70,
+				'subtotal' => ($honig['price'] * 2) + $kerze['price'],
 				'shipping' => 4.30,
-				'total' => 37.00,
+				'total' => ($honig['price'] * 2) + $kerze['price'] + 4.30,
 			),
 			array(
 				'id' => 'EL-2026-0988',
@@ -376,11 +502,11 @@ if (!function_exists('shop_demo_orders')) {
 					'country' => 'Österreich',
 				),
 				'items' => array(
-					array('product' => $tee, 'qty' => 3, 'line' => 19.50),
+					array('product' => $tee, 'qty' => 3, 'line' => $tee['price'] * 3),
 				),
-				'subtotal' => 19.50,
+				'subtotal' => $tee['price'] * 3,
 				'shipping' => 4.30,
-				'total' => 23.80,
+				'total' => ($tee['price'] * 3) + 4.30,
 			),
 		);
 	}

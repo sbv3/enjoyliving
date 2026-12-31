@@ -32,7 +32,7 @@ $products = shop_sort_products(shop_products($category), $sort);
 		</form>
 	</div>
 	<nav class="shop-cats" aria-label="Produktgruppen">
-		<?php foreach (array('alle', 'pflege', 'genuss', 'bewegung', 'geschenke') as $cat) { ?>
+		<?php foreach (shop_overview_categories() as $cat) { ?>
 			<a class="<?php echo $category === $cat ? 'is-active' : ''; ?>" href="<?php echo shop_h(shop_href('/shop.html' . ($cat === 'alle' ? '' : '?kategorie=' . $cat))); ?>"><?php echo shop_h(shop_category_label($cat)); ?></a>
 		<?php } ?>
 	</nav>

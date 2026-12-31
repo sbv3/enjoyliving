@@ -64,7 +64,7 @@ $missing = max(0, 70 - $subtotal);
 		<div class="shop-sumbox">
 			<div>
 				<p>Versandkosten Österreich: <?php echo shop_h(shop_money(4.30)); ?>, ab € 70,00 frei.</p>
-				<p>Deutschland: <?php echo shop_h(shop_money(6.90)); ?>, ab € 100,00 frei.</p>
+				<p>Deutschland: <?php echo shop_h(shop_money(shop_shipping_cost(1, 'DE'))); ?>, ab € 100,00 frei.</p>
 			</div>
 			<dl>
 				<div><dt>Summe:</dt><dd><?php echo shop_h(shop_money($subtotal)); ?> *</dd></div>
