@@ -275,8 +275,8 @@ $search_q = isset($_GET['q']) ? (string)$_GET['q'] : '';
 			<button type="button" class="liab-foot-toggle">Sie finden uns auch bei <span>+</span></button>
 			<h2>Sie finden uns auch bei</h2>
 			<p class="liab-social">
-				<a class="liab-social-fb" href="https://www.facebook.com/" rel="noopener noreferrer">f</a>
-				<a class="liab-social-ig" href="https://www.instagram.com/" rel="noopener noreferrer">◎</a>
+				<a class="liab-social-fb" href="https://www.facebook.com/liabgmocht" title="Facebook" rel="noopener noreferrer"><span>Facebook</span></a>
+				<a class="liab-social-ig" href="https://www.instagram.com/liabgmocht/" title="Instagram" rel="noopener noreferrer"><span>Instagram</span></a>
 			</p>
 		</section>
 		<section class="liab-foot-col">

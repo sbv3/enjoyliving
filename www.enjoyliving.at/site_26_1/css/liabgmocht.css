@@ -175,20 +175,42 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* Home */
+.el-liab-home .liab-main {
+	max-width: none;
+	padding: 0 0 48px;
+}
+.el-liab-home .liab-home-row {
+	max-width: 1180px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 24px;
+	padding-right: 24px;
+}
 .liab-hero {
 	display: grid;
-	grid-template-columns: 1.15fr 0.85fr;
-	align-items: center;
-	gap: 24px;
+	grid-template-columns: 7fr 5fr;
+	align-items: stretch;
+	gap: 0;
 	margin: 0 0 42px;
+	width: 100%;
 }
 .liab-hero > img {
 	display: block;
 	width: 100%;
-	height: 340px;
+	height: 350px;
 	object-fit: cover;
+	object-position: center center;
 }
-.liab-hero-copy { text-align: center; padding: 12px 20px; }
+.liab-hero-copy {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 12px 24px;
+	max-width: 360px;
+	margin: 0 auto;
+}
 .liab-easter-script {
 	display: block;
 	width: 120px;
@@ -606,7 +628,7 @@ button, input, select, textarea { font-family: inherit; }
 	margin: 0 auto;
 	padding: 36px 24px 20px;
 	display: grid;
-	grid-template-columns: 1.1fr 1.3fr 1.2fr 1fr;
+	grid-template-columns: repeat(4, 1fr);
 	gap: 28px 28px;
 }
 .liab-footer-grid .liab-foot-col:nth-child(1) { grid-column: 1; }
@@ -621,25 +643,40 @@ button, input, select, textarea { font-family: inherit; }
 .liab-foot-col li a::before { content: "· "; }
 .liab-foot-contact { grid-column: 1; }
 .liab-foot-toggle { display: none; }
+.liab-social { overflow: hidden; }
 .liab-social a {
-	display: inline-flex;
-	width: 32px;
-	height: 32px;
-	align-items: center;
-	justify-content: center;
-	color: #fff;
-	margin-right: 6px;
-	font-weight: 700;
+	display: inline-block;
+	width: 40px;
+	height: 40px;
+	margin: 2% 3% 1% 0;
+	border: 1px solid rgba(0, 0, 0, 0.07);
+	box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.05);
+	text-indent: -10000px;
+	overflow: hidden;
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: 70% auto;
+	float: left;
 }
-.liab-social-fb { background: #3b5998; }
-.liab-social-ig { background: #c13584; }
+.liab-social-fb {
+	background-color: #3b5998;
+	background-image: url("/site_26_1/liab_media/icon-facebook.svg");
+}
+.liab-social-ig {
+	background-color: #d93175;
+	background-image: url("/site_26_1/liab_media/icon-instagram.svg");
+}
 .liab-pay,
-.liab-ship { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.liab-ship { overflow: hidden; }
 .liab-pay img,
 .liab-ship img {
-	display: block;
-	width: 85px;
-	height: 43px;
+	display: inline-block;
+	float: left;
+	width: 30%;
+	max-width: 100px;
+	height: auto;
+	margin: 2% 3% 1% 0;
+	border: 1px solid rgba(0, 0, 0, 0.05);
 	background: #fff;
 }
 .liab-copy {
@@ -788,9 +825,14 @@ button, input, select, textarea { font-family: inherit; }
 	.liab-backdrop[hidden] { display: none; }
 
 	.liab-main { padding: 16px 14px 28px; }
+	.el-liab-home .liab-main { padding: 0 0 28px; }
+	.el-liab-home .liab-home-row { padding-left: 14px; padding-right: 14px; }
 	.liab-hero { grid-template-columns: 1fr; }
-	.liab-hero > img { height: 210px; }
+	.liab-hero > img { height: 350px; }
+	.liab-hero-copy { max-width: none; padding: 18px 16px 8px; }
 	.liab-easter-script { width: 110px; height: auto; }
+	.liab-pay img,
+	.liab-ship img { max-width: 140px; }
 	.liab-home-grid,
 	.shop-teaser-grid { grid-template-columns: 1fr; }
 	.el-liab-category .shop-grid,
