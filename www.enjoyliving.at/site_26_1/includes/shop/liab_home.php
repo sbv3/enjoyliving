@@ -25,7 +25,7 @@ $GLOBALS['el_liab_plain_cards'] = true;
 		<div class="liab-hero">
 			<img src="<?php echo shop_h($img . $hero); ?>" alt="Liabgmocht Osterkollektion" />
 			<div class="liab-hero-copy">
-				<p class="liab-script">Happy Easter</p>
+				<img class="liab-easter-script" src="/site_26_1/liab_media/happyeaster.jpg" alt="Unsere Oster-Kollektion Logo" />
 				<p>Ostern steht vor der Tür!</p>
 				<h1>Unsere Oster-Kollektion</h1>
 				<p>Entdecken Sie jetzt unsere diesjährige Osterkollektion</p>

@@ -283,16 +283,16 @@ $search_q = isset($_GET['q']) ? (string)$_GET['q'] : '';
 			<button type="button" class="liab-foot-toggle">Unsere Zahlungsarten <span>+</span></button>
 			<h2>Unsere Zahlungsarten</h2>
 			<p class="liab-pay">
-				<span class="liab-pay-mc">Mastercard</span>
-				<span class="liab-pay-sofort">Sofort.</span>
-				<span class="liab-pay-visa">VISA</span>
-				<span class="liab-pay-vor">VORKASSE</span>
+				<img src="/site_26_1/liab_media/pay-mastercard.svg" alt="Mastercard" />
+				<img src="/site_26_1/liab_media/pay-sofort.svg" alt="Sofortüberweisung" />
+				<img src="/site_26_1/liab_media/pay-visa.svg" alt="VISA" />
+				<img src="/site_26_1/liab_media/pay-vorkasse.svg" alt="Vorkasse" />
 			</p>
 		</section>
 		<section class="liab-foot-col">
 			<button type="button" class="liab-foot-toggle">Wir versenden mit: <span>+</span></button>
 			<h2>Wir versenden mit:</h2>
-			<p class="liab-ship"><span>dpd</span></p>
+			<p class="liab-ship"><img src="/site_26_1/liab_media/ship-dpd.svg" alt="DPD" /></p>
 		</section>
 	</div>
 	<div class="liab-copy">
