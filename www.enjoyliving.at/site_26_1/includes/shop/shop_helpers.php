@@ -34,6 +34,12 @@ if (!function_exists('shop_base')) {
 	}
 }
 
+if (!function_exists('shop_is_liab')) {
+	function shop_is_liab() {
+		return defined('EL_SHOP_BASE') && EL_SHOP_BASE === '/vorschau3';
+	}
+}
+
 if (!function_exists('shop_href')) {
 	function shop_href($path) {
 		$path = '/' . ltrim((string)$path, '/');
@@ -428,6 +434,9 @@ if (!function_exists('shop_shipping_cost')) {
 			return 0;
 		}
 		$free_from = ($country === 'DE') ? 100 : 70;
+		if (shop_is_liab() && $country !== 'DE') {
+			$free_from = 50;
+		}
 		if ($subtotal >= $free_from) {
 			return 0;
 		}
@@ -609,6 +618,15 @@ if (!function_exists('shop_handle_request')) {
 		}
 		if ($action === 'add') {
 			$slug = isset($_POST['slug']) ? (string)$_POST['slug'] : (isset($_GET['slug']) ? (string)$_GET['slug'] : '');
+			if ($slug === '' && !empty($_POST['sku'])) {
+				$sku = strtoupper(trim((string)$_POST['sku']));
+				foreach (shop_catalog() as $candidate) {
+					if (strtoupper((string)$candidate['sku']) === $sku) {
+						$slug = $candidate['slug'];
+						break;
+					}
+				}
+			}
 			$qty = isset($_POST['qty']) ? (int)$_POST['qty'] : 1;
 			shop_cart_add($slug, $qty);
 			header('Location: ' . shop_href('/shop/warenkorb.html'));
@@ -684,9 +702,80 @@ if (!function_exists('shop_handle_request')) {
 	}
 }
 
+if (!function_exists('shop_liab_listing_order')) {
+	function shop_liab_listing_order($products, $category) {
+		$store = shop_store();
+		$path = '/' . $category;
+		if ($category === 'alle' || $category === '') {
+			$path = '/schmuck';
+		}
+		$listing = array();
+		if (!empty($store['pages'][$path]['listing']) && is_array($store['pages'][$path]['listing'])) {
+			$listing = $store['pages'][$path]['listing'];
+		}
+		$rank = array();
+		foreach ($listing as $index => $url) {
+			$path = (string)parse_url((string)$url, PHP_URL_PATH);
+			if (preg_match('#/([0-9]+)/([^/]+)$#', $path, $match)) {
+				$rank[$match[2] . '-' . $match[1]] = $index;
+				$rank['id:' . $match[1]] = $index;
+			}
+		}
+		usort($products, function ($a, $b) use ($rank) {
+			$left = 1000;
+			$right = 1000;
+			if (isset($rank[$a['slug']])) {
+				$left = $rank[$a['slug']];
+			} elseif (preg_match('/-([0-9]+)$/', $a['slug'], $match) && isset($rank['id:' . $match[1]])) {
+				$left = $rank['id:' . $match[1]];
+			}
+			if (isset($rank[$b['slug']])) {
+				$right = $rank[$b['slug']];
+			} elseif (preg_match('/-([0-9]+)$/', $b['slug'], $match) && isset($rank['id:' . $match[1]])) {
+				$right = $rank['id:' . $match[1]];
+			}
+			if ($left === $right) {
+				return strcasecmp($a['name'], $b['name']);
+			}
+			return $left <=> $right;
+		});
+		return $products;
+	}
+}
+
 if (!function_exists('shop_product_card')) {
 	function shop_product_card($product, $with_cart = false) {
 		$href = shop_href('/shop/' . $product['slug'] . '.html');
+		if (shop_is_liab()) {
+			?>
+			<article class="shop-card liab-card">
+				<a class="shop-card-image" href="<?php echo shop_h($href); ?>">
+					<img src="<?php echo shop_h($product['image']); ?>" alt="<?php echo shop_h($product['name']); ?>" />
+				</a>
+				<h3><a href="<?php echo shop_h($href); ?>"><?php echo shop_h($product['name']); ?></a></h3>
+				<p class="shop-price">
+					<?php if (!empty($product['old_price']) && (float)$product['old_price'] > (float)$product['price']) { ?>
+						<span class="shop-price-old"><?php echo shop_h(shop_money($product['old_price'])); ?> *</span>
+					<?php } ?>
+					<span><?php echo shop_h(shop_money($product['price'])); ?> *</span>
+				</p>
+				<?php if ($with_cart) { ?>
+					<form method="post" action="<?php echo shop_h($href); ?>">
+						<input type="hidden" name="shop_action" value="add" />
+						<input type="hidden" name="slug" value="<?php echo shop_h($product['slug']); ?>" />
+						<input type="hidden" name="qty" value="1" />
+						<button type="submit" class="shop-btn shop-btn-dark">In den Warenkorb</button>
+					</form>
+				<?php } elseif (empty($GLOBALS['el_liab_plain_cards'])) { ?>
+					<p class="shop-card-links">
+						<a href="<?php echo shop_h($href); ?>">⇄ Vergleichen</a>
+						<a href="<?php echo shop_h(shop_href('/shop/konto.html')); ?>">♡ Merken</a>
+					</p>
+				<?php } ?>
+			</article>
+			<?php
+			return;
+		}
 		?>
 		<article class="shop-card">
 			<a class="shop-card-image" href="<?php echo shop_h($href); ?>">
@@ -694,7 +783,7 @@ if (!function_exists('shop_product_card')) {
 			</a>
 			<h3><a href="<?php echo shop_h($href); ?>"><?php echo shop_h($product['name']); ?></a></h3>
 			<p class="shop-price">
-				<?php if (!empty($product['old_price'])) { ?>
+				<?php if (!empty($product['old_price']) && (float)$product['old_price'] > (float)$product['price']) { ?>
 					<span class="shop-price-old"><?php echo shop_h(shop_money($product['old_price'])); ?> *</span>
 				<?php } ?>
 				<span class="<?php echo !empty($product['old_price']) ? 'shop-price-sale' : ''; ?>"><?php echo shop_h(shop_money($product['price'])); ?> *</span>

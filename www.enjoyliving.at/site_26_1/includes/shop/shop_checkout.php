@@ -19,14 +19,29 @@ if (function_exists('visitor_current')) {
 }
 ?>
 <section class="shop-checkout">
-	<ol class="shop-steps">
-		<li class="is-done">1 Einkaufswagen</li>
-		<li class="<?php echo $step === 2 ? 'is-active' : ($step > 2 ? 'is-done' : ''); ?>">2 Ihre Adresse</li>
-		<li class="<?php echo $step === 3 ? 'is-active' : ($step > 3 ? 'is-done' : ''); ?>">3 Zahlungsart &amp; Versandart</li>
-		<li class="<?php echo $step === 4 ? 'is-active' : ''; ?>">4 Prüfen und Bestellen</li>
-	</ol>
+	<?php if (shop_is_liab()) { ?>
+		<ol class="shop-steps">
+			<li class="is-done" data-step="1">Einkaufswagen</li>
+			<li class="<?php echo $step === 2 ? 'is-active' : ($step > 2 ? 'is-done' : ''); ?>" data-step="2">Ihre Adresse</li>
+			<li class="<?php echo $step === 3 ? 'is-active' : ($step > 3 ? 'is-done' : ''); ?>" data-step="3">Zahlungsart &amp; Versandart</li>
+			<li class="<?php echo $step === 4 ? 'is-active' : ''; ?>" data-step="4">Prüfen und Bestellen</li>
+		</ol>
+	<?php } else { ?>
+		<ol class="shop-steps">
+			<li class="is-done">1 Einkaufswagen</li>
+			<li class="<?php echo $step === 2 ? 'is-active' : ($step > 2 ? 'is-done' : ''); ?>">2 Ihre Adresse</li>
+			<li class="<?php echo $step === 3 ? 'is-active' : ($step > 3 ? 'is-done' : ''); ?>">3 Zahlungsart &amp; Versandart</li>
+			<li class="<?php echo $step === 4 ? 'is-active' : ''; ?>">4 Prüfen und Bestellen</li>
+		</ol>
+	<?php } ?>
 
 	<?php if ($step <= 2) { ?>
+		<?php if (shop_is_liab()) { ?>
+			<select class="liab-checkout-switch" id="liab-checkout-switch" aria-label="Kundenart">
+				<option value="login">Ich bin bereits Kunde</option>
+				<option value="guest">Ich bin Neukunde</option>
+			</select>
+		<?php } ?>
 		<div class="shop-checkout-grid">
 			<div class="shop-panel">
 				<h2>Ich bin bereits Kunde</h2>
@@ -34,10 +49,10 @@ if (function_exists('visitor_current')) {
 					<p>Angemeldet als <?php echo shop_h($visitor['username']); ?>.</p>
 					<p>Die Bestellung wird diesem Konto zugeordnet, sobald das Shop-Backend angebunden ist.</p>
 				<?php } else { ?>
-					<p>Einloggen mit Benutzername und Passwort.</p>
+					<p><?php echo shop_is_liab() ? 'Einloggen mit Ihrer E-Mail-Adresse und Ihrem Passwort' : 'Einloggen mit Benutzername und Passwort.'; ?></p>
 					<form method="post" action="<?php echo shop_h(shop_href('/shop/konto.html')); ?>" class="shop-form">
-						<label>Benutzer<input type="text" name="form_username" /></label>
-						<label>Passwort<input type="password" name="form_password" /></label>
+						<label><?php echo shop_is_liab() ? '' : 'Benutzer'; ?><input type="text" name="form_username" placeholder="<?php echo shop_is_liab() ? 'Ihre E-Mail-Adresse' : ''; ?>" /></label>
+						<label><?php echo shop_is_liab() ? '' : 'Passwort'; ?><input type="password" name="form_password" placeholder="<?php echo shop_is_liab() ? 'Ihr Passwort' : ''; ?>" /></label>
 						<p><a href="<?php echo shop_h(shop_href('/shop/konto.html?task=forgot_pwd')); ?>">Passwort vergessen?</a></p>
 						<p class="shop-form-actions"><button type="submit" class="shop-btn">Anmelden ›</button></p>
 					</form>
@@ -47,37 +62,55 @@ if (function_exists('visitor_current')) {
 				<h2>Ich bin Neukunde</h2>
 				<form method="post" action="<?php echo shop_h(shop_href('/shop/kasse.html')); ?>" class="shop-form">
 					<input type="hidden" name="shop_action" value="checkout_address" />
-					<label>Ich bin*
+					<label><?php echo shop_is_liab() ? '' : 'Ich bin*'; ?>
 						<select name="customer_type" required>
-							<option value="privat">Privatkunde</option>
+							<option value="privat"><?php echo shop_is_liab() ? 'Ich bin*' : 'Privatkunde'; ?></option>
 							<option value="firma">Firma</option>
 						</select>
 					</label>
-					<label>Anrede*
+					<label><?php echo shop_is_liab() ? '' : 'Anrede*'; ?>
 						<select name="salutation" required>
-							<option value="">Bitte wählen</option>
+							<option value=""><?php echo shop_is_liab() ? 'Anrede*' : 'Bitte wählen'; ?></option>
 							<option value="frau">Frau</option>
 							<option value="herr">Herr</option>
 						</select>
 					</label>
-					<label>Vorname*<input type="text" name="firstname" required value="<?php echo shop_h(isset($checkout['firstname']) ? $checkout['firstname'] : ''); ?>" /></label>
-					<label>Nachname*<input type="text" name="lastname" required value="<?php echo shop_h(isset($checkout['lastname']) ? $checkout['lastname'] : ''); ?>" /></label>
+					<label><?php echo shop_is_liab() ? '' : 'Vorname*'; ?><input type="text" name="firstname" required placeholder="<?php echo shop_is_liab() ? 'Vorname*' : ''; ?>" value="<?php echo shop_h(isset($checkout['firstname']) ? $checkout['firstname'] : ''); ?>" /></label>
+					<label><?php echo shop_is_liab() ? '' : 'Nachname*'; ?><input type="text" name="lastname" required placeholder="<?php echo shop_is_liab() ? 'Nachname*' : ''; ?>" value="<?php echo shop_h(isset($checkout['lastname']) ? $checkout['lastname'] : ''); ?>" /></label>
 					<label class="shop-check"><input type="checkbox" name="guest" value="1" <?php echo !empty($checkout['guest']) ? 'checked' : ''; ?> /> Kein Kundenkonto anlegen</label>
-					<label>E-Mail*<input type="email" name="email" required value="<?php echo shop_h(isset($checkout['email']) ? $checkout['email'] : ''); ?>" /></label>
-					<label>Telefon*<input type="text" name="phone" required value="<?php echo shop_h(isset($checkout['phone']) ? $checkout['phone'] : ''); ?>" /></label>
+					<label><?php echo shop_is_liab() ? '' : 'E-Mail*'; ?><input type="email" name="email" required placeholder="<?php echo shop_is_liab() ? 'Ihre E-Mail-Adresse*' : ''; ?>" value="<?php echo shop_h(isset($checkout['email']) ? $checkout['email'] : ''); ?>" /></label>
+					<?php if (shop_is_liab()) { ?>
+						<label><input type="password" name="preview_password" placeholder="Ihr Passwort*" /></label>
+						<p class="shop-hint">Ihr Passwort muss mindestens 8 Zeichen umfassen. Berücksichtigen Sie Groß- und Kleinschreibung.</p>
+					<?php } ?>
+					<label><?php echo shop_is_liab() ? '' : 'Telefon*'; ?><input type="text" name="phone" required placeholder="<?php echo shop_is_liab() ? 'Telefon*' : ''; ?>" value="<?php echo shop_h(isset($checkout['phone']) ? $checkout['phone'] : ''); ?>" /></label>
+					<?php if (shop_is_liab()) { ?>
+						<h3>Geburtsdatum</h3>
+						<div class="liab-birth">
+							<select name="birth_day"><option>Tag</option><?php for ($d = 1; $d <= 31; $d++) { echo '<option>' . $d . '</option>'; } ?></select>
+							<select name="birth_month"><option>Monat</option><?php for ($m = 1; $m <= 12; $m++) { echo '<option>' . $m . '</option>'; } ?></select>
+							<select name="birth_year"><option>Jahr</option><?php for ($y = 2008; $y >= 1930; $y--) { echo '<option>' . $y . '</option>'; } ?></select>
+						</div>
+					<?php } ?>
 					<h3>Ihre Adresse</h3>
-					<label>Straße und Nr.*<input type="text" name="street" required value="<?php echo shop_h(isset($checkout['street']) ? $checkout['street'] : ''); ?>" /></label>
+					<label><?php echo shop_is_liab() ? '' : 'Straße und Nr.*'; ?><input type="text" name="street" required placeholder="<?php echo shop_is_liab() ? 'Straße und Nr.*' : ''; ?>" value="<?php echo shop_h(isset($checkout['street']) ? $checkout['street'] : ''); ?>" /></label>
 					<div class="shop-form-row">
-						<label>PLZ*<input type="text" name="zip" required value="<?php echo shop_h(isset($checkout['zip']) ? $checkout['zip'] : ''); ?>" /></label>
-						<label>Ort*<input type="text" name="city" required value="<?php echo shop_h(isset($checkout['city']) ? $checkout['city'] : ''); ?>" /></label>
+						<label><?php echo shop_is_liab() ? '' : 'PLZ*'; ?><input type="text" name="zip" required placeholder="<?php echo shop_is_liab() ? 'PLZ*' : ''; ?>" value="<?php echo shop_h(isset($checkout['zip']) ? $checkout['zip'] : ''); ?>" /></label>
+						<label><?php echo shop_is_liab() ? '' : 'Ort*'; ?><input type="text" name="city" required placeholder="<?php echo shop_is_liab() ? 'Ort*' : ''; ?>" value="<?php echo shop_h(isset($checkout['city']) ? $checkout['city'] : ''); ?>" /></label>
 					</div>
-					<label>Land
+					<label><?php echo shop_is_liab() ? '' : 'Land'; ?>
 						<select name="country">
 							<option value="AT"<?php echo $country === 'AT' ? ' selected' : ''; ?>>Österreich</option>
 							<option value="DE"<?php echo $country === 'DE' ? ' selected' : ''; ?>>Deutschland</option>
 						</select>
 					</label>
-					<p class="shop-hint">* Pflichtfeld. Die Bestellung wird in dieser Vorschau nur im Browser gespeichert.</p>
+					<?php if (shop_is_liab()) { ?>
+						<label class="shop-check"><input type="checkbox" name="other_shipping" value="1" /> Die Lieferadresse weicht von der Rechnungsadresse ab.</label>
+						<label class="shop-check"><input type="checkbox" name="privacy" value="1" /> Die Datenschutzbestimmungen habe ich zur Kenntnis genommen.</label>
+						<h3>Datenschutz</h3>
+						<p>Ich habe die Datenschutzbestimmungen zur Kenntnis genommen.</p>
+					<?php } ?>
+					<p class="shop-hint">* hierbei handelt es sich um ein Pflichtfeld. Die Bestellung wird in dieser Vorschau nur im Browser gespeichert.</p>
 					<p class="shop-form-actions"><button type="submit" class="shop-btn">Weiter ›</button></p>
 				</form>
 			</div>

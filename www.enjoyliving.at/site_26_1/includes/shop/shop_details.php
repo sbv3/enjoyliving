@@ -14,11 +14,26 @@ if (!$product) {
 	return;
 }
 $related = array();
-foreach (shop_products($product['category']) as $candidate) {
-	if ($candidate['slug'] !== $product['slug']) {
-		$related[] = $candidate;
+if (shop_is_liab() && $product['slug'] === 'audrey-70') {
+	foreach (array('ava-65', 'la-luna-71', 'amelie-103', 'chantal-104') as $related_slug) {
+		$candidate = shop_product($related_slug);
+		if ($candidate) {
+			$related[] = $candidate;
+		}
 	}
 }
+if (!$related) {
+	$pool = shop_products($product['category']);
+	if (shop_is_liab()) {
+		$pool = shop_liab_listing_order($pool, $product['category']);
+	}
+	foreach ($pool as $candidate) {
+		if ($candidate['slug'] !== $product['slug']) {
+			$related[] = $candidate;
+		}
+	}
+}
+$liab = shop_is_liab();
 ?>
 <section class="shop-detail">
 	<div class="shop-detail-top">
@@ -39,9 +54,9 @@ foreach (shop_products($product['category']) as $candidate) {
 		<div class="shop-buybox">
 			<h1><?php echo shop_h($product['name']); ?></h1>
 			<p class="shop-price shop-price-lg">
-				<?php if (!empty($product['old_price'])) { ?>
-					<span class="shop-price-old"><?php echo shop_h(shop_money($product['old_price'])); ?> *</span>
-				<?php } ?>
+			<?php if (!empty($product['old_price']) && (float)$product['old_price'] > (float)$product['price']) { ?>
+				<span class="shop-price-old"><?php echo shop_h(shop_money($product['old_price'])); ?> *</span>
+			<?php } ?>
 				<span><?php echo shop_h(shop_money($product['price'])); ?> *</span>
 			</p>
 			<p class="shop-vat">inkl. MwSt. zzgl. Versandkosten</p>
@@ -49,17 +64,27 @@ foreach (shop_products($product['category']) as $candidate) {
 			<form class="shop-buyform" method="post" action="<?php echo shop_h(shop_href('/shop/' . $product['slug'] . '.html')); ?>">
 				<input type="hidden" name="shop_action" value="add" />
 				<input type="hidden" name="slug" value="<?php echo shop_h($product['slug']); ?>" />
-				<label class="shop-qty-label" for="shop-qty">Menge</label>
+				<label class="shop-qty-label" for="shop-qty"><?php echo $liab ? '' : 'Menge'; ?></label>
 				<select id="shop-qty" name="qty">
 					<?php for ($i = 1; $i <= 4; $i++) { ?>
 						<option value="<?php echo $i; ?>"><?php echo $i; ?></option>
 					<?php } ?>
 				</select>
-				<button type="submit" class="shop-btn shop-btn-dark">In den Warenkorb ›</button>
+				<button type="submit" class="shop-btn<?php echo $liab ? '' : ' shop-btn-dark'; ?>">In den Warenkorb ›</button>
 			</form>
 			<p class="shop-detail-links">
-				<a href="<?php echo shop_h(shop_href('/shop/konto.html')); ?>">Fragen zum Artikel?</a>
+				<?php if ($liab) { ?>
+					<a href="<?php echo shop_h(shop_href('/shop/' . $product['slug'] . '.html')); ?>">⇄ Vergleichen</a>
+					<a href="<?php echo shop_h(shop_href('/shop/konto.html')); ?>">♡ Merken</a>
+					<a href="<?php echo shop_h(shop_href('/kontaktformular.html')); ?>">Fragen zum Artikel?</a>
+					<a href="<?php echo shop_h(shop_href('/shop/' . $product['slug'] . '.html')); ?>">Bewerten</a>
+				<?php } else { ?>
+					<a href="<?php echo shop_h(shop_href('/shop/konto.html')); ?>">Fragen zum Artikel?</a>
+				<?php } ?>
 			</p>
+			<?php if ($liab) { ?>
+				<p class="liab-share"><span class="fb">f</span><span class="gp">G+</span><span class="tw">t</span><span class="mail">✉</span><span class="pi">p</span></p>
+			<?php } ?>
 			<p class="shop-sku">Artikel-Nr.: <?php echo shop_h($product['sku']); ?></p>
 		</div>
 	</div>
@@ -67,6 +92,7 @@ foreach (shop_products($product['category']) as $candidate) {
 	<div class="shop-tabs">
 		<div class="shop-tab-nav">
 			<span class="is-active">Beschreibung</span>
+			<?php if ($liab) { ?><span>Bewertungen 0</span><?php } ?>
 		</div>
 		<div class="shop-tab-body">
 			<p><?php echo shop_h($product['description']); ?></p>

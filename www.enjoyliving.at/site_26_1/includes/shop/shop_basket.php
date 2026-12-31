@@ -6,7 +6,9 @@ $subtotal = shop_cart_subtotal();
 $shipping = shop_shipping_cost($subtotal);
 $total = $subtotal + $shipping;
 list($net, $vat) = shop_vat_parts($total);
-$missing = max(0, 70 - $subtotal);
+$liab = shop_is_liab();
+$free_from = $liab ? 50 : 70;
+$missing = max(0, $free_from - $subtotal);
 ?>
 <section class="shop-basket">
 	<h1>Warenkorb</h1>
@@ -15,7 +17,7 @@ $missing = max(0, 70 - $subtotal);
 		<p><a class="shop-btn" href="<?php echo shop_h(shop_href('/shop.html')); ?>">Weiter einkaufen</a></p>
 	<?php } else { ?>
 		<?php if ($missing > 0) { ?>
-			<p class="shop-notice">Versandkostenfrei ab € 70,00 in Österreich. Bestellen Sie für weitere <?php echo shop_h(shop_money($missing)); ?>, um Ihre Bestellung versandkostenfrei zu erhalten.</p>
+			<p class="shop-notice"><?php if ($liab) { ?>VERSANDKOSTENFREI - Bestellen Sie für weitere <?php echo shop_h(shop_money($missing)); ?>, um Ihre Bestellung versandkostenfrei in Österreich zu erhalten!<?php } else { ?>Versandkostenfrei ab € <?php echo shop_h(number_format($free_from, 2, ',', '.')); ?> in Österreich. Bestellen Sie für weitere <?php echo shop_h(shop_money($missing)); ?>, um Ihre Bestellung versandkostenfrei zu erhalten.<?php } ?></p>
 		<?php } else { ?>
 			<p class="shop-notice">Ihre Bestellung ist in Österreich versandkostenfrei.</p>
 		<?php } ?>
@@ -53,18 +55,32 @@ $missing = max(0, 70 - $subtotal);
 							<td data-label="Stückpreis"><?php echo shop_h(shop_money($product['price'])); ?> *</td>
 							<td data-label="Summe"><strong><?php echo shop_h(shop_money($item['line'])); ?> *</strong></td>
 							<td>
-								<button type="submit" class="shop-remove" name="remove_slug" value="<?php echo shop_h($product['slug']); ?>">Entfernen</button>
+								<button type="submit" class="shop-remove" name="remove_slug" value="<?php echo shop_h($product['slug']); ?>"><?php echo $liab ? '🗑' : 'Entfernen'; ?></button>
 							</td>
 						</tr>
 					<?php } ?>
 				</tbody>
 			</table>
-			<p class="shop-basket-update"><button type="submit" class="shop-btn">Warenkorb aktualisieren</button></p>
+			<?php if (!$liab) { ?>
+				<p class="shop-basket-update"><button type="submit" class="shop-btn">Warenkorb aktualisieren</button></p>
+			<?php } ?>
 		</form>
+		<?php if ($liab) { ?>
+			<form class="liab-sku-add" method="post" action="<?php echo shop_h(shop_href('/shop/warenkorb.html')); ?>">
+				<input type="hidden" name="shop_action" value="add" />
+				<input type="text" name="sku" placeholder="Artikelnummer eingeben" aria-label="Artikelnummer eingeben" />
+				<button type="submit" class="shop-btn">›</button>
+			</form>
+		<?php } ?>
 		<div class="shop-sumbox">
 			<div>
-				<p>Versandkosten Österreich: <?php echo shop_h(shop_money(4.30)); ?>, ab € 70,00 frei.</p>
-				<p>Deutschland: <?php echo shop_h(shop_money(shop_shipping_cost(1, 'DE'))); ?>, ab € 100,00 frei.</p>
+				<?php if ($liab) { ?>
+					<p class="shop-check"><label><input type="checkbox" /> Ich habe einen Gutschein</label></p>
+					<p>Versandkosten ›</p>
+				<?php } else { ?>
+					<p>Versandkosten Österreich: <?php echo shop_h(shop_money(4.30)); ?>, ab € 70,00 frei.</p>
+					<p>Deutschland: <?php echo shop_h(shop_money(shop_shipping_cost(1, 'DE'))); ?>, ab € 100,00 frei.</p>
+				<?php } ?>
 			</div>
 			<dl>
 				<div><dt>Summe:</dt><dd><?php echo shop_h(shop_money($subtotal)); ?> *</dd></div>
