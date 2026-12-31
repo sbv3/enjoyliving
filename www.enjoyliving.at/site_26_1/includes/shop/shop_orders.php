@@ -62,6 +62,9 @@ $selected = $selected_id !== '' ? shop_order($selected_id) : null;
 					<p>Zahlungsart: <?php echo shop_h($selected['payment']); ?></p>
 					<dl class="shop-invoice">
 						<div><dt>Warenwert</dt><dd><?php echo shop_h(shop_money($selected['subtotal'])); ?></dd></div>
+						<?php if (!empty($selected['voucher_discount'])) { ?>
+							<div><dt>Gutschein</dt><dd>-<?php echo shop_h(shop_money($selected['voucher_discount'])); ?></dd></div>
+						<?php } ?>
 						<div><dt>Versand</dt><dd><?php echo shop_h(shop_money($selected['shipping'])); ?></dd></div>
 						<div><dt>Netto</dt><dd><?php echo shop_h(shop_money($net)); ?></dd></div>
 						<div><dt>MwSt. 20 %</dt><dd><?php echo shop_h(shop_money($vat)); ?></dd></div>

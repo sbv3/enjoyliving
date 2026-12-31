@@ -19,8 +19,21 @@ function liab_home_products($slugs) {
 $neuheiten = liab_home_products(array('mein-name-ist-hase-140', 'oh-frida-142', 'meister-lampe-141'));
 $topseller = liab_home_products(array('it-s-gin-o-clock-26', 'this-is-me-79', 'audrey-70'));
 $GLOBALS['el_liab_plain_cards'] = true;
+$home_ad = function_exists('shop_active_ad') ? shop_active_ad('home') : null;
 ?>
 <section class="liab-home">
+	<?php if ($home_ad) { ?>
+		<aside class="liab-ad">
+			<?php if (!empty($home_ad['image_path'])) { ?>
+				<img src="<?php echo shop_h($home_ad['image_path']); ?>" alt="" />
+			<?php } ?>
+			<strong><?php echo shop_h($home_ad['title']); ?></strong>
+			<p><?php echo shop_h($home_ad['body_text']); ?></p>
+			<?php if (!empty($home_ad['link_url'])) { ?>
+				<a class="shop-btn" href="<?php echo shop_h($home_ad['link_url']); ?>">mehr erfahren</a>
+			<?php } ?>
+		</aside>
+	<?php } ?>
 	<?php if ($hero) { ?>
 		<div class="liab-hero">
 			<img src="<?php echo shop_h($img . $hero); ?>" alt="Liabgmocht Osterkollektion" />

@@ -2,7 +2,7 @@
 require_once __DIR__ . '/shop_helpers.php';
 shop_boot();
 $orders = shop_orders();
-$returns = $_SESSION['el_shop_returns'];
+$returns = (shop_is_liab() && shop_backend_ready()) ? shop_backend_returns() : $_SESSION['el_shop_returns'];
 $preselect = isset($_GET['bestellung']) ? (string)$_GET['bestellung'] : '';
 $current = $preselect !== '' ? shop_order($preselect) : ($orders ? $orders[0] : null);
 ?>
@@ -66,7 +66,7 @@ $current = $preselect !== '' ? shop_order($preselect) : ($orders ? $orders[0] : 
 			<label>Grund
 				<textarea name="reason" rows="4" placeholder="Optional, zum Beispiel Widerruf oder beschädigte Ware"></textarea>
 			</label>
-			<p class="shop-hint">Die Ware bitte unbenutzt und vollständig zurücksenden. Die Rücksendung wird in dieser Vorschau nur im Browser gespeichert.</p>
+			<p class="shop-hint">Die Ware bitte unbenutzt und vollständig zurücksenden.<?php echo shop_is_liab() ? '' : ' Die Rücksendung wird in dieser Vorschau nur im Browser gespeichert.'; ?></p>
 			<p class="shop-form-actions"><button type="submit" class="shop-btn shop-btn-dark">Retoure absenden</button></p>
 		</form>
 	<?php } ?>

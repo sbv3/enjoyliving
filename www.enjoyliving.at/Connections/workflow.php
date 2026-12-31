@@ -205,6 +205,17 @@ function wfl_complete_task($task_id, $user_id, $outcome, $comment, $customer_ans
 	mysql_query("update wfl_tasks set status='erledigt', outcome=$outcome_sql, comment=$comment_sql, finish_date=$now, user_id=$user_id, claimed_user_id=$user_id where id=$task_id and status='offen' limit 1");
 	$workflow_id = (int) $task['workflow_id'];
 	wfl_event($workflow_id, $task_id, $user_id, null, 'erledigt', $outcome);
+	$shop_root = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') : dirname(__DIR__);
+	$shop_hook = $shop_root . '/site_26_1/includes/shop/backend/shop_backend.php';
+	if (is_file($shop_hook)) {
+		if (!defined('EL_SHOP_BASE')) {
+			define('EL_SHOP_BASE', '/vorschau3');
+		}
+		require_once $shop_root . '/site_26_1/includes/shop/shop_helpers.php';
+		if (function_exists('shop_workflow_on_complete')) {
+			shop_workflow_on_complete($workflow_id, $template['title'], $outcome, $comment);
+		}
+	}
 
 	if (trim((string) $customer_answer) !== '') {
 		$answer_sql = wfl_sql($customer_answer, 'text');

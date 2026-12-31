@@ -1,0 +1,15 @@
+body { margin: 0; font-family: Montserrat, Arial, sans-serif; background: #f6f3ef; color: #222; }
+.shop-admin-login { max-width: 360px; margin: 80px auto; background: #fff; padding: 24px; }
+.shop-admin-login label, .shop-admin-form label { display: block; margin: 10px 0; }
+.shop-admin-login input, .shop-admin-form input, table input { width: 100%; box-sizing: border-box; padding: 6px; }
+.shop-admin-head { display: flex; gap: 16px; align-items: center; padding: 12px 16px; background: #2b2b2b; color: #fff; }
+.shop-admin-head a { color: #fff; }
+.shop-admin-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: #fff; border-bottom: 1px solid #ddd; }
+.shop-admin-nav a { text-decoration: none; color: #333; padding: 6px 8px; }
+.shop-admin-nav a.is-active { background: #eee; }
+.shop-admin-main { padding: 16px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #ddd; padding: 6px; text-align: left; vertical-align: top; }
+.shop-admin-form { display: grid; gap: 8px; max-width: 720px; margin-bottom: 16px; background: #fff; padding: 12px; }
+.shop-admin-msg { background: #e7f6e7; padding: 8px; }
+button { padding: 6px 10px; cursor: pointer; }

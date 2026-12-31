@@ -13,6 +13,10 @@ if (!function_exists('shop_boot')) {
 		if (session_status() === PHP_SESSION_NONE) {
 			session_start();
 		}
+		if (shop_is_liab()) {
+			shop_backend_boot();
+			return;
+		}
 		if (!isset($_SESSION['el_shop_cart']) || !is_array($_SESSION['el_shop_cart'])) {
 			$_SESSION['el_shop_cart'] = array();
 		}
@@ -38,6 +42,10 @@ if (!function_exists('shop_is_liab')) {
 	function shop_is_liab() {
 		return defined('EL_SHOP_BASE') && EL_SHOP_BASE === '/vorschau3';
 	}
+}
+
+if (shop_is_liab()) {
+	require_once __DIR__ . '/backend/shop_backend.php';
 }
 
 if (!function_exists('shop_href')) {
@@ -143,6 +151,9 @@ if (!function_exists('shop_store')) {
 
 if (!function_exists('shop_catalog')) {
 	function shop_catalog() {
+		if (shop_is_liab() && function_exists('shop_backend_ready') && shop_backend_ready()) {
+			return shop_backend_catalog();
+		}
 		if (defined('EL_SHOP_CATALOG')) {
 			return shop_catalog_from_file(EL_SHOP_CATALOG);
 		}
@@ -360,6 +371,10 @@ if (!function_exists('shop_overview_categories')) {
 if (!function_exists('shop_cart_add')) {
 	function shop_cart_add($slug, $qty) {
 		shop_boot();
+		if (shop_is_liab() && shop_backend_ready()) {
+			shop_backend_cart_add($slug, $qty);
+			return;
+		}
 		$product = shop_product($slug);
 		if (!$product) {
 			return;
@@ -373,6 +388,10 @@ if (!function_exists('shop_cart_add')) {
 if (!function_exists('shop_cart_set')) {
 	function shop_cart_set($slug, $qty) {
 		shop_boot();
+		if (shop_is_liab() && shop_backend_ready()) {
+			shop_backend_cart_set($slug, $qty);
+			return;
+		}
 		$qty = (int)$qty;
 		if ($qty <= 0) {
 			unset($_SESSION['el_shop_cart'][$slug]);
@@ -387,6 +406,9 @@ if (!function_exists('shop_cart_set')) {
 if (!function_exists('shop_cart_items')) {
 	function shop_cart_items() {
 		shop_boot();
+		if (shop_is_liab() && shop_backend_ready()) {
+			return shop_backend_cart_items();
+		}
 		$items = array();
 		foreach ($_SESSION['el_shop_cart'] as $slug => $qty) {
 			$product = shop_product($slug);
@@ -407,6 +429,9 @@ if (!function_exists('shop_cart_items')) {
 if (!function_exists('shop_cart_count')) {
 	function shop_cart_count() {
 		shop_boot();
+		if (shop_is_liab() && shop_backend_ready()) {
+			return shop_backend_cart_count();
+		}
 		$count = 0;
 		foreach ($_SESSION['el_shop_cart'] as $qty) {
 			$count += (int)$qty;
@@ -524,6 +549,9 @@ if (!function_exists('shop_demo_orders')) {
 if (!function_exists('shop_orders')) {
 	function shop_orders() {
 		shop_boot();
+		if (shop_is_liab() && shop_backend_ready()) {
+			return shop_backend_orders();
+		}
 		return $_SESSION['el_shop_orders'];
 	}
 }
@@ -542,6 +570,9 @@ if (!function_exists('shop_order')) {
 if (!function_exists('shop_place_order')) {
 	function shop_place_order($checkout) {
 		shop_boot();
+		if (shop_is_liab() && shop_backend_ready()) {
+			return shop_backend_place_order($checkout);
+		}
 		$items = shop_cart_items();
 		if (!$items) {
 			return null;
@@ -583,6 +614,9 @@ if (!function_exists('shop_place_order')) {
 if (!function_exists('shop_add_return')) {
 	function shop_add_return($order_id, $slugs, $reason) {
 		shop_boot();
+		if (shop_is_liab() && shop_backend_ready()) {
+			return shop_backend_add_return($order_id, $slugs, $reason);
+		}
 		$order = shop_order($order_id);
 		if (!$order) {
 			return null;
@@ -641,6 +675,29 @@ if (!function_exists('shop_handle_request')) {
 				}
 			}
 			header('Location: ' . shop_href('/shop/warenkorb.html'));
+			exit;
+		}
+		if ($action === 'apply_voucher' && shop_is_liab() && shop_backend_ready()) {
+			$code = isset($_POST['voucher_code']) ? (string)$_POST['voucher_code'] : '';
+			$ok = shop_set_voucher($code);
+			$target = shop_href('/shop/warenkorb.html');
+			if (!empty($_SERVER['HTTP_REFERER']) && strpos((string)$_SERVER['HTTP_REFERER'], 'kasse') !== false) {
+				$target = shop_href('/shop/kasse.html');
+			}
+			if (!$ok) {
+				$target .= (strpos($target, '?') === false ? '?' : '&') . 'gutschein=ungueltig';
+			}
+			header('Location: ' . $target);
+			exit;
+		}
+		if ($action === 'newsletter_subscribe' && shop_is_liab() && shop_backend_ready()) {
+			shop_newsletter_subscribe(isset($_POST['email']) ? $_POST['email'] : '', isset($_POST['name']) ? $_POST['name'] : '');
+			header('Location: ' . shop_href('/newsletter.html?status=angemeldet'));
+			exit;
+		}
+		if ($action === 'newsletter_unsubscribe' && shop_is_liab() && shop_backend_ready()) {
+			shop_newsletter_unsubscribe(isset($_POST['email']) ? $_POST['email'] : '');
+			header('Location: ' . shop_href('/newsletter.html?status=abgemeldet'));
 			exit;
 		}
 		if ($action === 'checkout_address') {

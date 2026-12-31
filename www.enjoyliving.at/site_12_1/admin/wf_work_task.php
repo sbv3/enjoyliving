@@ -47,6 +47,19 @@ $template = $task ? wfl_template_task($task['template_task_id']) : null;
 <p>Workflow: <?php echo htmlspecialchars($task['workflow_title'], ENT_QUOTES, 'UTF-8'); ?><br>
 Fällig: <?php echo htmlspecialchars((string) $task['due_date'], ENT_QUOTES, 'UTF-8'); ?><br>
 Status: <?php echo htmlspecialchars($task['status'], ENT_QUOTES, 'UTF-8'); ?></p>
+<?php
+$shop_root = rtrim($_SERVER['DOCUMENT_ROOT'], '/');
+$shop_panel = $shop_root . '/site_26_1/includes/shop/backend/shop_backend.php';
+if ($task && is_file($shop_panel) && ($task['subject_type'] === 'shop_order' || $task['subject_type'] === 'shop_return')) {
+	if (!defined('EL_SHOP_BASE')) {
+		define('EL_SHOP_BASE', '/vorschau3');
+	}
+	require_once $shop_root . '/site_26_1/includes/shop/shop_helpers.php';
+	if (function_exists('shop_workflow_subject_html')) {
+		echo shop_workflow_subject_html($task['subject_type'], $task['subject_id']);
+	}
+}
+?>
 <?php if (!empty($task['customer_input'])) { ?>
 	<h2>Eingang</h2>
 	<p><?php echo nl2br(htmlspecialchars($task['customer_input'], ENT_QUOTES, 'UTF-8')); ?></p>
