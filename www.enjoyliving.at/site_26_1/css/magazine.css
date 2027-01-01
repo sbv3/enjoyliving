@@ -220,9 +220,11 @@ body.el-menu-open .el-header {
 }
 
 .el-channel.el-menu-meta a {
-	min-height: 40px;
+	min-height: 28px;
+	padding: 3px 4px;
 	font-size: 15px;
 	font-weight: 400;
+	line-height: 1.2;
 	color: #d7dee6;
 }
 
