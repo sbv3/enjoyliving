@@ -34,6 +34,16 @@ html, body {
 	text-size-adjust: 100%;
 }
 
+@media (max-width: 294px) {
+	html {
+		overflow-x: auto;
+	}
+	body {
+		overflow-x: visible;
+		min-width: 295px;
+	}
+}
+
 img { max-width: 100%; height: auto; border: 0; }
 
 a { color: var(--el-ink); text-decoration: none; }
@@ -49,6 +59,7 @@ a.teaser_einleitung,
 
 .el-page {
 	width: 100%;
+	min-width: 295px;
 	max-width: 1350px;
 	margin: 0 auto 48px;
 	padding-inline: clamp(16px, 2.2vw, 36px);
