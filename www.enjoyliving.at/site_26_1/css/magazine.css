@@ -195,20 +195,31 @@ body.el-menu-open .el-header {
 
 @media (min-width: 1351px) {
 	.el-channel-list {
-		top: calc(var(--el-bar-bottom, 60px) - 7px);
+		top: 0;
 		left: var(--el-bar-left, 0px);
-		height: calc(100% - var(--el-bar-bottom, 60px) + 7px);
-		padding-top: 25px;
+		height: 100%;
+		padding-top: 12px;
+		transform: none;
+		transition: visibility 0.2s ease;
 	}
 	body.el-menu-open .el-channel-list {
-		z-index: 25;
+		z-index: 50;
+		transform: none;
 	}
 	body.el-menu-open .el-page {
 		z-index: auto;
 		transform: none;
 	}
-	body.el-menu-open .el-header {
-		border-bottom-left-radius: 7px;
+	.el-channel-list > .el-menu-toggle {
+		align-self: flex-start;
+		margin: 0 0 8px;
+		color: #fff;
+	}
+	.el-menu-toggle-slot {
+		grid-column: 1;
+		grid-row: 1;
+		width: 48px;
+		height: 48px;
 	}
 }
 
