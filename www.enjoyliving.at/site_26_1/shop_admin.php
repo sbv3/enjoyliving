@@ -133,6 +133,7 @@ $screens = array(
 	'ads' => 'Anzeigen',
 	'baskets' => 'Warenkörbe',
 	'orders' => 'Bestellungen',
+	'customers' => 'Kunden',
 	'payments' => 'Zahlungen',
 	'shipments' => 'Sendungen',
 	'returns' => 'Retouren',
@@ -258,15 +259,88 @@ $screens = array(
 				}
 				echo '</table>';
 			} elseif ($screen === 'orders') {
-				echo '<table><tr><th>Nummer</th><th>Status</th><th>Summe</th><th>Datum</th><th></th></tr>';
-				foreach (shop_all("SELECT * FROM shop_orders WHERE shop_id=$shop_id ORDER BY id DESC LIMIT 200") as $row) {
-					echo '<tr><td>' . shop_admin_h($row['public_number']) . '</td><td>' . shop_admin_h($row['status']) . '</td><td>' . shop_admin_h($row['total']) . '</td><td>' . shop_admin_h($row['created']) . '</td><td>';
-					if ($row['status'] === 'pending_payment') {
-						echo '<form method="post"><input type="hidden" name="shop_admin_action" value="mark_paid" /><input type="hidden" name="order_id" value="' . (int)$row['id'] . '" /><button>Testzahlung bestätigen</button></form>';
+				$order_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+				if ($order_id > 0) {
+					$order = shop_one("SELECT * FROM shop_orders WHERE shop_id=$shop_id AND id=$order_id LIMIT 1");
+					if (!$order) {
+						echo '<p>Bestellung nicht gefunden.</p>';
+					} else {
+						$customer = !empty($order['customer_id']) ? shop_one('SELECT * FROM shop_customers WHERE id=' . (int)$order['customer_id'] . ' AND shop_id=' . $shop_id . ' LIMIT 1') : null;
+						$address = shop_one("SELECT * FROM shop_order_addresses WHERE order_id=$order_id AND kind='shipping' LIMIT 1");
+						$payment = shop_one('SELECT * FROM shop_payments WHERE order_id=' . $order_id . ' ORDER BY id DESC LIMIT 1');
+						echo '<p><a href="/vorschau3/shop-admin/?screen=orders">Zurück zur Liste</a></p>';
+						echo '<div class="shop-admin-detail">';
+						echo '<h2>' . shop_admin_h($order['public_number']) . '</h2>';
+						echo '<p>Status: ' . shop_admin_h($order['status']) . '<br />Datum: ' . shop_admin_h($order['created']) . '</p>';
+						echo '<h3>Kunde</h3>';
+						$customer_name = $customer ? trim($customer['firstname'] . ' ' . $customer['lastname']) : ($address ? $address['name'] : '');
+						echo '<p>' . shop_admin_h($customer_name) . '<br />';
+						echo 'E-Mail: ' . shop_admin_h($order['email'] !== '' ? $order['email'] : ($customer ? $customer['email'] : '')) . '<br />';
+						echo 'Telefon: ' . shop_admin_h($order['phone'] !== '' ? $order['phone'] : ($customer ? $customer['phone'] : '')) . '</p>';
+						if ($customer) {
+							echo '<p><a href="/vorschau3/shop-admin/?screen=customers&amp;id=' . (int)$customer['id'] . '">Kundenkonto öffnen</a></p>';
+						}
+						echo '<h3>Lieferadresse</h3>';
+						if ($address) {
+							echo '<p>' . shop_admin_h($address['name']) . '<br />' . shop_admin_h($address['street']) . '<br />' . shop_admin_h($address['zip'] . ' ' . $address['city']) . '<br />' . shop_admin_h($address['country']) . '</p>';
+						} else {
+							echo '<p>Keine Adresse gespeichert.</p>';
+						}
+						echo '<h3>Artikel</h3><table><tr><th>Artikel</th><th>SKU</th><th>Menge</th><th>Preis</th><th>Summe</th></tr>';
+						foreach (shop_all('SELECT * FROM shop_order_items WHERE order_id=' . $order_id . ' ORDER BY id') as $item) {
+							echo '<tr><td>' . shop_admin_h($item['name']) . '</td><td>' . shop_admin_h($item['sku']) . '</td><td>' . (int)$item['qty'] . '</td><td>' . shop_admin_h($item['unit_price']) . '</td><td>' . shop_admin_h($item['line_total']) . '</td></tr>';
+						}
+						echo '</table>';
+						echo '<h3>Zahlung und Summen</h3>';
+						echo '<p>Zahlungsart: ' . shop_admin_h($order['payment_method']) . '<br />';
+						echo 'Zahlungsstatus: ' . shop_admin_h($payment ? $payment['status'] : '') . '<br />';
+						echo 'Gutschein: ' . shop_admin_h($order['voucher_code'] !== '' ? $order['voucher_code'] : '—') . '<br />';
+						echo 'Warenwert: ' . shop_admin_h($order['subtotal']) . '<br />';
+						echo 'Gutscheinrabatt: ' . shop_admin_h($order['voucher_discount']) . '<br />';
+						echo 'Versand: ' . shop_admin_h($order['shipping']) . '<br />';
+						echo 'Gesamt: ' . shop_admin_h($order['total'] . ' ' . $order['currency']) . '</p>';
+						if ($order['status'] === 'pending_payment') {
+							echo '<form method="post"><input type="hidden" name="shop_admin_action" value="mark_paid" /><input type="hidden" name="order_id" value="' . (int)$order['id'] . '" /><button>Testzahlung bestätigen</button></form>';
+						}
+						echo '</div>';
 					}
-					echo '</td></tr>';
+				} else {
+					echo '<table><tr><th>Nummer</th><th>Status</th><th>Summe</th><th>Datum</th><th></th></tr>';
+					foreach (shop_all("SELECT * FROM shop_orders WHERE shop_id=$shop_id ORDER BY id DESC LIMIT 200") as $row) {
+						echo '<tr><td><a href="/vorschau3/shop-admin/?screen=orders&amp;id=' . (int)$row['id'] . '">' . shop_admin_h($row['public_number']) . '</a></td><td>' . shop_admin_h($row['status']) . '</td><td>' . shop_admin_h($row['total']) . '</td><td>' . shop_admin_h($row['created']) . '</td><td>';
+						echo '<a href="/vorschau3/shop-admin/?screen=orders&amp;id=' . (int)$row['id'] . '">Öffnen</a> ';
+						if ($row['status'] === 'pending_payment') {
+							echo '<form method="post"><input type="hidden" name="shop_admin_action" value="mark_paid" /><input type="hidden" name="order_id" value="' . (int)$row['id'] . '" /><button>Testzahlung bestätigen</button></form>';
+						}
+						echo '</td></tr>';
+					}
+					echo '</table>';
 				}
-				echo '</table>';
+			} elseif ($screen === 'customers') {
+				$customer_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+				if ($customer_id > 0) {
+					$customer = shop_one("SELECT * FROM shop_customers WHERE shop_id=$shop_id AND id=$customer_id LIMIT 1");
+					if (!$customer) {
+						echo '<p>Kunde nicht gefunden.</p>';
+					} else {
+						echo '<p><a href="/vorschau3/shop-admin/?screen=customers">Zurück zur Liste</a></p>';
+						echo '<div class="shop-admin-detail">';
+						echo '<h2>' . shop_admin_h(trim($customer['firstname'] . ' ' . $customer['lastname'])) . '</h2>';
+						echo '<p>E-Mail: ' . shop_admin_h($customer['email']) . '<br />Telefon: ' . shop_admin_h($customer['phone']) . '<br />Angelegt: ' . shop_admin_h($customer['created']) . '</p>';
+						echo '<h3>Bestellungen</h3><table><tr><th>Nummer</th><th>Status</th><th>Summe</th><th>Datum</th></tr>';
+						foreach (shop_all('SELECT * FROM shop_orders WHERE shop_id=' . $shop_id . ' AND customer_id=' . $customer_id . ' ORDER BY id DESC') as $order) {
+							echo '<tr><td><a href="/vorschau3/shop-admin/?screen=orders&amp;id=' . (int)$order['id'] . '">' . shop_admin_h($order['public_number']) . '</a></td><td>' . shop_admin_h($order['status']) . '</td><td>' . shop_admin_h($order['total']) . '</td><td>' . shop_admin_h($order['created']) . '</td></tr>';
+						}
+						echo '</table></div>';
+					}
+				} else {
+					echo '<table><tr><th>Name</th><th>E-Mail</th><th>Telefon</th><th>Angelegt</th><th>Bestellungen</th></tr>';
+					foreach (shop_all("SELECT c.*, (SELECT COUNT(*) FROM shop_orders o WHERE o.customer_id=c.id AND o.shop_id=c.shop_id) AS order_count FROM shop_customers c WHERE c.shop_id=$shop_id ORDER BY c.id DESC LIMIT 500") as $row) {
+						echo '<tr><td><a href="/vorschau3/shop-admin/?screen=customers&amp;id=' . (int)$row['id'] . '">' . shop_admin_h(trim($row['firstname'] . ' ' . $row['lastname'])) . '</a></td>';
+						echo '<td>' . shop_admin_h($row['email']) . '</td><td>' . shop_admin_h($row['phone']) . '</td><td>' . shop_admin_h($row['created']) . '</td><td>' . (int)$row['order_count'] . '</td></tr>';
+					}
+					echo '</table>';
+				}
 			} elseif ($screen === 'payments') {
 				echo '<table><tr><th>Bestellung</th><th>Intent</th><th>Betrag</th><th>Status</th></tr>';
 				foreach (shop_all("SELECT p.*, o.public_number FROM shop_payments p JOIN shop_orders o ON o.id=p.order_id WHERE p.shop_id=$shop_id ORDER BY p.id DESC LIMIT 200") as $row) {

@@ -4,6 +4,9 @@ shop_boot();
 $orders = shop_orders();
 $selected_id = isset($_GET['bestellung']) ? (string)$_GET['bestellung'] : '';
 $selected = $selected_id !== '' ? shop_order($selected_id) : null;
+if (!$selected && $orders) {
+	$selected = $orders[0];
+}
 ?>
 <section class="shop-orders">
 	<h1>Bestellungen</h1>

@@ -43,6 +43,25 @@ if (is_file($pwd_file) && is_file($link_file)) {
 		<div class="shop-panel">
 			<h2>Nach der Anmeldung</h2>
 			<p>Im Konto liegen Bestellungen, Versandstand, Rechnungen und Retouren.</p>
+			<?php if (shop_is_liab()) {
+				$session_orders = shop_orders();
+				if ($session_orders) {
+					$latest = $session_orders[0];
+					?>
+					<p>Aktuelle Bestellung in diesem Browser: <?php echo shop_h($latest['id']); ?></p>
+					<p><?php echo shop_h($latest['address']['name']); ?><br />
+					<?php echo shop_h($latest['address']['street']); ?><br />
+					<?php echo shop_h($latest['address']['zip'] . ' ' . $latest['address']['city']); ?></p>
+					<ul>
+						<?php foreach ($latest['items'] as $item) { ?>
+							<li><?php echo shop_h($item['product']['name'] . ' · ' . $item['qty'] . ' · ' . shop_money($item['line'])); ?></li>
+						<?php } ?>
+					</ul>
+					<?php
+				} else {
+					echo '<p>In diesem Browser liegt noch keine Shop-Bestellung.</p>';
+				}
+			} ?>
 			<p><a class="shop-btn" href="<?php echo shop_h(shop_href('/shop/bestellungen.html')); ?>">Bestellungen</a></p>
 			<p><a class="shop-btn" href="<?php echo shop_h(shop_href('/shop/retouren.html')); ?>">Retouren</a></p>
 		</div>
