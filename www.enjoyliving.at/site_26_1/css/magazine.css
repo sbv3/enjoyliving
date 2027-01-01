@@ -199,6 +199,21 @@ body.el-menu-open .el-header {
 .el-channel.is-active a,
 .el-channel a:hover { color: #8FA1B1; }
 
+.el-menu-rule {
+	display: block;
+	height: 0;
+	margin: 10px 4px 8px;
+	border: 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.el-channel.el-menu-meta a {
+	min-height: 40px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #d7dee6;
+}
+
 .el-channel-list > .el-header-actions {
 	order: 0;
 	display: flex;
@@ -1203,21 +1218,10 @@ body.el-menu-open .el-header {
 
 .el-footer,
 .basislayout_footer {
-	clear: both;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 4px 10px;
-	width: auto;
-	margin: 28px 8px 0;
-	padding-top: 18px;
-	text-align: center;
-	color: var(--el-muted);
-	font-size: 14px;
+	display: none;
 }
 
 .kopf_fusszeile { color: var(--el-muted); font-size: 14px; }
-.el-footer .el-crumb-sep { display: none; }
 
 .commentbox { border-top: 0; padding-top: 8px; }
 .commentautor { color: var(--el-muted); font-size: 13px; }
@@ -1227,6 +1231,10 @@ body.el-menu-open .el-header {
 }
 
 .trenner { border: 0; border-top: 1px solid var(--el-line); height: 0; }
+
+.el-main .content_v1_elements:has(img[src*="footer_img"]) {
+	display: none !important;
+}
 
 /* Homepage and listings still use old teaser markup in this pass. */
 .teaser_box, .teaser_clipping_width, .teaser_clipping_width_hight {
@@ -1273,7 +1281,6 @@ body.el-menu-open .el-header {
 		display: inline;
 		min-height: 0;
 	}
-	.kopf_fusszeile,
 	.el-sidebar .teaser_einleitung,
 	.el-sidebar .teasertext {
 		display: inline-flex;

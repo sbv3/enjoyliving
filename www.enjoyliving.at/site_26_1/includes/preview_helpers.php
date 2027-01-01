@@ -20,6 +20,49 @@ if (!function_exists('el_preview_href')) {
 	}
 }
 
+if (!function_exists('el_preview_active_site_menu_links')) {
+	function el_preview_active_site_menu_links($site_id, $kinds) {
+		$site_id = (int)$site_id;
+		$allowed = array('kopf' => true, 'fuss' => true, 'cookie' => true);
+		$kind_sql = array();
+		if (!is_array($kinds)) {
+			$kinds = array($kinds);
+		}
+		foreach ($kinds as $kind) {
+			if (isset($allowed[$kind])) {
+				$kind_sql[] = "'" . $kind . "'";
+			}
+		}
+		$links = array();
+		if ($site_id <= 0 || count($kind_sql) === 0) {
+			return $links;
+		}
+		$query = mysql_query(
+			"select site_menu_ids.menu_id from site_menu_ids, menu_hierarchy where site_menu_ids.site_id=$site_id and site_menu_ids.kopf_fuss in (" . implode(',', $kind_sql) . ") and menu_hierarchy.site_id=site_menu_ids.site_id and menu_hierarchy.menu_id=site_menu_ids.menu_id and menu_hierarchy.active='A' order by site_menu_ids.id"
+		);
+		if (!$query) {
+			return $links;
+		}
+		while ($row = mysql_fetch_assoc($query)) {
+			$menu_id = isset($row['menu_id']) ? (int)$row['menu_id'] : 0;
+			if ($menu_id <= 0) {
+				continue;
+			}
+			$label = find_description($menu_id);
+			$href = find_googleurl($menu_id);
+			if ($label === '' || $label === null || $href === '' || $href === null) {
+				continue;
+			}
+			$links[] = array(
+				'menu_id' => $menu_id,
+				'label' => $label,
+				'href' => el_preview_href($href),
+			);
+		}
+		return $links;
+	}
+}
+
 if (!function_exists('el_preview_split_subpage')) {
 	function el_preview_split_subpage($googleurl) {
 		$result = array('googleurl' => $googleurl, 'subpage' => '', 'getcode' => '');

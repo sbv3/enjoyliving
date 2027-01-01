@@ -31,6 +31,9 @@ for ($i = 0; $i < count($menubar['id']); $i++) {
 		);
 	}
 }
+
+$kopf_links = el_preview_active_site_menu_links($site_id, array('kopf'));
+$fuss_links = el_preview_active_site_menu_links($site_id, array('fuss', 'cookie'));
 ?>
 <nav class="el-nav" id="menu" aria-label="Kanäle">
 	<button type="button" class="el-menu-toggle" id="el-menu-toggle" aria-controls="el-channel-list" aria-expanded="false" aria-label="Menü">
@@ -47,6 +50,22 @@ for ($i = 0; $i < count($menubar['id']); $i++) {
 			<li class="el-channel<?php echo $selected; ?>">
 				<a href="<?php echo htmlspecialchars(el_preview_href($channel['googleurl']), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($channel['description'], ENT_QUOTES, 'UTF-8'); ?></a>
 			</li>
+		<?php } ?>
+		<?php if (count($kopf_links) > 0) { ?>
+			<li class="el-menu-rule" aria-hidden="true"></li>
+			<?php foreach ($kopf_links as $kopf_link) { ?>
+			<li class="el-channel el-menu-meta">
+				<a href="<?php echo htmlspecialchars($kopf_link['href'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($kopf_link['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+			</li>
+			<?php } ?>
+		<?php } ?>
+		<?php if (count($fuss_links) > 0) { ?>
+			<li class="el-menu-rule" aria-hidden="true"></li>
+			<?php foreach ($fuss_links as $fuss_link) { ?>
+			<li class="el-channel el-menu-meta">
+				<a href="<?php echo htmlspecialchars($fuss_link['href'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($fuss_link['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+			</li>
+			<?php } ?>
 		<?php } ?>
 	</ul>
 </nav>
