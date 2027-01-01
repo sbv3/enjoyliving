@@ -194,12 +194,21 @@ body.el-menu-open .el-header {
 }
 
 @media (min-width: 1351px) {
+	.el-channel-list {
+		top: calc(var(--el-bar-bottom, 60px) - 7px);
+		left: var(--el-bar-left, 0px);
+		height: calc(100% - var(--el-bar-bottom, 60px) + 7px);
+		padding-top: 25px;
+	}
 	body.el-menu-open .el-channel-list {
-		z-index: 50;
+		z-index: 25;
 	}
 	body.el-menu-open .el-page {
 		z-index: auto;
 		transform: none;
+	}
+	body.el-menu-open .el-header {
+		border-bottom-left-radius: 7px;
 	}
 }
 

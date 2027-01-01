@@ -68,14 +68,26 @@
 	var searchToggle = document.getElementById("el-search-toggle");
 	var searchField = document.getElementById("el-search-field");
 	var header = document.querySelector(".el-header");
+	function syncWideMenu() {
+		if (!header) return;
+		if (window.innerWidth <= 1350) {
+			document.documentElement.style.removeProperty("--el-bar-left");
+			document.documentElement.style.removeProperty("--el-bar-bottom");
+			return;
+		}
+		var rect = header.getBoundingClientRect();
+		document.documentElement.style.setProperty("--el-bar-left", rect.left + "px");
+		document.documentElement.style.setProperty("--el-bar-bottom", rect.bottom + "px");
+	}
 	function updateHeaderRadius() {
 		if (!header) return;
 		var menuOpen = document.body.classList.contains("el-menu-open");
-		if (menuOpen) {
+		if (menuOpen && window.innerWidth <= 1350) {
 			header.style.borderRadius = "0 0 7px 0";
 			return;
 		}
 		header.style.borderRadius = "0 0 7px 7px";
+		syncWideMenu();
 	}
 	updateHeaderRadius();
 	window.addEventListener("scroll", updateHeaderRadius, { passive: true });
