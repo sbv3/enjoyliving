@@ -154,7 +154,7 @@ if($google_analytics!="" and $bot==0){include_once($_SERVER['DOCUMENT_ROOT']."Co
 					<div class="basislayout_kopfzeile">
 						<?php 
 						$head_run = 0;
-						$find_header_q=mysql_query("select menu_id from site_menu_ids where site_id=$site_id and kopf_fuss='kopf'");
+						$find_header_q=mysql_query("select site_menu_ids.menu_id from site_menu_ids, menu_hierarchy where site_menu_ids.site_id=$site_id and site_menu_ids.kopf_fuss='kopf' and menu_hierarchy.site_id=site_menu_ids.site_id and menu_hierarchy.menu_id=site_menu_ids.menu_id and menu_hierarchy.active='A' order by site_menu_ids.id");
 						while ($find_header_r=mysql_fetch_assoc($find_header_q))
 						{
 							if($head_run==1){?><font color="<?php echo $color_kopf;?>">&#8226;</font><?php } $head_run=1;
@@ -246,7 +246,7 @@ if($google_analytics!="" and $bot==0){include_once($_SERVER['DOCUMENT_ROOT']."Co
 					<div align="center">
 						<?php 
 						$footer_run = 0;
-						$find_header_q=mysql_query("select menu_id from site_menu_ids where site_id=$site_id and kopf_fuss in ('fuss','cookie') order by id");
+						$find_header_q=mysql_query("select site_menu_ids.menu_id from site_menu_ids, menu_hierarchy where site_menu_ids.site_id=$site_id and site_menu_ids.kopf_fuss in ('fuss','cookie') and menu_hierarchy.site_id=site_menu_ids.site_id and menu_hierarchy.menu_id=site_menu_ids.menu_id and menu_hierarchy.active='A' order by site_menu_ids.id");
 						while ($find_header_r=mysql_fetch_assoc($find_header_q))
 						{
 							if($footer_run==1){?><font color="<?php echo $color_kopf;?>">&#8226;</font><?php } $footer_run=1;
