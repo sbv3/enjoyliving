@@ -34,16 +34,6 @@ html, body {
 	text-size-adjust: 100%;
 }
 
-@media (max-width: 294px) {
-	html {
-		overflow-x: auto;
-	}
-	body {
-		overflow-x: visible;
-		min-width: 295px;
-	}
-}
-
 img { max-width: 100%; height: auto; border: 0; }
 
 a { color: var(--el-ink); text-decoration: none; }
@@ -59,7 +49,6 @@ a.teaser_einleitung,
 
 .el-page {
 	width: 100%;
-	min-width: 295px;
 	max-width: 1350px;
 	margin: 0 auto 48px;
 	padding-inline: clamp(16px, 2.2vw, 36px);
@@ -93,18 +82,19 @@ a.teaser_einleitung,
 	grid-column: 2;
 	grid-row: 1;
 	justify-self: center;
-	flex: 0 0 auto;
-	min-width: max-content;
+	flex: 0 1 auto;
+	min-width: 0;
 	min-height: 48px;
 	margin-right: 0;
-	max-width: 250px;
+	max-width: min(250px, 100%);
 }
 
 .el-wordmark img {
 	display: block;
 	width: auto;
-	height: 48px;
-	max-width: none;
+	height: auto;
+	max-height: 48px;
+	max-width: 100%;
 }
 
 .el-nav { display: contents; }
@@ -758,7 +748,7 @@ body.el-menu-open .el-header {
 
 .el-main .content_v1_elements:has(> div[style*="margin-left:7px"]) {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 	gap: 16px 18px;
 	align-items: stretch;
 	width: 100%;
@@ -837,7 +827,7 @@ body.el-menu-open .el-header {
 
 .el-main :has(> [class^="slide_"]) {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 	gap: 16px 18px;
 	align-items: stretch;
 	width: 100%;
@@ -1357,7 +1347,7 @@ body.el-menu-open .el-header {
 	}
 	.el-main .content_v1_elements:has(> div[style*="margin-left:7px"]),
 	.el-main :has(> [class^="slide_"]) {
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 		gap: 14px;
 	}
 	.el-main .content_v1_elements:has(img[src*="footer_img"]) {
