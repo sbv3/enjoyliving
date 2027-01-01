@@ -19,6 +19,24 @@ RewriteRule ^vorschau3/shop-admin/(.*)$ /site_26_1/shop_admin.php?screen=$1 [L,Q
 RewriteRule ^vorschau3/stripe-webhook/?$ /site_26_1/shop_stripe_webhook.php [L,QSA]
 RewriteRule ^vorschau3/(.*)$ /site_26_1/vorschau3.php?googleurl=/$1 [L,QSA]
 
+# Liabgmocht: keep these hosts on this document root when they are pointed here.
+# Canonical host_string is www.liabgmocht.at. The apex host is sent there.
+RewriteCond %{HTTP_HOST} ^liabgmocht\.at$ [NC]
+RewriteRule ^ https://www.liabgmocht.at%{REQUEST_URI} [R=301,L]
+
+# If www.liabgmocht.at reaches this document root, serve the existing Liabgmocht shop.
+RewriteCond %{HTTP_HOST} ^www\.liabgmocht\.at$ [NC]
+RewriteRule ^shop-admin/?$ /site_26_1/shop_admin.php [L,QSA]
+RewriteCond %{HTTP_HOST} ^www\.liabgmocht\.at$ [NC]
+RewriteRule ^shop-admin/(.*)$ /site_26_1/shop_admin.php?screen=$1 [L,QSA]
+RewriteCond %{HTTP_HOST} ^www\.liabgmocht\.at$ [NC]
+RewriteRule ^stripe-webhook/?$ /site_26_1/shop_stripe_webhook.php [L,QSA]
+RewriteCond %{HTTP_HOST} ^www\.liabgmocht\.at$ [NC]
+RewriteRule ^$ /site_26_1/vorschau3.php?googleurl=/home.html [L,QSA]
+RewriteCond %{HTTP_HOST} ^www\.liabgmocht\.at$ [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ /site_26_1/vorschau3.php?googleurl=/$1 [L,QSA]
+
 
 # ---------------------------------
 
@@ -72,6 +90,8 @@ RewriteCond %{HTTP_HOST} !^(www.tsrm.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.genussmoment.at)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.enjoyliving.at/magazin/wordpress)$ [NC]
 RewriteCond %{HTTP_HOST} !^(www.myfairytale.at)$ [NC]
+RewriteCond %{HTTP_HOST} !^(www.liabgmocht.at)$ [NC]
+RewriteCond %{HTTP_HOST} !^(liabgmocht.at)$ [NC]
 RewriteRule ^(.*)$ https://www.enjoyliving.at/$1 [R=302,L]
 
 RewriteCond %{HTTP_HOST} ^(www.gesundeseiten.at)$ [NC]
