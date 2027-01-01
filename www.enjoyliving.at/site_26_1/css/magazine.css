@@ -193,6 +193,16 @@ body.el-menu-open .el-header {
 	box-shadow: 0 8px 16px rgba(122, 58, 64, 0.16);
 }
 
+@media (min-width: 1351px) {
+	body.el-menu-open .el-channel-list {
+		z-index: 50;
+	}
+	body.el-menu-open .el-page {
+		z-index: auto;
+		transform: none;
+	}
+}
+
 .el-channel a {
 	position: relative;
 	display: flex;
