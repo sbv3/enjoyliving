@@ -51,6 +51,9 @@ $fuss_links = el_preview_active_site_menu_links($site_id, array('fuss', 'cookie'
 				<a href="<?php echo htmlspecialchars(el_preview_href($channel['googleurl']), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($channel['description'], ENT_QUOTES, 'UTF-8'); ?></a>
 			</li>
 		<?php } ?>
+		<?php if (count($kopf_links) > 0 || count($fuss_links) > 0) { ?>
+			<li class="el-menu-bottom">
+				<ul class="el-menu-bottom-list">
 		<?php if (count($kopf_links) > 0) { ?>
 			<li class="el-menu-rule" aria-hidden="true"></li>
 			<?php foreach ($kopf_links as $kopf_link) { ?>
@@ -66,6 +69,9 @@ $fuss_links = el_preview_active_site_menu_links($site_id, array('fuss', 'cookie'
 				<a href="<?php echo htmlspecialchars($fuss_link['href'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($fuss_link['label'], ENT_QUOTES, 'UTF-8'); ?></a>
 			</li>
 			<?php } ?>
+		<?php } ?>
+				</ul>
+			</li>
 		<?php } ?>
 	</ul>
 </nav>
