@@ -246,7 +246,7 @@ if($google_analytics!="" and $bot==0){include_once($_SERVER['DOCUMENT_ROOT']."Co
 					<div align="center">
 						<?php 
 						$footer_run = 0;
-						$find_header_q=mysql_query("select menu_id from site_menu_ids where site_id=$site_id and kopf_fuss='fuss'");
+						$find_header_q=mysql_query("select menu_id from site_menu_ids where site_id=$site_id and kopf_fuss in ('fuss','cookie') order by id");
 						while ($find_header_r=mysql_fetch_assoc($find_header_q))
 						{
 							if($footer_run==1){?><font color="<?php echo $color_kopf;?>">&#8226;</font><?php } $footer_run=1;
@@ -276,6 +276,7 @@ if($google_analytics!="" and $bot==0){include_once($_SERVER['DOCUMENT_ROOT']."Co
 	</tr>
 </table>
 
+<?php include $_SERVER['DOCUMENT_ROOT'].'site_12_1/includes/cookie_hinweis.php'; ?>
 <script async defer src="//assets.pinterest.com/js/pinit.js"></script>
 </body>
 </html>
