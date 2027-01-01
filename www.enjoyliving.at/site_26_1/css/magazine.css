@@ -468,7 +468,7 @@ body.el-menu-open .el-header {
 	margin: 0;
 	background: var(--el-paper);
 	border-radius: var(--el-radius);
-	padding: 20px 22px 24px;
+	padding: 22px;
 	box-shadow: var(--el-shadow);
 }
 
@@ -1308,7 +1308,7 @@ body.el-menu-open .el-header {
 		min-height: 0;
 	}
 	.el-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-	.el-main, .basislayout_contentcontainer1 { padding: 16px 12px 20px; }
+	.el-main, .basislayout_contentcontainer1 { padding: 12px; }
 	.el-sidebar-card { padding: 16px 12px 14px; }
 	.titel { font-size: 30px; }
 	.el-main .content_v1_elements .einleitung,
