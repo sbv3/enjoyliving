@@ -531,6 +531,10 @@ button, input, select, textarea { font-family: inherit; }
 	margin: 16px 0;
 }
 .liab-sku-add input { border: 1px solid #ddd; padding: 8px; min-width: 220px; }
+.liab-voucher, .liab-newsletter { display: grid; gap: 8px; margin: 12px 0; max-width: 360px; }
+.liab-voucher input, .liab-newsletter input { border: 1px solid #ddd; padding: 8px; }
+.liab-ad { background: #f7f1ea; padding: 16px 18px; margin: 0 0 24px; }
+.liab-ad p { margin: 8px 0; }
 .shop-sumbox {
 	display: grid;
 	grid-template-columns: 1fr 1fr;

@@ -14,7 +14,7 @@ $user_id = (int) $_SESSION['user_id'];
 $site = (int) $site_id;
 $groups = wfl_user_group_ids($user_id);
 $group_sql = count($groups) ? implode(',', $groups) : '0';
-$where = "w.site_id=$site and t.status='offen' and t.template_task_id in (select id from wfl_tasks_templates where task_type<>'Ende')";
+$where = "(w.site_id=$site or (w.site_id=7 and w.subject_type in ('shop_order','shop_return'))) and t.status='offen' and t.template_task_id in (select id from wfl_tasks_templates where task_type<>'Ende')";
 if (!$is_admin) {
 	$where .= " and t.user_group_id in ($group_sql)";
 }

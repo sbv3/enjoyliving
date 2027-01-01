@@ -9,10 +9,12 @@ if (!$items) {
 	echo '<p><a class="shop-btn" href="' . shop_h(shop_href('/shop.html')) . '">Zum Shop</a></p>';
 	return;
 }
-$subtotal = shop_cart_subtotal();
 $country = isset($checkout['country']) ? $checkout['country'] : 'AT';
-$shipping = shop_shipping_cost($subtotal, $country);
-$total = $subtotal + $shipping;
+$totals = function_exists('shop_cart_totals') ? shop_cart_totals($country) : array('subtotal' => shop_cart_subtotal(), 'voucher' => 0, 'shipping' => shop_shipping_cost(shop_cart_subtotal(), $country), 'total' => shop_cart_subtotal() + shop_shipping_cost(shop_cart_subtotal(), $country));
+$subtotal = $totals['subtotal'];
+$shipping = $totals['shipping'];
+$voucher = $totals['voucher'];
+$total = $totals['total'];
 $visitor = null;
 if (function_exists('visitor_current')) {
 	$visitor = @visitor_current();
@@ -110,7 +112,7 @@ if (function_exists('visitor_current')) {
 						<h3>Datenschutz</h3>
 						<p>Ich habe die Datenschutzbestimmungen zur Kenntnis genommen.</p>
 					<?php } ?>
-					<p class="shop-hint">* hierbei handelt es sich um ein Pflichtfeld. Die Bestellung wird in dieser Vorschau nur im Browser gespeichert.</p>
+					<p class="shop-hint">* hierbei handelt es sich um ein Pflichtfeld.<?php echo shop_is_liab() ? ' Die Bestellung wird im Shop gespeichert. Die Zahlung bleibt im Testmodus.' : ' Die Bestellung wird in dieser Vorschau nur im Browser gespeichert.'; ?></p>
 					<p class="shop-form-actions"><button type="submit" class="shop-btn">Weiter ›</button></p>
 				</form>
 			</div>
@@ -163,9 +165,19 @@ if (function_exists('visitor_current')) {
 			</table>
 			<dl class="shop-invoice">
 				<div><dt>Summe</dt><dd><?php echo shop_h(shop_money($subtotal)); ?></dd></div>
+				<?php if (shop_is_liab() && $voucher > 0) { ?>
+					<div><dt>Gutschein</dt><dd>-<?php echo shop_h(shop_money($voucher)); ?></dd></div>
+				<?php } ?>
 				<div><dt>Versandkosten</dt><dd><?php echo shop_h(shop_money($shipping)); ?></dd></div>
 				<div class="shop-sum-total"><dt>Gesamtsumme</dt><dd><?php echo shop_h(shop_money($total)); ?></dd></div>
 			</dl>
+			<?php if (shop_is_liab()) { ?>
+				<form method="post" action="<?php echo shop_h(shop_href('/shop/kasse.html')); ?>" class="shop-form liab-voucher">
+					<input type="hidden" name="shop_action" value="apply_voucher" />
+					<label>Gutscheincode <input type="text" name="voucher_code" value="<?php echo shop_h(function_exists('shop_current_voucher_code') ? shop_current_voucher_code() : ''); ?>" /></label>
+					<button type="submit" class="shop-btn">Einlösen</button>
+				</form>
+			<?php } ?>
 			<form method="post" action="<?php echo shop_h(shop_href('/shop/kasse.html')); ?>" class="shop-form">
 				<label class="shop-check"><input type="checkbox" name="agb" value="1" required /> Ich habe die AGB und das Widerrufsrecht zur Kenntnis genommen.</label>
 				<p class="shop-form-actions">

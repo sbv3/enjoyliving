@@ -40,4 +40,22 @@ $img = '/site_26_1/shop_media/liabgmocht/';
 		}
 		?>
 	</div>
+	<?php if ($path === '/newsletter') { ?>
+		<?php if (isset($_GET['status']) && $_GET['status'] === 'angemeldet') { ?>
+			<p class="shop-notice">Ihre Newsletter-Anmeldung ist gespeichert.</p>
+		<?php } elseif (isset($_GET['status']) && $_GET['status'] === 'abgemeldet') { ?>
+			<p class="shop-notice">Ihre Newsletter-Abmeldung ist gespeichert.</p>
+		<?php } ?>
+		<form method="post" action="<?php echo shop_h(shop_href('/newsletter.html')); ?>" class="shop-form liab-newsletter">
+			<input type="hidden" name="shop_action" value="newsletter_subscribe" />
+			<label>Name <input type="text" name="name" /></label>
+			<label>E-Mail <input type="email" name="email" required /></label>
+			<button type="submit" class="shop-btn">Newsletter abonnieren</button>
+		</form>
+		<form method="post" action="<?php echo shop_h(shop_href('/newsletter.html')); ?>" class="shop-form liab-newsletter">
+			<input type="hidden" name="shop_action" value="newsletter_unsubscribe" />
+			<label>E-Mail abmelden <input type="email" name="email" required /></label>
+			<button type="submit" class="shop-btn">Abmelden</button>
+		</form>
+	<?php } ?>
 </article>
