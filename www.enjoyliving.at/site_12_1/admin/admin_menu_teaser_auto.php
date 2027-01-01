@@ -49,7 +49,7 @@ if($task=="create_menu_teaser_default"){
 }
 
 //$teaser_menu_ids ist das array der anzuzeigenden Menu-IDs. 
-for($i=count($teaser_menu_ids)-1;$i>=0;$i--)
+for($i=(is_array($teaser_menu_ids) ? count($teaser_menu_ids) : 0)-1;$i>=0;$i--)
 {
 	$teaser_test_menu_id=$teaser_menu_ids[$i]['menu_id'];
 	//Test, ob ein Teaser Menu Item besteht. Dann wird das übernommen. 
