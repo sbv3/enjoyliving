@@ -136,7 +136,7 @@ if (!function_exists('el_preview_breadcrumbs')) {
 			$guard++;
 		}
 		$ids = array_reverse($ids);
-		$html = '<a href="' . htmlspecialchars(el_preview_href('/home.html'), ENT_QUOTES, 'UTF-8') . '">Magazin</a>';
+		$html = '';
 		$hide_article = el_preview_is_article($menu_id);
 		foreach ($ids as $id) {
 			if ($hide_article && (int)$id === (int)$menu_id) {
@@ -147,7 +147,9 @@ if (!function_exists('el_preview_breadcrumbs')) {
 			if ($label === '' || $label === null) {
 				continue;
 			}
-			$html .= '<span class="el-crumb-sep">|</span>';
+			if ($html !== '') {
+				$html .= '<span class="el-crumb-sep">|</span>';
+			}
 			if ((int)$id === (int)$menu_id) {
 				$html .= '<span>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</span>';
 			} else {

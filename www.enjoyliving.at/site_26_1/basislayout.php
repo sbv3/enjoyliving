@@ -75,9 +75,9 @@ $home_href = el_preview_href('/home.html');
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20270102d" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20270102f" />
 <script src="/Connections/jquery-1.9.1.js"></script>
-<script src="/site_26_1/css/preview.js?v=20270102d" defer></script>
+<script src="/site_26_1/css/preview.js?v=20270102f" defer></script>
 <?php
 $location = mysql_query("select metatag_title, metatag_keywords, metatag_description from menu where id='$menu_id'") or die ("x2");
 while ($locationshow = mysql_fetch_object($location)) {
@@ -100,7 +100,7 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 <body class="basislayout_body el-preview">
 <div class="el-page">
 	<header class="el-header">
-		<a class="el-wordmark" href="<?php echo htmlspecialchars($home_href, ENT_QUOTES, 'UTF-8'); ?>"><img src="/site_26_1/css/enjoyliving-wordmark.png?v=20261231c" alt="EnjoyLiving" width="852" height="252" /></a>
+		<a class="el-wordmark" href="<?php echo htmlspecialchars($home_href, ENT_QUOTES, 'UTF-8'); ?>"><img src="/site_26_1/css/enjoyliving-header-logo.png?v=20270102f" alt="EnjoyLiving" width="1017" height="252" /></a>
 		<?php include __DIR__ . '/menubar.php'; ?>
 		<div class="el-header-actions">
 			<form class="el-search" id="el-search" method="get" action="<?php echo htmlspecialchars($search_href, ENT_QUOTES, 'UTF-8'); ?>" role="search">
@@ -124,16 +124,23 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 		$child_links = el_preview_child_links($menu_id);
 	}
 	?>
+	<?php
+	$crumbs = el_preview_breadcrumbs($menu_id, $home_menu_id);
+	if ($crumbs !== '' || $child_links !== '') {
+	?>
 	<nav class="el-trail basislayout_whereami_container" aria-label="Seitenpfad">
+		<?php if ($crumbs !== '') { ?>
 		<div class="el-breadcrumbs">
-			<?php echo el_preview_breadcrumbs($menu_id, $home_menu_id); ?>
+			<?php echo $crumbs; ?>
 		</div>
+		<?php } ?>
 		<?php if ($child_links !== '') { ?>
 		<div class="el-subnav menubar_submenu">
 			<?php echo $child_links; ?>
 		</div>
 		<?php } ?>
 	</nav>
+	<?php } ?>
 
 	<div id="Sponsorbanner" class="basislayout_sponsorbanner_container">
 	<?php
