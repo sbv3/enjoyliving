@@ -116,6 +116,9 @@ if($texts[19]==""){$texts[19]="false";}//thin separator
 if($used_menu_id!=""){$auto_menu_id=$used_menu_id;}else{$auto_menu_id=$active_menu_id;}//to cater for the "Seitencontent"
 if($texts[20]==""){$texts[20]=$auto_menu_id;}//Menu-ID für auto-selections
 $auto_menu_id=$texts[20];
+if(!isset($texts[21]) || $texts[21]==""){$texts[21]="false";}//hover zoom
+if(!isset($texts[22])){$texts[22]="";}//slider shown
+if(!isset($texts[23])){$texts[23]="";}//slider total
 
 $img_needed=$texts[2];
 $lesen_flag_needed=$texts[3];
@@ -183,6 +186,7 @@ $teaser_number_menus[$elem_id]=count($teaser_menu_ids[$elem_id]);
 ?>
 <?php
 
+ensure_teaser_neu_extra_texts($elem_id,$texts,$texts_id);
 teaser_setup($elem_id,$texts,$texts_id,$menus,$teaser_select_auto_manual,$teaser_skipped[$elem_id],$teaser_menu_duplicate[$elem_id]);
 
 ///////////////////////display section starts

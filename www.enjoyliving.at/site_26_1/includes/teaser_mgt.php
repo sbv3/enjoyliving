@@ -28,6 +28,19 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
   opacity: 0.6; /* Netscape 7.2+, Firefox, Safari 2+, Opera 9 */
   min-height: 1px; /* to trigger hasLayout in IE7 */
 }
+.teaser-hover-zoom .teaser_clipping_width_hight { overflow: hidden; }
+.teaser-hover-zoom .teaser_box img { transition: transform .28s ease, filter .28s ease; transform-origin: center center; }
+.teaser-hover-zoom .teaser_box:hover img { transform: scale(1.06); filter: brightness(0.86); }
+.teaser-neu-slider { position: relative; }
+.teaser-neu-slider .slide_<?php echo isset($elem_id)?$elem_id:''; ?> { display: none; }
+.teaser-neu-slider .slide_<?php echo isset($elem_id)?$elem_id:''; ?>.is-active { display: block; }
+.teaser-carousel-btn { position:absolute; top:50%; z-index:6; width:36px; height:36px; margin-top:-18px; padding:0; border:0; background:#000; opacity:0; cursor:pointer; }
+.teaser-neu-carousel.is-near .teaser-carousel-btn, .teaser-neu-carousel:focus-within .teaser-carousel-btn { opacity:.7; }
+.teaser-carousel-prev { left:8px; }
+.teaser-carousel-next { right:8px; }
+.teaser-carousel-arrow { display:block; width:9px; height:9px; margin:0 auto; border-top:1px solid #fff; border-right:1px solid #fff; }
+.teaser-carousel-prev .teaser-carousel-arrow { transform: rotate(-135deg); margin-left:14px; }
+.teaser-carousel-next .teaser-carousel-arrow { transform: rotate(45deg); margin-right:14px; }
 </style>
 
 <?php
@@ -68,6 +81,12 @@ if($texts[19]==""){$texts[19]="false";}//thin separator
 if($used_menu_id!=""){$auto_menu_id=$used_menu_id;}else{$auto_menu_id=$active_menu_id;}//to cater for the "Seitencontent"
 if($texts[20]==""){$texts[20]=$auto_menu_id;}//Menu-ID für auto-selections
 $auto_menu_id=$texts[20];
+if(!isset($texts[21]) || $texts[21]==""){$texts[21]="false";}//hover zoom
+if(!isset($texts[22])){$texts[22]="";}//slider shown
+if(!isset($texts[23])){$texts[23]="";}//slider total
+$teaser_hover_zoom=false;
+$teaser_group_size=1;
+$teaser_slider_needs_nav=false;
 
 $img_needed=$texts[2];
 $lesen_flag_needed=$texts[3];
@@ -95,6 +114,19 @@ $menu_teaser_layout_r=mysql_fetch_assoc($menu_teaser_layout_q);
 $menu_teaser_layout_is_slider=$menu_teaser_layout_r['slider_mode'];
 
 if($menu_teaser_layout_is_slider==2){$menu_teaser_layout_is_slider=1;}
+
+$teaser_hover_zoom=($texts[21]=="true" || $texts[21]=="1");
+$teaser_group_size=intval($teaser_col_nr[$elem_id]);
+if($teaser_group_size<1){$teaser_group_size=1;}
+if($menu_teaser_layout_is_slider==1)
+{
+	$teaser_slider_shown=intval($texts[22]);
+	if($teaser_slider_shown<1){$teaser_slider_shown=$teaser_group_size;}
+	$teaser_group_size=$teaser_slider_shown;
+	$teaser_slider_total=intval($texts[23]);
+	if($teaser_slider_total<1){$teaser_slider_total=intval($teaser_count_entries);}
+	if($teaser_slider_total>0){$teaser_count_entries=$teaser_slider_total;}
+}
 
 ?>
 <?php
@@ -145,7 +177,12 @@ if(is_array($mru_new) and count($mru_new)>0 and $texts[7]=="6" and $scope=="seit
 if($texts[7]=="6"){$texts[11]=0;$texts[12]=0;$texts[13]=0;}//wenn "recent" als Auswahl verwendet wurde, dann ist die Sortierreihenfolge fix "keep".
 
 list($teaser_menu_ids[$elem_id],$teaser_sorting[$elem_id],$teaser_element_content_menu_id[$elem_id]) = sort_teaser_ids($teaser_menu_ids[$elem_id],$elem_id,$texts[11],$texts[12],$texts[13],$teaser_select_auto_manual);
+if($menu_teaser_layout_is_slider==1 && isset($teaser_slider_total) && $teaser_slider_total>0 && is_array($teaser_menu_ids[$elem_id]) && count($teaser_menu_ids[$elem_id])>$teaser_slider_total)
+{
+	$teaser_menu_ids[$elem_id]=array_slice($teaser_menu_ids[$elem_id],0,$teaser_slider_total);
+}
 $teaser_number_menus[$elem_id]=count($teaser_menu_ids[$elem_id]);
+$teaser_slider_needs_nav=($menu_teaser_layout_is_slider==1 && $teaser_number_menus[$elem_id]>$teaser_group_size);
 ?>
 <?php
 $clipping_box_q=mysql_query("select * from menu_teaser_config_rowsetup_X_img_pos where img_pos_id='$texts[6]' and rowsetup_id='$texts[1]'");
@@ -269,7 +306,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			background-position:0 -12px;
 		}
 	</style>
-<div id="teaser_content_<?php echo $elem_id;?>">
+<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?><?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>
@@ -289,7 +326,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			{
 				$teaser_counter[$elem_id]=0;
 			
-			?><div class="slide_<?php echo $elem_id;?>">
+			?><div class="slide_<?php echo $elem_id;?><?php if($menu_teaser_layout_is_slider==1 && $anz==0){echo ' is-active';}?>">
 					<?php do
 					{
 						$teaser_counter[$elem_id]=$teaser_counter[$elem_id]+1;
@@ -430,7 +467,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 						<div id='spacer'  class='teaser_spacer'></div>
 						<?php 
 						$anz=$anz+1;
-					} while ($teaser_counter[$elem_id]<$teaser_col_nr[$elem_id] and $anz<$anz_limit);//hier wird die Schleife der Zeile geschlossen.
+					} while ($teaser_counter[$elem_id]<$teaser_group_size and $anz<$anz_limit);//hier wird die Schleife der Zeile geschlossen.
 					$anz=$anz-1;
 		
 					if($menu_teaser_layout_is_slider!=1 && $anz<$anz_limit){?><div style="clear:both;"></div><?php }?>
@@ -444,6 +481,10 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 		<?php	if($menu_teaser_layout_is_slider>0)
 			{?><div name="leftnavi_<?php echo $elem_id;?>" style="width:23px; float: left; position: relative;left:4px;overflow:hidden;"></div><?php }?>
 		</div>
+		<?php if(!empty($teaser_slider_needs_nav)){?>
+			<button type="button" class="teaser-carousel-btn teaser-carousel-prev" aria-label="Zurück"><span class="teaser-carousel-arrow"></span></button>
+			<button type="button" class="teaser-carousel-btn teaser-carousel-next" aria-label="Weiter"><span class="teaser-carousel-arrow"></span></button>
+		<?php }?>
 	</div>
 </div>
 
@@ -555,40 +596,40 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 
 <?php if($menu_teaser_layout_is_slider==1){//slider setup?>
 	<script>
-		$(document).ready(function () {
-			$("[name='leftnavi_<?php echo $elem_id;?>']").first().append("<a href='#' class='prev'><img src='/site_12_1/css/arrow-prev.png' width='24' height='43' alt='Arrow Prev'></a>");
-			$("[name='leftnavi_<?php echo $elem_id;?>']").last().append("<a href='#' class='next'><img src='/site_12_1/css/arrow-next.png' width='24' height='43' alt='Arrow Next'></a>");
-			if($(".slide_<?php echo $elem_id;?>").length<2)
-			{maxHeight=<?php echo $teaser_clipping_height;?>}
-			else
-			{
-				$(".teaser_management_box_<?php echo $elem_id;?>").css("height","auto");
-				var maxHeight = Math.max.apply(null, $(".teaser_management_box_<?php echo $elem_id;?>").map(function ()
-				{
-					return Math.max(43,$(this).height());
-				}).get());
+		(function(){
+			var root=document.getElementById("teaser_content_<?php echo $elem_id;?>");
+			if(!root){return;}
+			var slides=root.querySelectorAll(".slide_<?php echo $elem_id;?>");
+			var index=0;
+			function showSlide(nextIndex){
+				if(!slides.length){return;}
+				index=(nextIndex+slides.length)%slides.length;
+				for(var i=0;i<slides.length;i++){
+					if(i===index){slides[i].classList.add("is-active");}
+					else{slides[i].classList.remove("is-active");}
+				}
 			}
-			if(!maxHeight || maxHeight<43){maxHeight=<?php echo (int)$teaser_clipping_height;?>;}
-			$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").css("height",maxHeight);//setzt die H?he des Banners, so dass alle Bilder gleich sind.
-			$("#slides_<?php echo $elem_id;?> .slides_container").css("height",(maxHeight));//setzt die H?he des Containers
-			
-			$("[name='leftnavi_<?php echo $elem_id;?>']").css("height",$("[name='overall_container_<?php echo $elem_id;?>']").height());
-			$("[name='leftnavi_<?php echo $elem_id;?>'] img").css("position","relative").css("top",$("[name='overall_container_<?php echo $elem_id;?>']").height()/2-28);
-			$("[name='overall_container_<?php echo $elem_id;?>']").css("height",(maxHeight)+22);//setzt die H?he des Containers inkl. den Navi-Punkten
-		});
-		$(function(){
-			$('#slides_<?php echo $elem_id;?>').slides({
-				preload: true,
-				preloadImage: '/site_12_1/css/wait.gif',
-				play: 5000,
-				pause: 2500,
-				hoverPause: true,
-				generatePagination: true,
+			showSlide(0);
+			var prev=root.querySelector(".teaser-carousel-prev");
+			var next=root.querySelector(".teaser-carousel-next");
+			if(prev){prev.addEventListener("click",function(e){e.preventDefault();showSlide(index-1);});}
+			if(next){next.addEventListener("click",function(e){e.preventDefault();showSlide(index+1);});}
+			function distanceToRoot(x,y){
+				var box=root.getBoundingClientRect();
+				var dx=x<box.left?box.left-x:(x>box.right?x-box.right:0);
+				var dy=y<box.top?box.top-y:(y>box.bottom?y-box.bottom:0);
+				return Math.sqrt(dx*dx+dy*dy);
+			}
+			function setNear(isNear){
+				if(isNear){root.classList.add("is-near");}
+				else{root.classList.remove("is-near");}
+			}
+			document.addEventListener("mousemove",function(e){
+				setNear(distanceToRoot(e.clientX,e.clientY)<=80);
 			});
-			var slideHeight=$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").first().height() || <?php echo (int)$teaser_clipping_height;?>;
-			$("#slides_<?php echo $elem_id;?> .slides_container, #slides_<?php echo $elem_id;?> .slides_control").css("height", slideHeight);
-			$('.pagination').css("width",$('.pagination').children().length*14).css("position","relative").css("top","8px");//zentriert die Navipunkte in die Mitte
-		});	
+			root.addEventListener("mouseleave",function(){setNear(false);});
+			root.addEventListener("touchstart",function(){setNear(true);},{passive:true});
+		})();
 	</script>
 <?php }?>
 <?php if($menu_teaser_layout_is_slider==2){//slider-preview setup?>

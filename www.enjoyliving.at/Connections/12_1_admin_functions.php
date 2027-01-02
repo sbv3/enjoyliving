@@ -276,6 +276,57 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 	return($show1->id);} //ende Funktion
 ?>
 <?php
+function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
+{
+	$elem_id = intval($elem_id);
+	if ($elem_id <= 0) {
+		return;
+	}
+	if (!is_array($texts)) {
+		$texts = array("");
+	}
+	if (!is_array($texts_id)) {
+		$texts_id = array("");
+	}
+
+	$needed = array(
+		21 => array("sort" => 210, "default" => "false"),
+		22 => array("sort" => 220, "default" => ""),
+		23 => array("sort" => 230, "default" => "")
+	);
+
+	$base_q = mysql_query("select id from element_content_text where element_id='$elem_id' and sort=200 limit 1");
+	if (!$base_q || mysql_num_rows($base_q) == 0) {
+		foreach ($needed as $idx => $meta) {
+			if (!isset($texts[$idx])) {
+				$texts[$idx] = $meta["default"];
+			}
+			if (!isset($texts_id[$idx])) {
+				$texts_id[$idx] = "";
+			}
+		}
+		return;
+	}
+
+	foreach ($needed as $idx => $meta) {
+		$sort = intval($meta["sort"]);
+		$row_q = mysql_query("select id, text from element_content_text where element_id='$elem_id' and sort='$sort' limit 1");
+		if ($row_q && mysql_num_rows($row_q) > 0) {
+			$row = mysql_fetch_assoc($row_q);
+			$texts[$idx] = $row["text"];
+			$texts_id[$idx] = $row["id"];
+			continue;
+		}
+		$default_sql = mysql_real_escape_string($meta["default"]);
+		mysql_query("insert into element_content_text (element_id, text, editor, style_tag, sort) values ('$elem_id', '$default_sql', 'TXT', '', '$sort')");
+		$texts[$idx] = $meta["default"];
+		$texts_id[$idx] = mysql_insert_id();
+	}
+
+	mysql_query("update element_layout set nr_content_text=23 where id in (51,54) and nr_content_text<23");
+}
+?>
+<?php
 function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$auto_manual,$skipped,$duplicate)
 { ?>
 	<div id="config_box_<?php echo $elem_id;?>" style="position: relative; top: 0;	left: 0; width: 620px; background-color: #ffffff;">
@@ -380,6 +431,14 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			update_setup(img_pos_elem_text_id,$("#img_pos_sel_"+elem_id).val());
 		}
 		
+		function layoutchange(element_text_id,elem_id)
+		{
+			update_setup(element_text_id,$('#layout_'+elem_id).val());
+			var slider_mode=$('#layout_'+elem_id+' option:selected').attr('slider_mode');
+			if(slider_mode=='1' || slider_mode=='2'){$('#slider_counts_'+elem_id).show();}
+			else{$('#slider_counts_'+elem_id).hide();}
+		}
+
 		function img_pos_change(element_text_id,elem_id,img_setting,read_setting,kurztext_setting,parent_setting)
 		{
 			update_setup(element_text_id,$('#img_pos_sel_'+elem_id).val());
@@ -472,10 +531,10 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			<form method="post" target="_self" name="rowsetup_<?php echo $elem_id?>">
 				<div id="layoutsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
 					Layout<br />
-					<select id="layout_<?php echo $elem_id;?>" name="layout_<?php echo $elem_id?>" onchange="update_setup('<?php echo $teaser_setup_id[17]?>',$('#layout_<?php echo $elem_id;?>').val());">
+					<select id="layout_<?php echo $elem_id;?>" name="layout_<?php echo $elem_id?>" onchange="layoutchange('<?php echo $teaser_setup_id[17]?>','<?php echo $elem_id;?>');">
 						<?php while($menu_teaser_config_layout_r=mysql_fetch_assoc($menu_teaser_config_layout_q))
 						{?>
-							<option <?php if ($menu_teaser_config_layout_r['id']==$teaser_setup[17]){echo "selected";}?> value='<?php echo $menu_teaser_config_layout_r['id'];?>' title='<?php echo $menu_teaser_config_layout_r['help'];?>'><?php echo $menu_teaser_config_layout_r['description'];?></option>
+							<option <?php if ($menu_teaser_config_layout_r['id']==$teaser_setup[17]){echo "selected";}?> slider_mode='<?php echo $menu_teaser_config_layout_r['slider_mode'];?>' value='<?php echo $menu_teaser_config_layout_r['id'];?>' title='<?php echo $menu_teaser_config_layout_r['help'];?>'><?php echo $menu_teaser_config_layout_r['description'];?></option>
 						 <?php }?>
 					</select>
 					<div id="rollup_check_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
@@ -484,8 +543,11 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					<div id="thin_sep_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
 						<input id="thin_seperator_checkbox_<?php echo $elem_id;?>" type="checkbox" name="thin_seperator_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[19]=="true"){echo "checked";}?> title='Die separator werden mit geringerem Margin ausgegeben.' onclick="update_setup('<?php echo $teaser_setup_id[19];?>',$('#thin_seperator_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Schmale Trenner</input>
 					</div>
+					<div id="hover_zoom_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
+						<input id="hover_zoom_checkbox_<?php echo $elem_id;?>" type="checkbox" name="hover_zoom_checkbox_<?php echo $elem_id?>" <?php if (isset($teaser_setup[21]) && ($teaser_setup[21]=="true" || $teaser_setup[21]=="1")){echo "checked";}?> title='Beim Darüberfahren wird das Bild leicht vergrößert und abgedunkelt.' onclick="update_setup('<?php echo $teaser_setup_id[21];?>',$('#hover_zoom_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Hover-Zoom</input>
+					</div>
 				</div>
-				<div id="rowsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:65px;" >
+				<div id="rowsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:110px;" >
 					Spalten-<br />
 					anzahl
 					<select id="spalten_<?php echo $elem_id;?>" name="spalten_<?php echo $elem_id?>" onchange="rowsetupchange('<?php echo $teaser_setup_id[1];?>','<?php echo $elem_id?>',options_allowed_rowsetup_id_<?php echo $elem_id;?>,options_description_<?php echo $elem_id;?>,options_help_<?php echo $elem_id;?>,options_id_<?php echo $elem_id;?>,'<?php echo $teaser_setup_id[6];?>')">
@@ -497,6 +559,16 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					<div id="textwrap_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:75px;" >
 						<input id="textwrap_checkbox_<?php echo $elem_id;?>" type="checkbox" name="textwrap_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[16]=="true"){echo "checked";}?> title='Anclicken, wenn der Text um das Bild fließen soll.' onclick="update_setup('<?php echo $teaser_setup_id[16];?>',$('#textwrap_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Text umfließen</input>
 					</div>
+					<div id="slider_counts_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:90px;" >
+						Nebeneinander
+						<input id="slider_shown_<?php echo $elem_id;?>" type="text" size="2" value="<?php echo isset($teaser_setup[22]) ? htmlspecialchars($teaser_setup[22], ENT_QUOTES, 'UTF-8') : '';?>" title="Wie viele Artikel im Slider nebeneinander gezeigt werden. Leer lässt die Spaltenzahl." onchange="update_setup('<?php echo $teaser_setup_id[22];?>',$('#slider_shown_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
+						<br />
+						Slider gesamt
+						<input id="slider_total_<?php echo $elem_id;?>" type="text" size="2" value="<?php echo isset($teaser_setup[23]) ? htmlspecialchars($teaser_setup[23], ENT_QUOTES, 'UTF-8') : '';?>" title="Wie viele Artikel der Slider insgesamt enthält. Leer lässt Max Treffer." onchange="update_setup('<?php echo $teaser_setup_id[23];?>',$('#slider_total_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
+					</div>
+					<script>
+						if($('#layout_<?php echo $elem_id;?> option:selected').attr('slider_mode')!='1' && $('#layout_<?php echo $elem_id;?> option:selected').attr('slider_mode')!='2'){$('#slider_counts_<?php echo $elem_id;?>').hide();}
+					</script>
 				</div>
 				<div id="elementsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
 					Elemente<br />
