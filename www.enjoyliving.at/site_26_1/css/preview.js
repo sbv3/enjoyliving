@@ -2,31 +2,11 @@
 	var toggle = document.getElementById("el-menu-toggle");
 	var nav = document.getElementById("menu");
 	var channelList = document.getElementById("el-channel-list");
-	var toggleHome = toggle ? toggle.parentNode : null;
-	var toggleNext = toggle ? toggle.nextSibling : null;
-	var toggleSlot = null;
-	function placeWideToggle(open) {
-		if (!toggle || !channelList || !toggleHome) return;
-		var wide = window.innerWidth > 1350;
-		if (open && wide) {
-			if (!toggleSlot) {
-				toggleSlot = document.createElement("span");
-				toggleSlot.className = "el-menu-toggle-slot";
-				toggleSlot.setAttribute("aria-hidden", "true");
-			}
-			if (toggleSlot.parentNode !== toggleHome) toggleHome.insertBefore(toggleSlot, toggleNext);
-			if (toggle.parentNode !== channelList) channelList.insertBefore(toggle, channelList.firstChild);
-			return;
-		}
-		if (toggleSlot && toggleSlot.parentNode) toggleSlot.parentNode.removeChild(toggleSlot);
-		if (toggle.parentNode !== toggleHome) toggleHome.insertBefore(toggle, toggleNext);
-	}
 	function setMenuOpen(open) {
 		if (!toggle || !nav) return;
 		nav.classList.toggle("is-open", open);
 		document.body.classList.toggle("el-menu-open", open);
 		toggle.setAttribute("aria-expanded", open ? "true" : "false");
-		placeWideToggle(open);
 		updateHeaderRadius();
 	}
 	function placeMenu() {
@@ -40,10 +20,7 @@
 		toggle.addEventListener("click", function () {
 			setMenuOpen(!nav.classList.contains("is-open"));
 		});
-		window.addEventListener("resize", function () {
-			placeMenu();
-			placeWideToggle(document.body.classList.contains("el-menu-open"));
-		});
+		window.addEventListener("resize", placeMenu);
 	}
 
 	function previewHref(href) {

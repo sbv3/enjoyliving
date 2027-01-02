@@ -194,11 +194,14 @@ body.el-menu-open .el-header {
 }
 
 @media (min-width: 1351px) {
+	.el-menu-toggle {
+		grid-column: 3;
+		justify-self: end;
+	}
 	.el-channel-list {
 		top: 0;
 		left: var(--el-bar-left, 0px);
 		height: 100%;
-		padding-top: 12px;
 		transform: none;
 		transition: visibility 0.2s ease;
 	}
@@ -209,17 +212,6 @@ body.el-menu-open .el-header {
 	body.el-menu-open .el-page {
 		z-index: auto;
 		transform: none;
-	}
-	.el-channel-list > .el-menu-toggle {
-		align-self: flex-start;
-		margin: 0 0 8px;
-		color: #fff;
-	}
-	.el-menu-toggle-slot {
-		grid-column: 1;
-		grid-row: 1;
-		width: 48px;
-		height: 48px;
 	}
 }
 
@@ -1445,6 +1437,14 @@ body.el-menu-open .el-header {
 }
 
 html.el-ios .el-menu-toggle { grid-column: 1; grid-row: 1; }
+
+@media (min-width: 1351px) {
+	html.el-ios .el-menu-toggle,
+	.el-menu-toggle {
+		grid-column: 3;
+		justify-self: end;
+	}
+}
 
 @media (min-width: 980px) and (max-width: 1219px) {
 	.el-layout {
