@@ -454,7 +454,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 				var place=$("#over_text_place_"+elem_id).val() || "bottom-left";
 				if(over_text_id){update_setup(over_text_id, place);}
 				$("#over_text_place_"+elem_id).val(place);
-				$("#over_text_pos_"+elem_id).show();
+				$("#over_text_pos_"+elem_id).css("display","grid");
 			}
 			else
 			{
@@ -487,8 +487,8 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		function over_text_place_change(elem_id, over_text_id, place)
 		{
 			$("#over_text_place_"+elem_id).val(place);
-			$("#over_text_pos_"+elem_id+" button").css("background","#ffffff");
-			$("#over_text_pos_"+elem_id+" button[data-place='"+place+"']").css("background","#d9d9d9");
+			$("#over_text_pos_"+elem_id+" button").css("background","transparent");
+			$("#over_text_pos_"+elem_id+" button[data-place='"+place+"']").css("background","#8a8a8a");
 			if(over_text_id){update_setup(over_text_id, place);}
 		}
 		
@@ -696,12 +696,27 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 						<option value="over-text" title="Text liegt auf dem Bild" <?php if ($teaser_over_text){echo "selected";}?>>over text</option>
 					</select>
 					<input type="hidden" id="over_text_place_<?php echo $elem_id;?>" value="<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8');?>">
-					<div id="over_text_pos_<?php echo $elem_id;?>" style="margin-top:6px;width:78px;<?php if(!$teaser_over_text){echo "display:none;";}?>">
-						<?php foreach($teaser_over_positions as $teaser_over_option){?>
-							<button type="button" data-place="<?php echo $teaser_over_option;?>" title="<?php echo $teaser_over_option;?>" onclick="over_text_place_change('<?php echo $elem_id;?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>','<?php echo $teaser_over_option;?>')" style="position:relative;width:24px;height:24px;margin:1px;padding:0;border:1px solid #666;background:<?php echo ($teaser_over_option==$teaser_over_place) ? '#d9d9d9' : '#ffffff';?>;cursor:pointer;"><span style="position:absolute;width:6px;height:6px;background:#333;<?php
-								if(strpos($teaser_over_option, 'top')===0){echo 'top:3px;';}elseif(strpos($teaser_over_option, 'bottom')===0){echo 'bottom:3px;';}else{echo 'top:8px;';}
-								if(strpos($teaser_over_option, 'left')!==false){echo 'left:3px;';}elseif(strpos($teaser_over_option, 'right')!==false){echo 'right:3px;';}else{echo 'left:8px;';}
-							?>"></span></button>
+					<div id="over_text_pos_<?php echo $elem_id;?>" style="margin-top:6px;width:78px;padding:5px 4px;border-radius:12px;background:#6e6e6e;box-sizing:border-box;display:<?php echo $teaser_over_text ? 'grid' : 'none';?>;grid-template-columns:repeat(3, 22px);justify-content:center;gap:2px;">
+						<?php
+						$teaser_over_arrows=array(
+							"top-left"=>"M16 6 L6 6 L6 16 M6 6 L16 16",
+							"top"=>"M11 17 L11 5 M6 10 L11 5 L16 10",
+							"top-right"=>"M6 6 L16 6 L16 16 M16 6 L6 16",
+							"left"=>"M17 11 L5 11 M10 6 L5 11 L10 16",
+							"center"=>"",
+							"right"=>"M5 11 L17 11 M12 6 L17 11 L12 16",
+							"bottom-left"=>"M16 16 L6 16 L6 6 M6 16 L16 6",
+							"bottom"=>"M11 5 L11 17 M6 12 L11 17 L16 12",
+							"bottom-right"=>"M6 16 L16 16 L16 6 M16 16 L6 6"
+						);
+						foreach($teaser_over_positions as $teaser_over_option){?>
+							<button type="button" data-place="<?php echo $teaser_over_option;?>" title="<?php echo $teaser_over_option;?>" onclick="over_text_place_change('<?php echo $elem_id;?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>','<?php echo $teaser_over_option;?>')" style="width:22px;height:22px;margin:0;padding:0;border:0;border-radius:4px;background:<?php echo ($teaser_over_option==$teaser_over_place) ? '#8a8a8a' : 'transparent';?>;cursor:pointer;">
+								<?php if($teaser_over_option=="center"){?>
+									<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffffff;"></span>
+								<?php }else{?>
+									<svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="<?php echo $teaser_over_arrows[$teaser_over_option];?>" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+								<?php }?>
+							</button>
 						<?php }?>
 					</div>
 				</div>
