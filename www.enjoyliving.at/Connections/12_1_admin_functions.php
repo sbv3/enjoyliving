@@ -1,7 +1,25 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
 if (!function_exists('get_magic_quotes_gpc')) { function get_magic_quotes_gpc() { return false; } }
 
+
+if (!function_exists('enjoyliving_request_global_value')) {
+  function enjoyliving_request_global_value($val) {
+    if (is_array($val)) {
+      $normalized = array();
+      foreach ($val as $k => $v) {
+        $normalized[$k] = enjoyliving_request_global_value($v);
+      }
+      return $normalized;
+    }
+    if (!is_string($val)) {
+      return $val;
+    }
+    return get_magic_quotes_gpc() ? $val : addslashes($val);
+  }
+}
 
 if (! isset($PXM_REG_GLOB)) {
 
@@ -10,7 +28,7 @@ if (! isset($PXM_REG_GLOB)) {
   if (! ini_get('register_globals')) {
     foreach (array_merge($_GET, $_POST) as $key => $val) {
       global $$key;
-      $$key = (get_magic_quotes_gpc()) ? $val : addslashes($val);
+      $$key = enjoyliving_request_global_value($val);
     }
   }
 /*  if (! get_magic_quotes_gpc()) {
