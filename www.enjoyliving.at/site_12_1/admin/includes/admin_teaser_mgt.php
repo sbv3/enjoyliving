@@ -153,7 +153,6 @@ $menu_teaser_layout_is_slider=$menu_teaser_layout_r['slider_mode'];
 
 
 list($teaser_menu_ids[$elem_id],$teaser_skipped[$elem_id],$teaser_menu_duplicate[$elem_id],$teaser_menu_ids_global,$teaser_select_auto_manual,$mru_new) = select_teaser_ids($texts[7],$auto_menu_id,$menus,$teaser_siblings_depth,$teaser_count_entries,$teaser_menu_ids_global,$img_needed,$einleitung_needed,$mru,0);
-echo "5";
 if(is_array($mru_new) and count($mru_new)>0 and $texts[7]=="6" and $scope=="seitencontent")
 {
 	if(is_array($mru)){$mru_len=count($mru);}
