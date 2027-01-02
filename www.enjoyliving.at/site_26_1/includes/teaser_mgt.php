@@ -42,13 +42,23 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 .teaser-carousel-prev .teaser-carousel-arrow { transform: rotate(-135deg); margin-left:14px; }
 .teaser-carousel-next .teaser-carousel-arrow { transform: rotate(45deg); margin-right:14px; }
 .teaser-unter-text .grey { display: none; }
+.teaser-unter-text [name="grey"] {
+  left: 0;
+  right: 0;
+  width: auto !important;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
 .teaser-unter-text a.teaser_einleitung_grey {
+  display: block;
+  max-width: 100%;
   color: #ffffff !important;
   font-family: "Roboto Serif", "Times New Roman", serif !important;
   font-stretch: condensed;
   font-weight: 600;
-  font-size: calc(var(--teaser-overlay-size, 22px) * var(--teaser-height-scale, 1)) !important;
+  font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1)), 10cqi) !important;
   line-height: 1 !important;
+  overflow-wrap: break-word;
   text-decoration: none;
 }
 </style>
@@ -338,7 +348,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			background-position:0 -12px;
 		}
 	</style>
-<?php $teaser_overlay_size=max(18, round($teaser_clipping_height*0.16)); ?>
+<?php $teaser_overlay_size=max(22, round($teaser_clipping_height*0.18)); ?>
 <div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($teaser_img_pos_r['text_overlaps']==1) ? 'teaser-unter-text ' : '';?><?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;--teaser-overlay-size:<?php echo intval($teaser_overlay_size);?>px;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
