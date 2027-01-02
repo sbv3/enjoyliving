@@ -312,6 +312,9 @@ body.el-menu-open .el-header {
 	body.el-menu-open .el-menu-clip {
 		z-index: 70;
 	}
+	body.el-menu-open .el-channel-list > .el-header-actions {
+		display: none;
+	}
 }
 
 .el-channel a {
