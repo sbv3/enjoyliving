@@ -70,6 +70,7 @@ def parse_feed(xml_text: str, source: dict) -> list[dict]:
                 "source_name": source["name"],
                 "kind": source["kind"],
                 "beat": source.get("beat", "aktuell"),
+                "role": source.get("role", "theme"),
                 "authority": float(source.get("authority", 0.5)),
                 "paywall": source.get("paywall", "open"),
                 "language": source.get("language", "de"),
@@ -101,6 +102,7 @@ def parse_sitemap(xml_text: str, source: dict, base_url: str) -> list[dict]:
                 "source_name": source["name"],
                 "kind": "sitemap",
                 "beat": source.get("beat", "aktuell"),
+                "role": source.get("role", "theme"),
                 "authority": float(source.get("authority", 0.5)),
                 "paywall": source.get("paywall", "open"),
                 "language": source.get("language", "de"),
@@ -139,6 +141,7 @@ def parse_api_payload(payload: str, source: dict) -> list[dict]:
                 "source_name": source["name"],
                 "kind": "api",
                 "beat": source.get("beat", "aktuell"),
+                "role": source.get("role", "theme"),
                 "authority": float(source.get("authority", 0.5)),
                 "paywall": source.get("paywall", "open"),
                 "language": source.get("language", "de"),
@@ -193,10 +196,12 @@ def enrich_item(fetcher, item: dict) -> dict:
         item["url"] = canonicalize(extracted["canonical"])
     item["title"] = item.get("title") or extracted["title"]
     item["text"] = extracted["text"] or item.get("summary") or item.get("title") or ""
+    # Keep discovered image URLs as metadata only. Do not download them unless
+    # a later rights check records an explicit reuse license.
     item["images"] = [urljoin(item["url"], src) for src in extracted["images"] if src]
     item["media_kind"] = "html"
-    if item["images"]:
-        item["needs_vision"] = True
+    item["needs_vision"] = False
+    item["image_reuse_allowed"] = False
     if item.get("paywall") != "open" and len(item["text"]) < 280:
         item["paywalled_only"] = True
     return item

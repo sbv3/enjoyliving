@@ -21,21 +21,13 @@ def _hosts(spans: list[dict]) -> str:
 def fallback_draft(cluster: dict, house_rules: dict) -> dict:
     spans = cluster.get("gate", {}).get("source_spans") or []
     title = cluster.get("title") or "Aktuelles Thema"
-    facts = []
-    for span in spans[:4]:
-        snippet = (span.get("span") or span.get("title") or "").strip()
-        if snippet:
-            facts.append(snippet[:280])
     publisher = spans[0].get("publisher") if spans else "Quelle"
     body_bits = [
-        f"<p>Für Leserinnen und Leser von enjoyliving ist dieses Thema aus dem Bereich Alltag und Gesundheit gerade relevant: {title}.</p>",
-        "<p>Die folgenden Punkte stützen sich auf die genannten Quellen und sind als Überblick gedacht, nicht als persönlicher Rat.</p>",
+        f"<p>In Gesundheits- und Lifestyle-Magazinen taucht gerade ein Alltagsthema auf, das für Leserinnen und Leser in Österreich greifbar ist.</p>",
+        "<p>Dieser Entwurf ist nur ein Platzhalter. Die Redaktion schreibt den Magazintext neu und nutzt die Quellen ausschließlich für Thema und Fakten.</p>",
+        "<p>Wer Beschwerden hat oder eine Behandlung plant, sollte das mit einer Ärztin oder einem Arzt besprechen.</p>",
+        "<p>Bis zur menschlichen Prüfung bleibt der Beitrag unveröffentlicht und ohne übernommene Formulierungen aus den Quelltexten.</p>",
     ]
-    for fact in facts:
-        body_bits.append(f"<p>{fact}</p>")
-    body_bits.append(
-        "<p>Wer Beschwerden hat oder eine Behandlung plant, sollte das mit einer Ärztin oder einem Arzt besprechen.</p>"
-    )
     attribution = [
         {
             "title": span.get("title") or title,
@@ -48,7 +40,7 @@ def fallback_draft(cluster: dict, house_rules: dict) -> dict:
         "headline": title[:110],
         "deck": f"Was die aktuellen Berichte zu „{title}“ für den Alltag bedeuten.",
         "body": "\n".join(body_bits),
-        "pull_quotes": [facts[0][:160]] if facts else [title],
+        "pull_quotes": ["Quellen liefern Thema und Fakten. Der Magazintext wird neu geschrieben."],
         "attribution": attribution,
         "seo": {
             "metatag_title": title[:70],
@@ -65,7 +57,7 @@ def fallback_draft(cluster: dict, house_rules: dict) -> dict:
         "unverified_statements": [
             "Fallback-Text ohne Modellaufruf: Aussagen vor Veröffentlichung gegen die Quellen prüfen."
         ],
-        "review_flags": ["fallback_writer", "needs_human_review"],
+        "review_flags": ["fallback_writer", "needs_human_review", "rewrite_before_publish"],
         "writer": "fallback",
     }
     return draft
@@ -103,7 +95,7 @@ def llm_rank(router: DeepSeekRouter, prefix: str, clusters: list[dict]) -> list[
             {"role": "system", "content": prefix},
             {
                 "role": "user",
-                "content": "Wähle 2 bis 5 Themen für das Magazin. Antworte nur mit JSON {\"ids\": [..]} in gewünschter Reihenfolge.\n"
+                "content": "Wähle 3 Themen für das Magazin aus Gesundheit, Beauty, Wellness, Fitness und ähnlichen Lifestyle-Beiträgen. Keine Wissenschafts- oder Allgemeinnachrichten. Antworte nur mit JSON {\"ids\": [..]} in gewünschter Reihenfolge.\n"
                 + json.dumps(brief, ensure_ascii=False),
             },
         ],
@@ -131,7 +123,7 @@ def llm_draft(router: DeepSeekRouter, prefix: str, cluster: dict, retrieved: lis
             {"role": "system", "content": prefix},
             {
                 "role": "user",
-                "content": "Schreibe einen Originalartikel auf Deutsch. Kein wörtlicher Rewrite. Nur JSON im Pflichtschema.\n"
+                "content": "Schreibe einen Originalartikel auf Deutsch. Quellen nur für Thema und Fakten nutzen, nicht umschreiben. Eigene Überschrift, eigener Einstieg, eigene Absatzfolge. Nur JSON im Pflichtschema.\n"
                 + json.dumps(payload, ensure_ascii=False),
             },
         ],
@@ -157,7 +149,7 @@ def llm_draft_flash(router: DeepSeekRouter, prefix: str, cluster: dict, retrieve
             {"role": "system", "content": prefix},
             {
                 "role": "user",
-                "content": "Schreibe einen Originalartikel auf Deutsch. Kein wörtlicher Rewrite. Nur JSON im Pflichtschema.\n"
+                "content": "Schreibe einen Originalartikel auf Deutsch. Quellen nur für Thema und Fakten nutzen, nicht umschreiben. Eigene Überschrift, eigener Einstieg, eigene Absatzfolge. Nur JSON im Pflichtschema.\n"
                 + json.dumps(payload, ensure_ascii=False),
             },
         ],
@@ -170,41 +162,11 @@ def llm_draft_flash(router: DeepSeekRouter, prefix: str, cluster: dict, retrieve
 
 
 def maybe_vision_notes(router: DeepSeekRouter, prefix: str, cluster: dict) -> str:
-    images = []
-    needs_vision = False
-    for item in cluster.get("items", []):
-        if item.get("needs_vision") or item.get("media_kind") in {"pdf", "image"}:
-            needs_vision = True
-        for src in item.get("images") or []:
-            if src.startswith("http"):
-                images.append(src)
-    if not router.available:
-        return ""
-    if not images and not needs_vision:
-        return ""
-    if not images:
-        return ""
-    parts: list[dict] = [
-        {
-            "type": "text",
-            "text": "Beschreibe sachlich, was auf diesen Bildern, Charts oder Screenshots zu sehen ist. Nur belegte Beobachtungen.",
-        }
-    ]
-    for src in images[:2]:
-        parts.append({"type": "image_url", "image_url": {"url": src, "detail": "low"}})
-    try:
-        return router.complete(
-            "vision",
-            [
-                {"role": "system", "content": prefix},
-                {"role": "user", "content": parts},
-            ],
-            max_tokens=500,
-        )
-    except LLMError as exc:
-        cluster.setdefault("gate", {}).setdefault("flags", []).append("vision_failed")
-        cluster["vision_error"] = str(exc)
-        return ""
+    """Do not fetch or describe news and magazine photos.
+
+    Page images are not reused, so vision over those URLs is skipped.
+    """
+    return ""
 
 
 def write_cluster(

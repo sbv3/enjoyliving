@@ -25,6 +25,8 @@ def slug_hint(headline: str) -> str:
 
 def cms_payload(draft: dict, settings: dict, parent_id: int | None = None) -> dict:
     """Shape a draft like a CMS page. IDs stay empty until a later unpublished slot-in."""
+    if parent_id is None:
+        parent_id = settings.get("intern_parent_id")
     headline = draft["headline"]
     deck = draft["deck"]
     body = draft["body"]
@@ -102,6 +104,7 @@ def cms_payload(draft: dict, settings: dict, parent_id: int | None = None) -> di
         "notes": [
             "Do not insert this payload into production from this dry run.",
             "Local slot-in creates the article with active=D and display=0, attaches an artikelbild asset, then starts workflow template 1.",
-            "parent_id must be chosen by an editor before a live unpublished slot-in.",
+            "Unpublished INTERN parent is menu 8029. Keep active D, display 0, page_finished 0.",
+            "Do not download news or magazine photos. Attach a generated image or an explicitly licensed reuse, with a rights note.",
         ],
     }

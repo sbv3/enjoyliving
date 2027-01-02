@@ -42,7 +42,13 @@ def score_cluster(cluster: dict, house_rules: dict, corpus_hits: int, weights: d
     audience = min(1.0, 0.4 * beat_score + 0.25 * authority + 0.35 * keyword_score)
     if off_hits and keyword_hits == 0:
         audience *= 0.35
+    theme_roles = [item.get("role") or item.get("source_role") for item in cluster["items"]]
+    if any(role == "theme" for role in theme_roles):
+        audience = min(1.0, audience + 0.12)
+    if cluster.get("beats") and set(cluster.get("beats") or []) <= {"aktuell"}:
+        audience *= 0.4
     cluster["audience_keyword_hits"] = keyword_hits
+    cluster["off_audience_hits"] = off_hits
 
     newest = min((_age_hours(item.get("published")) for item in cluster["items"]), default=72.0)
     if newest <= 24:

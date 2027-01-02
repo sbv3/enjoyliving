@@ -77,6 +77,20 @@ def draft_is_verbatim(draft_text: str, source_text: str, settings: dict) -> bool
     overlap = ngram_overlap(
         draft_text,
         source_text,
-        int(settings.get("verbatim_ngram", 12)),
+        int(settings.get("verbatim_ngram", 8)),
     )
-    return overlap >= float(settings.get("verbatim_overlap", 0.18))
+    return overlap >= float(settings.get("verbatim_overlap", 0.12))
+
+
+def draft_rewrites_source(draft_text: str, source_text: str) -> bool:
+    """Flag close rewrites even when long n-grams do not match."""
+    from daily_author.simhash import tokenize
+
+    draft_tokens = set(tokenize(draft_text))
+    source_tokens = set(tokenize(source_text))
+    if len(draft_tokens) < 12 or len(source_tokens) < 12:
+        return False
+    shared = len(draft_tokens & source_tokens)
+    jaccard = shared / len(draft_tokens | source_tokens)
+    coverage = shared / len(draft_tokens)
+    return jaccard >= 0.42 or coverage >= 0.72

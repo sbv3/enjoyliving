@@ -2,6 +2,10 @@
 
 Dry-run pipeline that drafts German enjoyliving articles, creates each one as an unpublished CMS article with imagery, and starts the existing review workflow.
 
+Themes come from health, beauty, wellness, and fitness magazines, blogs, and posts. Sources supply topics and facts. Article text must be original.
+
+Images must not violate copyright. The job generates an original illustration, or copies an image only when the source terms explicitly allow that reuse. It does not download a news or magazine photo just because it appears on the page. Each image keeps a rights note with source, license or generation method, and why reuse is allowed.
+
 It does not publish to the live magazine, does not write the production database, does not start live workflow instances, and does not change production pages, `/vorschau/`, `/vorschau3/`, or liabgmocht.at.
 
 ## How articles sit in the CMS
@@ -39,7 +43,9 @@ If no key is present, routing still runs and the fallback writer stages review d
 
 ## Sources
 
-Edit `daily_author/config/sources.json`. The starter list is public RSS/press-wire feeds and still needs Bela's confirmation, including paywall rules and any paid wires.
+Edit `daily_author/config/sources.json`. The starter list is public health, beauty, wellness, and fitness magazine and blog feeds. It still needs Bela's confirmation, including paywall rules and any paid wires. Science and general news feeds are not theme sources.
+
+Do not copy magazine photos into `artikelbild`. Generated images are the default. Licensed reuse needs an explicit license on the source item and `allow_licensed_image_reuse`.
 
 ## Tests
 

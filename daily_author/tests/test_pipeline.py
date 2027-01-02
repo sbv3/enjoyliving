@@ -17,6 +17,8 @@ from daily_author.schema import validate_draft
 from daily_author.simhash import simhash64
 from daily_author.store import StagingStore
 from daily_author.urls import canonicalize
+from daily_author.config_loader import load_sources
+from daily_author.imagery import choose_image, licensed_reuse_allowed
 from daily_author.slot_in import slot_draft_locally
 from daily_author.writer import fallback_draft
 
@@ -85,6 +87,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(payload["menu"]["active"], "D")
         self.assertEqual(payload["menu"]["display"], "0")
         self.assertEqual(payload["menu"]["page_finished"], "0")
+        self.assertEqual(payload["menu"]["parent_id"], 8029)
+        self.assertNotIn("Eine Auswertung beschreibt niedrige Vitamin-D-Werte im Winter.", draft["body"])
         self.assertEqual(payload["elements"][0]["element_layout_id"], 1)
         self.assertEqual(payload["elements"][2]["element_layout_id"], 11)
         self.assertEqual(payload["elements"][2]["imgs"][0]["type"], "artikelbild")
@@ -136,6 +140,40 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result["open_task"], "Akzeptanzentscheidung")
         self.assertEqual(result["open_task_group"], 8)
         self.assertEqual(result["workflow_status"], "offen")
+        self.assertTrue(result["image_generated"])
+        self.assertFalse(result["image_rights"]["downloaded_from_news_or_magazine_page"])
+        self.assertEqual(result["image_rights"]["method"], "generated")
+
+    def test_theme_sources_are_magazines_not_science_news(self) -> None:
+        sources = load_sources()["sources"]
+        ids = {row["id"] for row in sources}
+        self.assertNotIn("orf-science-rss", ids)
+        self.assertNotIn("orf-help-rss", ids)
+        self.assertNotIn("who-news", ids)
+        self.assertTrue(any(row.get("beat") == "schoenheit" for row in sources))
+        self.assertTrue(any(row.get("beat") == "fitness" for row in sources))
+        self.assertTrue(all(row.get("role") in {"theme", "facts"} for row in sources))
+
+    def test_page_images_are_not_reused_without_license(self) -> None:
+        cluster = {
+            "id": "c001",
+            "title": "Winterhaut pflegen",
+            "beats": ["schoenheit"],
+            "items": [
+                {
+                    "title": "Winterhaut pflegen",
+                    "url": "https://example.org/winterhaut",
+                    "images": ["https://example.org/photo.jpg"],
+                    "image_reuse_allowed": False,
+                }
+            ],
+        }
+        self.assertFalse(licensed_reuse_allowed(cluster["items"][0]))
+        image = choose_image(cluster, {"headline": "Winterhaut pflegen", "seo": {}}, load_settings())
+        self.assertTrue(image["generated"])
+        self.assertEqual(image["source_url"], "")
+        self.assertFalse(image["rights"]["downloaded_from_news_or_magazine_page"])
+        self.assertIn("generated", image["rights"]["license_or_generation"])
 
     def test_simhash_near_duplicates(self) -> None:
         long_a = (

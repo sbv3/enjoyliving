@@ -42,5 +42,6 @@ def cluster_items(items: list[dict], max_distance: int = 6) -> list[dict]:
         titles = [row.get("title") or "" for row in cluster["items"] if row.get("title")]
         cluster["title"] = max(titles, key=len) if titles else (cluster["items"][0].get("url") or cluster["id"])
         cluster["beats"] = sorted({row.get("beat") or "aktuell" for row in cluster["items"]})
+        cluster["roles"] = sorted({row.get("role") or "theme" for row in cluster["items"]})
         cluster["urls"] = [row.get("url") for row in cluster["items"] if row.get("url")]
     return clusters

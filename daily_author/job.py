@@ -9,7 +9,7 @@ from daily_author.cms import cms_payload
 from daily_author.config_loader import load_house_rules, load_settings, load_sources, load_stable_prefix
 from daily_author.connectors import discover_source, enrich_item
 from daily_author.fetch import FetchError, PoliteFetcher
-from daily_author.gate import draft_is_verbatim, evaluate_cluster
+from daily_author.gate import draft_is_verbatim, draft_rewrites_source, evaluate_cluster
 from daily_author.llm import DeepSeekRouter, key_status
 from daily_author.paths import VAR_DIR
 from daily_author.retrieve import HybridIndex, build_corpus, coverage_hits
@@ -160,7 +160,12 @@ def run_daily(
     magazine_fit = [
         cluster
         for cluster in scored
-        if cluster.get("scores", {}).get("audience", 0) >= 0.5 or cluster.get("audience_keyword_hits", 0) > 0
+        if (
+            cluster.get("scores", {}).get("audience", 0) >= 0.5
+            or cluster.get("audience_keyword_hits", 0) > 0
+        )
+        and cluster.get("off_audience_hits", 0) == 0
+        and "aktuell" not in (cluster.get("beats") or [])
     ]
     if len(magazine_fit) >= int(settings["topics_min"]):
         scored = magazine_fit
@@ -185,7 +190,9 @@ def run_daily(
             searches += 1
         draft = write_cluster(cluster, house_rules, retrieved, router, prefix)
         source_blob = "\n".join(span.get("span") or "" for span in cluster.get("gate", {}).get("source_spans", []))
-        if draft_is_verbatim(draft.get("body") or "", source_blob, settings):
+        if draft_is_verbatim(draft.get("body") or "", source_blob, settings) or draft_rewrites_source(
+            draft.get("body") or "", source_blob
+        ):
             draft.setdefault("review_flags", []).append("verbatim_blocked")
             store.add_provenance(run_date, "verbatim_blocked", {"cluster": cluster["id"]})
             # Keep the draft in staging, but mark it blocked for rewrite.
@@ -207,7 +214,7 @@ def run_daily(
             "retrieved": retrieved,
             "draft": draft,
             "schema_errors": errors,
-            "cms_payload": cms_payload(draft, settings),
+            "cms_payload": cms_payload(draft, settings, settings.get("intern_parent_id")),
             "needs_human_review": True,
         }
         if settings.get("local_slot_in", True):

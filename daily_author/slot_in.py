@@ -67,6 +67,8 @@ def slot_draft_locally(draft_row: dict, cluster: dict, settings: dict) -> dict:
         "image": attached,
         "image_placeholder": image["placeholder"],
         "image_source_url": image["source_url"],
+        "image_generated": image.get("generated"),
+        "image_rights": image.get("rights"),
         "workflow_id": started["workflow_id"],
         "workflow_status": workflow["workflow"]["status"],
         "subject_type": workflow["workflow"]["subject_type"],
