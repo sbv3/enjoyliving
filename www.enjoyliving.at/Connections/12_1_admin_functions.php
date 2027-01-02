@@ -451,16 +451,19 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			if(picked=="over-text")
 			{
 				update_setup(element_text_id, 3);
-				var place=$("#over_text_place_"+elem_id).val() || "bottom-left";
-				if(over_text_id){update_setup(over_text_id, place);}
-				$("#over_text_place_"+elem_id).val(place);
-				$("#over_text_pos_"+elem_id).css("display","grid");
+				var place=$("#over_text_place_"+elem_id).val();
+				if(!place || place=="false" || place=="0")
+				{
+					place="on";
+					$("#over_text_place_"+elem_id).val(place);
+					if(over_text_id){update_setup(over_text_id, place);}
+				}
 			}
 			else
 			{
 				update_setup(element_text_id, picked);
 				if(over_text_id){update_setup(over_text_id, "false");}
-				$("#over_text_pos_"+elem_id).hide();
+				$("#over_text_place_"+elem_id).val("false");
 			}
 			if(typeof option_selected=="undefined"){option_selected=new Array();}
 			option_selected[elem_id]=picked;
@@ -482,14 +485,35 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 				$('#elementsetup_'+elem_id+"_4").attr('checked',1==kurztext_setting).attr("disabled", false).next().css("color","#000000");//Kurztext auch nicht
 				$('#elementsetup_'+elem_id+"_5").attr('checked',1==parent_setting).attr("disabled", false).next().css("color","#000000");//Parent auch nicht
 			}
+			if(picked=="over-text" || $("#img_pos_sel_"+elem_id).attr("data-was-over")=="1"){location.reload();}
 		}
 
-		function over_text_place_change(elem_id, over_text_id, place)
+		function over_text_image_place(elem_id, menu_id, over_text_id, place)
 		{
-			$("#over_text_place_"+elem_id).val(place);
-			$("#over_text_pos_"+elem_id+" button").css("background","transparent");
-			$("#over_text_pos_"+elem_id+" button[data-place='"+place+"']").css("background","#8a8a8a");
-			if(over_text_id){update_setup(over_text_id, place);}
+			var raw=$("#over_text_place_"+elem_id).val() || "on";
+			var fallback="bottom-left";
+			var map={};
+			var positions=["top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right"];
+			if(positions.indexOf(raw)>=0){fallback=raw;}
+			var parts=raw.split(",");
+			for(var i=0;i<parts.length;i++)
+			{
+				var bits=parts[i].split(":");
+				if(bits.length==2 && positions.indexOf(bits[1])>=0){map[bits[0]]=bits[1];}
+			}
+			map[menu_id]=place;
+			var encoded=fallback;
+			for(var id in map)
+			{
+				if(map.hasOwnProperty(id)){encoded+=","+id+":"+map[id];}
+			}
+			$("#over_text_place_"+elem_id).val(encoded);
+			var box=$("#teaser_content_"+elem_id+" .teaser-over-image-pos[data-menu='"+menu_id+"']");
+			box.find("button").css("background","transparent");
+			box.find("button[data-place='"+place+"']").css("background","#8a8a8a");
+			var layer=box.closest("[name='teaser_box']").find(".teaser-over-text-layer");
+			layer.removeClass("teaser-over-top-left teaser-over-top teaser-over-top-right teaser-over-left teaser-over-center teaser-over-right teaser-over-bottom-left teaser-over-bottom teaser-over-bottom-right").addClass("teaser-over-"+place);
+			if(over_text_id){update_setup(over_text_id, encoded);}
 		}
 		
 		</script>
@@ -684,10 +708,10 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					<?php
 					$teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
 					$teaser_over_place=isset($teaser_setup[26]) ? strtolower(trim((string)$teaser_setup[26])) : "false";
-					$teaser_over_text=in_array($teaser_over_place, $teaser_over_positions, true);
-					if(!$teaser_over_text){$teaser_over_place="bottom-left";}
+					$teaser_over_text=($teaser_over_place!="" && $teaser_over_place!="false" && $teaser_over_place!="0");
+					if(!$teaser_over_text){$teaser_over_place="false";}
 					?>
-					<select id="img_pos_sel_<?php echo $elem_id?>" onchange="img_pos_change('<?php echo $teaser_setup_id[6]?>','<?php echo $elem_id;?>','<?php echo $teaser_setup[2];?>','<?php echo $teaser_setup[3];?>','<?php echo $teaser_setup[4];?>','<?php echo $teaser_setup[5];?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>');">
+					<select id="img_pos_sel_<?php echo $elem_id?>" data-was-over="<?php echo $teaser_over_text ? '1' : '0';?>" onchange="img_pos_change('<?php echo $teaser_setup_id[6]?>','<?php echo $elem_id;?>','<?php echo $teaser_setup[2];?>','<?php echo $teaser_setup[3];?>','<?php echo $teaser_setup[4];?>','<?php echo $teaser_setup[5];?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>');">
 						<?php $img_pos_counter=0;
 						do 
 						{?> 
@@ -696,29 +720,6 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 						<option value="over-text" title="Text liegt auf dem Bild" <?php if ($teaser_over_text){echo "selected";}?>>over text</option>
 					</select>
 					<input type="hidden" id="over_text_place_<?php echo $elem_id;?>" value="<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8');?>">
-					<div id="over_text_pos_<?php echo $elem_id;?>" style="margin-top:6px;width:78px;padding:5px 4px;border-radius:12px;background:#6e6e6e;box-sizing:border-box;display:<?php echo $teaser_over_text ? 'grid' : 'none';?>;grid-template-columns:repeat(3, 22px);justify-content:center;gap:2px;">
-						<?php
-						$teaser_over_arrows=array(
-							"top-left"=>"M16 6 L6 6 L6 16 M6 6 L16 16",
-							"top"=>"M11 17 L11 5 M6 10 L11 5 L16 10",
-							"top-right"=>"M6 6 L16 6 L16 16 M16 6 L6 16",
-							"left"=>"M17 11 L5 11 M10 6 L5 11 L10 16",
-							"center"=>"",
-							"right"=>"M5 11 L17 11 M12 6 L17 11 L12 16",
-							"bottom-left"=>"M16 16 L6 16 L6 6 M6 16 L16 6",
-							"bottom"=>"M11 5 L11 17 M6 12 L11 17 L16 12",
-							"bottom-right"=>"M6 16 L16 16 L16 6 M16 16 L6 6"
-						);
-						foreach($teaser_over_positions as $teaser_over_option){?>
-							<button type="button" data-place="<?php echo $teaser_over_option;?>" title="<?php echo $teaser_over_option;?>" onclick="over_text_place_change('<?php echo $elem_id;?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>','<?php echo $teaser_over_option;?>')" style="width:22px;height:22px;margin:0;padding:0;border:0;border-radius:4px;background:<?php echo ($teaser_over_option==$teaser_over_place) ? '#8a8a8a' : 'transparent';?>;cursor:pointer;">
-								<?php if($teaser_over_option=="center"){?>
-									<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffffff;"></span>
-								<?php }else{?>
-									<svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="<?php echo $teaser_over_arrows[$teaser_over_option];?>" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-								<?php }?>
-							</button>
-						<?php }?>
-					</div>
 				</div>
 				<script>
 					if(document.getElementById("elementsetup_<?php echo $elem_id."_2";?>").checked==false){$("#img_pos_"+<?php echo $elem_id;?>).hide();}

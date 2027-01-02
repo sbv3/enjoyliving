@@ -58,7 +58,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
   font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif !important;
   font-style: italic;
   font-weight: 600;
-  font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1)), 10cqi) !important;
+  font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1) * 2), 20cqi) !important;
   line-height: 1 !important;
   overflow-wrap: break-word;
   text-decoration: none;
@@ -188,8 +188,23 @@ $teaser_padding_bottom=intval($texts[25]);
 if($teaser_padding_bottom<0){$teaser_padding_bottom=0;}
 if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
 $teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
-$teaser_over_place=strtolower(trim((string)$texts[26]));
-$teaser_over_text=in_array($teaser_over_place, $teaser_over_positions, true);
+$teaser_over_raw=strtolower(trim((string)$texts[26]));
+$teaser_over_text=false;
+$teaser_over_default="bottom-left";
+$teaser_over_map=array();
+if($teaser_over_raw!="" && $teaser_over_raw!="false" && $teaser_over_raw!="0")
+{
+	$teaser_over_text=true;
+	if(in_array($teaser_over_raw, $teaser_over_positions, true)){$teaser_over_default=$teaser_over_raw;}
+	foreach(explode(",", $teaser_over_raw) as $teaser_over_part)
+	{
+		$teaser_over_bits=explode(":", $teaser_over_part, 2);
+		if(count($teaser_over_bits)==2 && ctype_digit($teaser_over_bits[0]) && in_array($teaser_over_bits[1], $teaser_over_positions, true))
+		{
+			$teaser_over_map[$teaser_over_bits[0]]=$teaser_over_bits[1];
+		}
+	}
+}
 
 ?>
 <?php
@@ -394,6 +409,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 						$teaser_head_arr=teaser_text($teaser_menu_ids[$elem_id][$anz],"Titel",0,$elem_id);
 						$teaser_head=$teaser_head_arr['text'];
 						$teaser_menu_teaser_id=$teaser_head_arr['id'];
+						$teaser_over_place=isset($teaser_over_map[strval($teaser_menu_ids[$elem_id][$anz])]) ? $teaser_over_map[strval($teaser_menu_ids[$elem_id][$anz])] : $teaser_over_default;
 						$teaser_editor=$teaser_head_arr['editor'];
 						
 						if($einleitung_needed==1)

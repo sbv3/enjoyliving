@@ -46,7 +46,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
   font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif !important;
   font-style: italic;
   font-weight: 600;
-  font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1)), 10cqi) !important;
+  font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1) * 2), 20cqi) !important;
   line-height: 1 !important;
   overflow-wrap: break-word;
   text-decoration: none;
@@ -60,6 +60,32 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 .teaser-over-bottom-left { align-items: flex-end; justify-content: flex-start; padding: 0 0 0.55em 0.35em; text-align: left; }
 .teaser-over-bottom { align-items: flex-end; justify-content: center; padding: 0 0 0.55em 0; text-align: center; }
 .teaser-over-bottom-right { align-items: flex-end; justify-content: flex-end; padding: 0 0.35em 0.55em 0; text-align: right; }
+.teaser-over-image-pos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: 78px;
+  padding: 5px 4px;
+  border-radius: 12px;
+  background: #6e6e6e;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, 22px);
+  justify-content: center;
+  gap: 2px;
+  transform: translate(-50%, -50%);
+}
+.teaser-over-image-pos button {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" />
 
@@ -351,8 +377,35 @@ $teaser_padding_bottom=intval($texts[25]);
 if($teaser_padding_bottom<0){$teaser_padding_bottom=0;}
 if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
 $teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
-$teaser_over_place=strtolower(trim((string)$texts[26]));
-$teaser_over_text=in_array($teaser_over_place, $teaser_over_positions, true);
+$teaser_over_raw=strtolower(trim((string)$texts[26]));
+$teaser_over_text=false;
+$teaser_over_default="bottom-left";
+$teaser_over_map=array();
+if($teaser_over_raw!="" && $teaser_over_raw!="false" && $teaser_over_raw!="0")
+{
+	$teaser_over_text=true;
+	if(in_array($teaser_over_raw, $teaser_over_positions, true)){$teaser_over_default=$teaser_over_raw;}
+	foreach(explode(",", $teaser_over_raw) as $teaser_over_part)
+	{
+		$teaser_over_bits=explode(":", $teaser_over_part, 2);
+		if(count($teaser_over_bits)==2 && ctype_digit($teaser_over_bits[0]) && in_array($teaser_over_bits[1], $teaser_over_positions, true))
+		{
+			$teaser_over_map[$teaser_over_bits[0]]=$teaser_over_bits[1];
+		}
+	}
+}
+$teaser_over_text_id=isset($texts_id[26]) ? $texts_id[26] : "";
+$teaser_over_arrows=array(
+	"top-left"=>"M16 6 L6 6 L6 16 M6 6 L16 16",
+	"top"=>"M11 17 L11 5 M6 10 L11 5 L16 10",
+	"top-right"=>"M6 6 L16 6 L16 16 M16 6 L6 16",
+	"left"=>"M17 11 L5 11 M10 6 L5 11 L10 16",
+	"center"=>"",
+	"right"=>"M5 11 L17 11 M12 6 L17 11 L12 16",
+	"bottom-left"=>"M16 16 L6 16 L6 6 M6 16 L16 6",
+	"bottom"=>"M11 5 L11 17 M6 12 L11 17 L16 12",
+	"bottom-right"=>"M6 16 L16 16 L16 6 M16 16 L6 6"
+);
 $teaser_height_scale=intval($texts[24]);
 if($teaser_height_scale<50){$teaser_height_scale=50;}
 if($teaser_height_scale>200){$teaser_height_scale=200;}
@@ -399,6 +452,7 @@ $teaser_overlay_size=max(22, round($teaser_clipping_height*0.18));
 		
 						$teaser_menu_teaser_id=$teaser_head_arr['id'];
 						$teaser_editor=$teaser_head_arr['editor'];
+						$teaser_over_place=isset($teaser_over_map[strval($teaser_menu_ids[$elem_id][$anz])]) ? $teaser_over_map[strval($teaser_menu_ids[$elem_id][$anz])] : $teaser_over_default;
 						
 						if($einleitung_needed==1)
 						{
@@ -547,6 +601,19 @@ $teaser_overlay_size=max(22, round($teaser_clipping_height*0.18));
 								<div style="clear:both;"></div>
 							<?php }?>
 							<div name="teaser_box" style="width:<?php echo $teaser_containerwidth[$elem_id];?>px; position:relative; background-color:<?php echo $teaser_backgroundcolor;?>; <?php if($teaser_img_pos_r['text_overlaps']==1){echo "height:".$teaser_clipping_height."px;";} ?>">
+								<?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){?>
+									<div class="teaser-over-image-pos" data-menu="<?php echo intval($teaser_menu_ids[$elem_id][$anz]); ?>">
+										<?php foreach($teaser_over_positions as $teaser_over_option){?>
+											<button type="button" data-place="<?php echo $teaser_over_option;?>" title="<?php echo $teaser_over_option;?>" onclick="over_text_image_place('<?php echo $elem_id;?>','<?php echo intval($teaser_menu_ids[$elem_id][$anz]);?>','<?php echo htmlspecialchars($teaser_over_text_id, ENT_QUOTES, 'UTF-8');?>','<?php echo $teaser_over_option;?>')" style="background:<?php echo ($teaser_over_option==$teaser_over_place) ? '#8a8a8a' : 'transparent';?>;">
+												<?php if($teaser_over_option=="center"){?>
+													<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffffff;"></span>
+												<?php }else{?>
+													<svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="<?php echo $teaser_over_arrows[$teaser_over_option];?>" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+												<?php }?>
+											</button>
+										<?php }?>
+									</div>
+								<?php }?>
 								<?php
 								if($content_editing_mode=="edit_entry")// es handelt sich um einen editierbaren Eintrag
 								{
