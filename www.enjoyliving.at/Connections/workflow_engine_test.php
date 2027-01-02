@@ -25,6 +25,10 @@ assert_true($task && $task['title'] === 'Frage beantworten', 'editorial task is 
 
 $admin_q = mysql_query("select ID from user_users where username='bela' limit 1");
 $admin = mysql_fetch_assoc($admin_q);
+$unclaimed = wfl_complete_task((int) $task['id'], (int) $admin['ID'], 'weiter', 'intern', 'Das geht so.', true);
+assert_true(empty($unclaimed['ok']), 'unclaimed task cannot be completed');
+$claimed = wfl_claim_task((int) $task['id'], (int) $admin['ID'], true);
+assert_true(!empty($claimed['ok']), 'staff claims the answer task');
 $done = wfl_complete_task((int) $task['id'], (int) $admin['ID'], 'weiter', 'intern', 'Das geht so.', true);
 assert_true(!empty($done['ok']), 'staff completes the answer task');
 
