@@ -1,0 +1,46 @@
+{
+  "audience": "Leserinnen und Leser von enjoyliving.at in Österreich: Gesundheit, Fitness, Ernährung, Schönheit, Wellness und Alltag.",
+  "voice": "Freundlich, klar, siezend, magazinig, ohne Boulevard-Ton. Österreichisches Deutsch.",
+  "theme_rule": "Themen aus Gesundheits-, Beauty-, Wellness- und Fitnessmagazinen, Blogs und Beiträgen holen. Wissenschafts- und Allgemeinnachrichten sind keine Magazinthemen.",
+  "originality_rule": "Quellen liefern Thema und Fakten. Der Artikeltext muss neu geschrieben sein, kein Rewrite und keine Satz-für-Satz-Übernahme.",
+  "image_rule": "Kein Foto von einer Nachrichten- oder Magazinseite herunterladen, nur weil es dort erscheint. Erlaubt ist ein generiertes Bild oder eine Kopie nur dann, wenn die Quellbedingungen die Weiterverwendung ausdrücklich erlauben. Quelle, Lizenz oder Erzeugungsmethode und den Grund der erlaubten Nutzung festhalten.",
+  "audience_keywords": [
+    "gesundheit", "krankheit", "ernährung", "ernaehrung", "vitamin", "fitness",
+    "bewegung", "schlaf", "stress", "psyche", "einsamkeit", "vorsatz", "vorsätze",
+    "schönheit", "schoenheit", "haut", "pflege", "reise", "wohnen", "küche", "rezept",
+    "allergie", "impfung", "herz", "rücken", "büro", "familie", "kind",
+    "wellness", "entspannung", "abnehmen", "gewicht", "zucker", "alkohol",
+    "rauch", "diabetes", "blutdruck", "frau", "schwanger", "yoga", "training",
+    "muskel", "laufen", "sport", "kosmetik", "teint", "pflege", "darm",
+    "stoffwechsel", "wechseljahre", "menopause", "massage", "achtsamkeit",
+    "beauty", "drogerie", "sonnenschutz", "winterhaut", "spaziergang"
+  ],
+  "off_audience_keywords": [
+    "asyl", "fpö", "övp", "spö", "grüne", "wahl", "teleskop", "elt",
+    "bischof", "bischöfin", "staatspräsident", "partei",
+    "kernfusion", "fusionsreaktor", "quantencomputer", "weltraumteleskop",
+    "cloud-speicher", "e-mail-anbieter", "aktienkurs", "bundesliga"
+  ],
+  "beats": {
+    "gesundheit": 1.0,
+    "ernaehrung": 0.95,
+    "fitness": 0.95,
+    "schoenheit": 0.92,
+    "leben": 0.88,
+    "reisen": 0.7,
+    "wohnen": 0.65,
+    "aktuell": 0.25
+  },
+  "banned_phrases": [
+    "unglaublich",
+    "schockierend",
+    "Sie werden nicht glauben",
+    "Wunderheilung",
+    "garantiert heilt",
+    "ohne Nebenwirkungen",
+    "Ärzte hassen",
+    "dieses eine Lebensmittel"
+  ],
+  "medical_caution": "Keine Diagnosen, keine Heilversprechen, keine Dosierungsanleitungen. Bei Gesundheitsthemen auf ärztlichen Rat verweisen.",
+  "interviews": []
+}
