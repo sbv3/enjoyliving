@@ -120,6 +120,7 @@ if(!isset($texts[21]) || $texts[21]==""){$texts[21]="false";}//hover zoom
 if(!isset($texts[22])){$texts[22]="";}//slider shown
 if(!isset($texts[23])){$texts[23]="";}//slider total
 if(!isset($texts[24]) || $texts[24]==""){$texts[24]="100";}//height scale
+if(!isset($texts[25]) || $texts[25]==""){$texts[25]="0";}//bottom padding
 
 $img_needed=$texts[2];
 $lesen_flag_needed=$texts[3];
@@ -311,7 +312,12 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			background-position:0 -12px;
 		}
 	</style>
-<div id="teaser_content_<?php echo $elem_id;?>">
+<?php
+$teaser_padding_bottom=intval($texts[25]);
+if($teaser_padding_bottom<0){$teaser_padding_bottom=0;}
+if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
+?>
+<div id="teaser_content_<?php echo $elem_id;?>" style="padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>

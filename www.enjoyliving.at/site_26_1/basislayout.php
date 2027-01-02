@@ -75,7 +75,7 @@ $home_href = el_preview_href('/home.html');
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20270102l" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20270102n" />
 <script src="/Connections/jquery-1.9.1.js"></script>
 <script src="/site_26_1/css/preview.js?v=20270102j" defer></script>
 <?php

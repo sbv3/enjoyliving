@@ -259,6 +259,7 @@ body.el-menu-open .el-header {
 		font-size: 15px;
 		font-weight: 600;
 		line-height: 1.2;
+		text-transform: uppercase;
 		white-space: nowrap;
 	}
 	.el-pc-channel a::after {

@@ -85,23 +85,26 @@ if(!isset($texts[21]) || $texts[21]==""){$texts[21]="false";}//hover zoom
 if(!isset($texts[22])){$texts[22]="";}//unused slider shown
 if(!isset($texts[23])){$texts[23]="";}//unused slider total
 if(!isset($texts[24]) || $texts[24]==""){$texts[24]="100";}//height scale
+if(!isset($texts[25]) || $texts[25]==""){$texts[25]="0";}//bottom padding
 if(isset($texts_sort) && is_array($texts_sort))
 {
 	foreach($texts_sort as $teaser_text_index=>$teaser_text_sort)
 	{
 		if(intval($teaser_text_sort)==210 && isset($texts[$teaser_text_index])){$texts[21]=$texts[$teaser_text_index];}
 		if(intval($teaser_text_sort)==240 && isset($texts[$teaser_text_index])){$texts[24]=$texts[$teaser_text_index];}
+		if(intval($teaser_text_sort)==250 && isset($texts[$teaser_text_index])){$texts[25]=$texts[$teaser_text_index];}
 	}
 }
 if(isset($elem_id) && intval($elem_id)>0)
 {
-	$teaser_extra_q=mysql_query("select text, sort from element_content_text where element_id='".intval($elem_id)."' and sort in (210,240)");
+	$teaser_extra_q=mysql_query("select text, sort from element_content_text where element_id='".intval($elem_id)."' and sort in (210,240,250)");
 	if($teaser_extra_q)
 	{
 		while($teaser_extra_r=mysql_fetch_assoc($teaser_extra_q))
 		{
 			if(intval($teaser_extra_r['sort'])==210){$texts[21]=$teaser_extra_r['text'];}
 			if(intval($teaser_extra_r['sort'])==240){$texts[24]=$teaser_extra_r['text'];}
+			if(intval($teaser_extra_r['sort'])==250){$texts[25]=$teaser_extra_r['text'];}
 		}
 	}
 }
@@ -144,6 +147,9 @@ $teaser_height_scale=intval($texts[24]);
 if($teaser_height_scale<50){$teaser_height_scale=50;}
 if($teaser_height_scale>200){$teaser_height_scale=200;}
 $teaser_height_factor=$teaser_height_scale/100;
+$teaser_padding_bottom=intval($texts[25]);
+if($teaser_padding_bottom<0){$teaser_padding_bottom=0;}
+if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
 
 ?>
 <?php
@@ -319,7 +325,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			background-position:0 -12px;
 		}
 	</style>
-<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;">
+<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>

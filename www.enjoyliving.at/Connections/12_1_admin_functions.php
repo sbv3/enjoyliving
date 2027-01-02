@@ -293,7 +293,8 @@ function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
 		21 => array("sort" => 210, "default" => "false"),
 		22 => array("sort" => 220, "default" => ""),
 		23 => array("sort" => 230, "default" => ""),
-		24 => array("sort" => 240, "default" => "100")
+		24 => array("sort" => 240, "default" => "100"),
+		25 => array("sort" => 250, "default" => "0")
 	);
 
 	$base_q = mysql_query("select id from element_content_text where element_id='$elem_id' and sort=200 limit 1");
@@ -327,7 +328,7 @@ function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
 		$texts_id[$idx] = mysql_insert_id();
 	}
 
-	mysql_query("update element_layout set nr_content_text=24 where id in (51,54) and nr_content_text<24");
+	mysql_query("update element_layout set nr_content_text=25 where id in (51,54) and nr_content_text<25");
 }
 ?>
 <?php
@@ -563,6 +564,10 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					<div id="teaser_height_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:90px;" >
 						Höhe
 						<input id="teaser_height_scale_<?php echo $elem_id;?>" type="text" size="3" value="<?php echo htmlspecialchars((isset($teaser_setup[24]) && $teaser_setup[24]!=='') ? $teaser_setup[24] : '100', ENT_QUOTES, 'UTF-8');?>" title="Skaliert die Höhe des Teasers. 100 lässt die bisherige Höhe." onchange="update_setup('<?php echo $teaser_setup_id[24];?>',$('#teaser_height_scale_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
+					</div>
+					<div id="teaser_padding_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:90px;" >
+						Abstand unten
+						<input id="teaser_padding_bottom_<?php echo $elem_id;?>" type="text" size="3" value="<?php echo htmlspecialchars((isset($teaser_setup[25]) && $teaser_setup[25]!=='') ? $teaser_setup[25] : '0', ENT_QUOTES, 'UTF-8');?>" title="Abstand unter dem Teaser, in Pixel. Gilt für jedes Layout." onchange="update_setup('<?php echo $teaser_setup_id[25];?>',$('#teaser_padding_bottom_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
 					</div>
 				</div>
 				<div id="elementsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
