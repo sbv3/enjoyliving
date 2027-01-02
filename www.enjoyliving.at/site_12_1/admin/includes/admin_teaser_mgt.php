@@ -36,6 +36,7 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
   box-sizing: border-box;
   container-type: inline-size;
   pointer-events: none;
+  font-size: calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1) * 2) !important;
 }
 .teaser-over-text-layer .teaser-over-text-title,
 .teaser-over-text-layer a.teaser-over-text-title {
