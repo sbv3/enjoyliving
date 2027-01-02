@@ -34,8 +34,8 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 .teaser-neu-slider { position: relative; }
 .teaser-neu-slider .slide_<?php echo isset($elem_id)?$elem_id:''; ?> { display: none; }
 .teaser-neu-slider .slide_<?php echo isset($elem_id)?$elem_id:''; ?>.is-active { display: block; }
-.teaser-carousel-btn { position:absolute; top:50%; z-index:6; width:36px; height:36px; margin-top:-18px; padding:0; border:0; background:#000; opacity:0; cursor:pointer; }
-.teaser-neu-carousel.is-near .teaser-carousel-btn, .teaser-neu-carousel:focus-within .teaser-carousel-btn { opacity:.7; }
+.teaser-carousel-btn { position:absolute; top:50%; z-index:6; width:36px; height:36px; margin-top:-18px; padding:0; border:0; background:#000; opacity:0; visibility:hidden; pointer-events:none; cursor:pointer; }
+.teaser-neu-carousel.is-near .teaser-carousel-btn, .teaser-neu-carousel:focus-within .teaser-carousel-btn { opacity:.7; visibility:visible; pointer-events:auto; }
 .teaser-carousel-prev { left:8px; }
 .teaser-carousel-next { right:8px; }
 .teaser-carousel-arrow { display:block; width:9px; height:9px; margin:0 auto; border-top:1px solid #fff; border-right:1px solid #fff; }

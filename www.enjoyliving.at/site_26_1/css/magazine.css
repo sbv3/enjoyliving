@@ -1880,12 +1880,16 @@ a.teaser_einleitung,
 	border: 0;
 	background: #000;
 	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
 	cursor: pointer;
 	transition: opacity 0.18s ease;
 }
 .teaser-neu-carousel.is-near .teaser-carousel-btn,
 .teaser-neu-carousel:focus-within .teaser-carousel-btn {
 	opacity: 0.7;
+	visibility: visible;
+	pointer-events: auto;
 }
 .teaser-carousel-prev { left: 8px; }
 .teaser-carousel-next { right: 8px; }
@@ -1904,11 +1908,6 @@ a.teaser_einleitung,
 .teaser-carousel-next .teaser-carousel-arrow {
 	transform: rotate(45deg);
 	margin-right: 14px;
-}
-@media (hover: none) {
-	.teaser-neu-carousel .teaser-carousel-btn {
-		opacity: 0.7;
-	}
 }
 @media (max-width: 700px) {
 	.el-main .teaser-neu-slider [class^="slide_"].is-active,
