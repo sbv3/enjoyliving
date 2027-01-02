@@ -312,8 +312,9 @@ body.el-menu-open .el-header {
 	body.el-menu-open .el-menu-clip {
 		z-index: 70;
 	}
-	body.el-menu-open .el-channel-list > .el-header-actions {
-		display: none;
+	.el-channel-list .el-menu-close {
+		display: inline-flex;
+		margin-left: auto;
 	}
 }
 
@@ -377,6 +378,10 @@ body.el-menu-open .el-header {
 	flex: 0 0 auto;
 }
 
+.el-menu-close {
+	display: none;
+}
+
 .el-channel-list .el-search {
 	flex: 1 1 auto;
 	flex-direction: row;
@@ -409,7 +414,7 @@ body.el-menu-open .el-header {
 	transition: opacity 0.2s ease, width 0.2s ease, min-width 0.2s ease, padding 0.2s ease;
 }
 
-.el-channel-list > .el-header-actions.is-search-tight .el-icon-btn,
+.el-channel-list > .el-header-actions.is-search-tight .el-icon-btn:not(.el-menu-close),
 .el-channel-list > .el-header-actions.is-search-tight .el-share-status {
 	opacity: 0;
 	pointer-events: none;

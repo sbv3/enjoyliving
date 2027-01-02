@@ -36,12 +36,34 @@
 		}
 		document.documentElement.style.removeProperty("--el-bar-left");
 	}
+	function placeMenuClose() {
+		if (!channelList) return;
+		var closeBtn = document.getElementById("el-menu-close");
+		var actions = document.querySelector(".el-header-actions");
+		if (window.innerWidth >= 980) {
+			if (!closeBtn) {
+				closeBtn = document.createElement("button");
+				closeBtn.type = "button";
+				closeBtn.id = "el-menu-close";
+				closeBtn.className = "el-icon-btn el-menu-close";
+				closeBtn.setAttribute("aria-label", "Menü schließen");
+				closeBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6 L18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M18 6 L6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>";
+				closeBtn.addEventListener("click", function () {
+					setMenuOpen(false);
+				});
+			}
+			if (actions && closeBtn.parentNode !== actions) actions.appendChild(closeBtn);
+			return;
+		}
+		if (closeBtn) closeBtn.remove();
+	}
 	function placeMenu() {
 		if (!nav || !channelList) return;
 		var actions = document.querySelector(".el-header-actions");
 		if (window.innerWidth < 980 && channelList.parentNode !== document.body) document.body.appendChild(channelList);
 		syncMenuClip();
 		if (actions && actions.parentNode !== channelList) channelList.insertBefore(actions, channelList.firstChild);
+		placeMenuClose();
 	}
 	if (toggle && nav) {
 		placeMenu();
@@ -148,14 +170,16 @@
 		var rowWidth = actions.clientWidth;
 		var toggleWidth = searchToggle.getBoundingClientRect().width;
 		var iconWidth = 0;
-		actions.querySelectorAll(".el-icon-btn").forEach(function (icon) {
+		actions.querySelectorAll(".el-icon-btn:not(.el-menu-close)").forEach(function (icon) {
 			iconWidth += icon.getBoundingClientRect().width;
 		});
+		var closeBtn = actions.querySelector(".el-menu-close");
+		var closeWidth = closeBtn ? closeBtn.getBoundingClientRect().width : 0;
 		var desired = Math.min(148, Math.round(window.innerWidth * 0.38));
-		var needed = toggleWidth + desired + iconWidth + 18;
+		var needed = toggleWidth + desired + iconWidth + closeWidth + 18;
 		if (needed > rowWidth) {
 			actions.classList.add("is-search-tight");
-			searchField.style.width = Math.max(72, Math.floor(rowWidth - toggleWidth - 12)) + "px";
+			searchField.style.width = Math.max(72, Math.floor(rowWidth - toggleWidth - closeWidth - 12)) + "px";
 			return;
 		}
 		searchField.style.width = desired + "px";
