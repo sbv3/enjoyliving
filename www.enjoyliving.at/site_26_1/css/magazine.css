@@ -11,7 +11,7 @@
 	--el-accent-dark: #E19498;
 	--el-accent-text: #23314A;
 	--el-card: #ffffff;
-	--el-header: #DB8084;
+	--el-header: #FDF3F4;
 	--el-shadow: 0 10px 30px rgba(35, 49, 74, 0.10);
 	--el-radius: 7px;
 	--el-sans: "Source Sans 3", "Segoe UI", sans-serif;
@@ -212,8 +212,8 @@ body.el-menu-open .el-header {
 	margin-left: calc(-1 * clamp(16px, 2.2vw, 36px));
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0;
-	background: #DB8084;
-	box-shadow: 0 8px 16px rgba(122, 58, 64, 0.16);
+	background: var(--el-header);
+	box-shadow: 0 8px 16px rgba(35, 49, 74, 0.08);
 }
 
 @media (min-width: 1351px) {
