@@ -245,3 +245,23 @@ if (!function_exists('el_preview_to_utf8')) {
 		return el_preview_repair_mojibake($html);
 	}
 }
+
+if (!function_exists('el_preview_seitencontent_has_content')) {
+	function el_preview_seitencontent_has_content($html) {
+		if (!is_string($html) || trim($html) === '') {
+			return false;
+		}
+		$probe = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $html);
+		$probe = preg_replace('/<style\b[^>]*>.*?<\/style>/is', '', $probe);
+		if (!is_string($probe)) {
+			return false;
+		}
+		if (preg_match('/<(img|iframe|form|input|select|textarea|video|audio|svg|canvas|object|embed)\b/i', $probe)) {
+			return true;
+		}
+		$text = html_entity_decode(strip_tags($probe), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$text = str_replace("\xc2\xa0", '', $text);
+		$text = preg_replace('/\s+/u', '', $text);
+		return is_string($text) && $text !== '';
+	}
+}

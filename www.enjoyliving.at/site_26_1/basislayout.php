@@ -185,11 +185,16 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 		<?php
 		$el_side_html = '';
 		if ($seitencontent == 1) {
+			$el_side_level = ob_get_level();
 			ob_start();
 			include $adminpath . 'site_26_1/seitencontent_V1.php';
-			$el_side_html = ob_get_clean();
+			$el_side_chunks = array();
+			while (ob_get_level() > $el_side_level) {
+				array_unshift($el_side_chunks, ob_get_clean());
+			}
+			$el_side_html = implode('', $el_side_chunks);
 		}
-		$el_has_side = (bool) preg_match('/teaser_management_box|class=[\'"]content_v1|outsidebox_/', $el_side_html);
+		$el_has_side = el_preview_seitencontent_has_content($el_side_html);
 		if ($el_has_side) {
 		?>
 		<aside class="basislayout_seitencontent_container el-sidebar">
