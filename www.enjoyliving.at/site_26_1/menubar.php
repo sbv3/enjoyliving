@@ -38,11 +38,22 @@ $fuss_links = el_preview_active_site_menu_links($site_id, array('fuss', 'cookie'
 <nav class="el-nav" id="menu" aria-label="Kanäle">
 	<button type="button" class="el-menu-toggle" id="el-menu-toggle" aria-controls="el-channel-list" aria-expanded="false" aria-label="Menü">
 		<span class="el-menu-toggle-icon" aria-hidden="true">
-			<span></span>
-			<span></span>
-			<span></span>
+			<svg viewBox="0 0 22 16" width="22" height="16" focusable="false">
+				<rect class="el-bar el-bar-top" x="0" y="0" width="22" height="2"></rect>
+				<rect class="el-bar el-bar-mid" x="0" y="7" width="22" height="2"></rect>
+				<rect class="el-bar el-bar-bottom" x="0" y="14" width="22" height="2"></rect>
+			</svg>
 		</span>
 	</button>
+	<ul class="el-pc-channels" aria-label="Kanäle">
+		<?php foreach ($channels as $channel) {
+			$selected = ((int)$channel['id'] === (int)$parent_channel_id) ? ' is-active' : '';
+			?>
+			<li class="el-pc-channel<?php echo $selected; ?>">
+				<a href="<?php echo htmlspecialchars(el_preview_href($channel['googleurl']), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($channel['description'], ENT_QUOTES, 'UTF-8'); ?></a>
+			</li>
+		<?php } ?>
+	</ul>
 	<ul class="el-channel-list" id="el-channel-list">
 		<?php foreach ($channels as $channel) {
 			$selected = ((int)$channel['id'] === (int)$parent_channel_id) ? ' is-active' : '';

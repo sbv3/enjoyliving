@@ -10,10 +10,37 @@
 		toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü");
 		updateHeaderRadius();
 	}
+	function syncMenuClip() {
+		if (!channelList) return;
+		var page = document.querySelector(".el-page");
+		var clip = document.getElementById("el-menu-clip");
+		if (window.innerWidth >= 980) {
+			if (!clip) {
+				clip = document.createElement("div");
+				clip.id = "el-menu-clip";
+				clip.className = "el-menu-clip";
+				document.body.appendChild(clip);
+			}
+			if (channelList.parentNode !== clip) clip.appendChild(channelList);
+			if (page) {
+				var rect = page.getBoundingClientRect();
+				clip.style.left = rect.left + "px";
+				clip.style.width = Math.min(1350, rect.width) + "px";
+				document.documentElement.style.setProperty("--el-bar-left", rect.left + "px");
+			}
+			return;
+		}
+		if (clip) {
+			if (channelList.parentNode === clip) document.body.appendChild(channelList);
+			clip.remove();
+		}
+		document.documentElement.style.removeProperty("--el-bar-left");
+	}
 	function placeMenu() {
 		if (!nav || !channelList) return;
 		var actions = document.querySelector(".el-header-actions");
-		if (channelList.parentNode !== document.body) document.body.appendChild(channelList);
+		if (window.innerWidth < 980 && channelList.parentNode !== document.body) document.body.appendChild(channelList);
+		syncMenuClip();
 		if (actions && actions.parentNode !== channelList) channelList.insertBefore(actions, channelList.firstChild);
 	}
 	if (toggle && nav) {
@@ -71,10 +98,8 @@
 	var header = document.querySelector(".el-header");
 	function syncWideMenu() {
 		if (!header) return;
-		if (window.innerWidth <= 1350) {
-			document.documentElement.style.removeProperty("--el-bar-left");
-			return;
-		}
+		syncMenuClip();
+		if (window.innerWidth < 980) return;
 		var page = document.querySelector(".el-page");
 		var rect = (page || header).getBoundingClientRect();
 		document.documentElement.style.setProperty("--el-bar-left", rect.left + "px");
@@ -82,7 +107,7 @@
 	function updateHeaderRadius() {
 		if (!header) return;
 		var menuOpen = document.body.classList.contains("el-menu-open");
-		if (menuOpen && window.innerWidth <= 1350) {
+		if (menuOpen && window.innerWidth < 980) {
 			header.style.borderRadius = "0 0 7px 0";
 			return;
 		}
