@@ -107,6 +107,24 @@ if (!function_exists('el_preview_child_links')) {
 	}
 }
 
+if (!function_exists('el_preview_is_article')) {
+	function el_preview_is_article($menu_id) {
+		global $site_id;
+		$menu_id = (int)$menu_id;
+		$site_id = (int)$site_id;
+		if ($menu_id <= 0 || $site_id <= 0 || !function_exists('mysql_query')) {
+			return false;
+		}
+		$query = mysql_query("select display from menu_hierarchy where menu_id=$menu_id and site_id=$site_id limit 1");
+		if (!$query) {
+			return false;
+		}
+		$row = mysql_fetch_assoc($query);
+		// display 0 marks a magazine article. Menu pages, including sections, stay in the trail.
+		return $row && isset($row['display']) && (int)$row['display'] === 0;
+	}
+}
+
 if (!function_exists('el_preview_breadcrumbs')) {
 	function el_preview_breadcrumbs($menu_id, $home_menu_id) {
 		$ids = array();
@@ -119,7 +137,11 @@ if (!function_exists('el_preview_breadcrumbs')) {
 		}
 		$ids = array_reverse($ids);
 		$html = '<a href="' . htmlspecialchars(el_preview_href('/home.html'), ENT_QUOTES, 'UTF-8') . '">Magazin</a>';
+		$hide_article = el_preview_is_article($menu_id);
 		foreach ($ids as $id) {
+			if ($hide_article && (int)$id === (int)$menu_id) {
+				continue;
+			}
 			$label = find_description($id);
 			$href = find_googleurl($id);
 			if ($label === '' || $label === null) {

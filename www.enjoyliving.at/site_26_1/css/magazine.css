@@ -14,7 +14,6 @@
 	--el-header: #DB8084;
 	--el-shadow: 0 10px 30px rgba(35, 49, 74, 0.10);
 	--el-radius: 7px;
-	--el-serif: "Fraunces", Georgia, "Times New Roman", serif;
 	--el-sans: "Source Sans 3", "Segoe UI", sans-serif;
 	--el-drawer: min(280px, 78vw);
 }
@@ -542,7 +541,7 @@ body.el-menu-open .el-header {
 }
 
 .el-sidebar-card h2 {
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	font-size: 28px;
 	line-height: 1.15;
 	margin: 6px 0 16px;
@@ -567,7 +566,7 @@ body.el-menu-open .el-header {
 .el-main .titel,
 .el-main .content_v1_elements .titel,
 .titel {
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	font-style: normal;
 	font-weight: 650;
 	font-size: clamp(30px, 3.4vw, 42px);
@@ -588,7 +587,7 @@ body.el-menu-open .el-header {
 }
 
 .einleitung {
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	font-style: italic;
 	font-weight: 500;
 	font-size: 22px;
@@ -680,7 +679,7 @@ body.el-menu-open .el-header {
 .content_v1_elements h2,
 .content_v1_elements h3,
 .infoboxzwischenheads {
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	font-style: normal;
 	font-weight: 650;
 	color: var(--el-ink);
@@ -755,7 +754,7 @@ body.el-menu-open .el-header {
 .el-main .teaser_einleitung {
 	display: block;
 	color: var(--el-ink);
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	font-size: 19px;
 	font-weight: 650;
 	line-height: 1.22;
@@ -945,7 +944,7 @@ body.el-menu-open .el-header {
 }
 
 .el-dropcap::first-letter {
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	float: left;
 	font-size: 56px;
 	line-height: 0.82;
@@ -1034,7 +1033,7 @@ body.el-menu-open .el-header {
 }
 
 .el-main h1 {
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	font-weight: 650;
 	font-size: clamp(28px, 3vw, 40px);
 	line-height: 1.15;
@@ -1246,7 +1245,7 @@ body.el-menu-open .el-header {
 
 .el-sidebar .teaser_parent,
 .el-sidebar .teaser_einleitung {
-	font-family: var(--el-serif);
+	font-family: var(--el-sans);
 	font-size: 19px;
 	font-weight: 650;
 	line-height: 1.22;
