@@ -28,7 +28,55 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
   opacity: 0.6; /* Netscape 7.2+, Firefox, Safari 2+, Opera 9 */
   min-height: 1px; /* to trigger hasLayout in IE7 */
 }
+.teaser-hover-zoom .teaser_clipping_width_hight { overflow: hidden; }
+.teaser-hover-zoom .teaser_box img { transition: transform .28s ease, filter .28s ease; transform-origin: center center; }
+.teaser-hover-zoom .teaser_box:hover img { transform: scale(1.06); filter: brightness(0.86); }
+.teaser-neu-slider { position: relative; }
+.teaser-neu-slider .slide_<?php echo isset($elem_id)?$elem_id:''; ?> { display: none; }
+.teaser-neu-slider .slide_<?php echo isset($elem_id)?$elem_id:''; ?>.is-active { display: block; }
+.teaser-carousel-btn { position:absolute; top:50%; z-index:6; width:36px; height:36px; margin-top:-18px; padding:0; border:0; background:#000; opacity:0; visibility:hidden; pointer-events:none; cursor:pointer; }
+.teaser-neu-carousel.is-near .teaser-carousel-btn, .teaser-neu-carousel:focus-within .teaser-carousel-btn { opacity:.7; visibility:visible; pointer-events:auto; }
+.teaser-carousel-prev { left:8px; }
+.teaser-carousel-next { right:8px; }
+.teaser-carousel-arrow { display:block; width:9px; height:9px; margin:0 auto; border-top:1px solid #fff; border-right:1px solid #fff; }
+.teaser-carousel-prev .teaser-carousel-arrow { transform: rotate(-135deg); margin-left:14px; }
+.teaser-carousel-next .teaser-carousel-arrow { transform: rotate(45deg); margin-right:14px; }
+.teaser-over-text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  box-sizing: border-box;
+  container-type: inline-size;
+  pointer-events: none;
+  font-size: calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1) * 2) !important;
+}
+.teaser-over-text-layer a.teaser-over-text-title {
+  pointer-events: auto;
+  display: block;
+  max-width: 100%;
+  color: #ffffff !important;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif !important;
+  font-style: italic;
+  font-weight: 600;
+  font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1) * 2), 20cqi) !important;
+  line-height: 1 !important;
+  overflow-wrap: break-word;
+  text-decoration: none;
+}
+.teaser-over-top-left { align-items: flex-start; justify-content: flex-start; padding: 0.55em 0 0 0.35em; text-align: left; }
+.teaser-over-top { align-items: flex-start; justify-content: center; padding: 0.55em 0 0 0; text-align: center; }
+.teaser-over-top-right { align-items: flex-start; justify-content: flex-end; padding: 0.55em 0.35em 0 0; text-align: right; }
+.teaser-over-left { align-items: center; justify-content: flex-start; padding: 0 0 0 0.35em; text-align: left; }
+.teaser-over-center { align-items: center; justify-content: center; padding: 0; text-align: center; }
+.teaser-over-right { align-items: center; justify-content: flex-end; padding: 0 0.35em 0 0; text-align: right; }
+.teaser-over-bottom-left { align-items: flex-end; justify-content: flex-start; padding: 0 0 0.55em 0.35em; text-align: left; }
+.teaser-over-bottom { align-items: flex-end; justify-content: center; padding: 0 0 0.55em 0; text-align: center; }
+.teaser-over-bottom-right { align-items: flex-end; justify-content: flex-end; padding: 0 0.35em 0.55em 0; text-align: right; }
 </style>
+<?php if (empty($GLOBALS['teaser_overlay_font_loaded'])) { $GLOBALS['teaser_overlay_font_loaded'] = true; ?>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" />
+<?php } ?>
 
 <?php
 // Accumulators for teasers on this page; init empty on first use (PHP 8).
@@ -68,6 +116,39 @@ if($texts[19]==""){$texts[19]="false";}//thin separator
 if($used_menu_id!=""){$auto_menu_id=$used_menu_id;}else{$auto_menu_id=$active_menu_id;}//to cater for the "Seitencontent"
 if($texts[20]==""){$texts[20]=$auto_menu_id;}//Menu-ID für auto-selections
 $auto_menu_id=$texts[20];
+if(!isset($texts[21]) || $texts[21]==""){$texts[21]="false";}//hover zoom
+if(!isset($texts[22])){$texts[22]="";}//unused slider shown
+if(!isset($texts[23])){$texts[23]="";}//unused slider total
+if(!isset($texts[24]) || $texts[24]==""){$texts[24]="100";}//height scale
+if(!isset($texts[25]) || $texts[25]==""){$texts[25]="0";}//bottom padding
+if(!isset($texts[26]) || $texts[26]==""){$texts[26]="false";}//over text placement
+if(isset($texts_sort) && is_array($texts_sort))
+{
+	foreach($texts_sort as $teaser_text_index=>$teaser_text_sort)
+	{
+		if(intval($teaser_text_sort)==210 && isset($texts[$teaser_text_index])){$texts[21]=$texts[$teaser_text_index];}
+		if(intval($teaser_text_sort)==240 && isset($texts[$teaser_text_index])){$texts[24]=$texts[$teaser_text_index];}
+		if(intval($teaser_text_sort)==250 && isset($texts[$teaser_text_index])){$texts[25]=$texts[$teaser_text_index];}
+		if(intval($teaser_text_sort)==260 && isset($texts[$teaser_text_index])){$texts[26]=$texts[$teaser_text_index];}
+	}
+}
+if(isset($elem_id) && intval($elem_id)>0)
+{
+	$teaser_extra_q=mysql_query("select text, sort from element_content_text where element_id='".intval($elem_id)."' and sort in (210,240,250,260)");
+	if($teaser_extra_q)
+	{
+		while($teaser_extra_r=mysql_fetch_assoc($teaser_extra_q))
+		{
+			if(intval($teaser_extra_r['sort'])==210){$texts[21]=$teaser_extra_r['text'];}
+			if(intval($teaser_extra_r['sort'])==240){$texts[24]=$teaser_extra_r['text'];}
+			if(intval($teaser_extra_r['sort'])==250){$texts[25]=$teaser_extra_r['text'];}
+			if(intval($teaser_extra_r['sort'])==260){$texts[26]=$teaser_extra_r['text'];}
+		}
+	}
+}
+$teaser_hover_zoom=false;
+$teaser_group_size=1;
+$teaser_slider_needs_nav=false;
 
 $img_needed=$texts[2];
 $lesen_flag_needed=$texts[3];
@@ -95,6 +176,36 @@ $menu_teaser_layout_r=mysql_fetch_assoc($menu_teaser_layout_q);
 $menu_teaser_layout_is_slider=$menu_teaser_layout_r['slider_mode'];
 
 if($menu_teaser_layout_is_slider==2){$menu_teaser_layout_is_slider=1;}
+
+$teaser_hover_zoom_value=strtolower(trim((string)$texts[21]));
+$teaser_hover_zoom=($teaser_hover_zoom_value=="true" || $teaser_hover_zoom_value=="1" || $teaser_hover_zoom_value=="on" || $teaser_hover_zoom_value=="yes");
+$teaser_group_size=intval($teaser_col_nr[$elem_id]);
+if($teaser_group_size<1){$teaser_group_size=1;}
+$teaser_height_scale=intval($texts[24]);
+if($teaser_height_scale<50){$teaser_height_scale=50;}
+if($teaser_height_scale>200){$teaser_height_scale=200;}
+$teaser_height_factor=$teaser_height_scale/100;
+$teaser_padding_bottom=intval($texts[25]);
+if($teaser_padding_bottom<0){$teaser_padding_bottom=0;}
+if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
+$teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
+$teaser_over_raw=strtolower(trim((string)$texts[26]));
+$teaser_over_text=false;
+$teaser_over_default="bottom-left";
+$teaser_over_map=array();
+if($teaser_over_raw!="" && $teaser_over_raw!="false" && $teaser_over_raw!="0")
+{
+	$teaser_over_text=true;
+	if(in_array($teaser_over_raw, $teaser_over_positions, true)){$teaser_over_default=$teaser_over_raw;}
+	foreach(explode(",", $teaser_over_raw) as $teaser_over_part)
+	{
+		$teaser_over_bits=explode(":", $teaser_over_part, 2);
+		if(count($teaser_over_bits)==2 && ctype_digit($teaser_over_bits[0]) && in_array($teaser_over_bits[1], $teaser_over_positions, true))
+		{
+			$teaser_over_map[$teaser_over_bits[0]]=$teaser_over_bits[1];
+		}
+	}
+}
 
 ?>
 <?php
@@ -146,6 +257,7 @@ if($texts[7]=="6"){$texts[11]=0;$texts[12]=0;$texts[13]=0;}//wenn "recent" als A
 
 list($teaser_menu_ids[$elem_id],$teaser_sorting[$elem_id],$teaser_element_content_menu_id[$elem_id]) = sort_teaser_ids($teaser_menu_ids[$elem_id],$elem_id,$texts[11],$texts[12],$texts[13],$teaser_select_auto_manual);
 $teaser_number_menus[$elem_id]=count($teaser_menu_ids[$elem_id]);
+$teaser_slider_needs_nav=($menu_teaser_layout_is_slider==1 && $teaser_number_menus[$elem_id]>$teaser_group_size);
 ?>
 <?php
 $clipping_box_q=mysql_query("select * from menu_teaser_config_rowsetup_X_img_pos where img_pos_id='$texts[6]' and rowsetup_id='$texts[1]'");
@@ -269,7 +381,8 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			background-position:0 -12px;
 		}
 	</style>
-<div id="teaser_content_<?php echo $elem_id;?>">
+<?php $teaser_overlay_size=max(22, round($teaser_clipping_height*0.18)); ?>
+<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($teaser_over_text && $teaser_img_pos_r['text_overlaps']==1) ? 'teaser-over-text ' : '';?><?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;--teaser-overlay-size:<?php echo intval($teaser_overlay_size);?>px;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>
@@ -289,7 +402,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			{
 				$teaser_counter[$elem_id]=0;
 			
-			?><div class="slide_<?php echo $elem_id;?>">
+			?><div class="slide_<?php echo $elem_id;?><?php if($menu_teaser_layout_is_slider==1 && $anz==0){echo ' is-active';}?>">
 					<?php do
 					{
 						$teaser_counter[$elem_id]=$teaser_counter[$elem_id]+1;
@@ -297,6 +410,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 						$teaser_head_arr=teaser_text($teaser_menu_ids[$elem_id][$anz],"Titel",0,$elem_id);
 						$teaser_head=$teaser_head_arr['text'];
 						$teaser_menu_teaser_id=$teaser_head_arr['id'];
+						$teaser_over_place=isset($teaser_over_map[strval($teaser_menu_ids[$elem_id][$anz])]) ? $teaser_over_map[strval($teaser_menu_ids[$elem_id][$anz])] : $teaser_over_default;
 						$teaser_editor=$teaser_head_arr['editor'];
 						
 						if($einleitung_needed==1)
@@ -394,11 +508,13 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 									}?>
 									
 										<div id="texte_container" style=' <?php echo $texte_container_style;?>'>
-											<?php if($teaser_img_pos_r['text_overlaps']==1){?>
+											<?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){?>
+												<div class="teaser-over-text-layer teaser-over-<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8'); ?>">
+											<?php }elseif($teaser_img_pos_r['text_overlaps']==1){?>
 												<div name="grey"style="position:absolute;bottom:0px;padding-bottom:5px;padding-right:5px; padding-left:5px; padding-top:2px; width:<?php echo $teaser_containerwidth[$elem_id]-10;?>px">
 												<div class="grey"></div>
 											<?php }?>
-											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1){echo "position:relative;";}?>">
+											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1 && !$teaser_over_text){echo "position:relative;";}?>">
 												<?php if($teaser_head!="")
 												{?>
 													<?php if($parent_needed==1){?>
@@ -406,7 +522,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 														<br>
 													<?php }?>
 													
-													<a href='<?php echo $teaser_url;?>' <?php if($teaser_img_pos_r['text_overlaps']==1){echo "class='".$clipping_box_r['textbox_style_head_grey']."'";}else{echo "class='".$clipping_box_r['textbox_style_head']."'";}?>><?php echo $teaser_head;?></a>
+													<a href='<?php echo $teaser_url;?>' <?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){echo "class='teaser-over-text-title'";}elseif($teaser_img_pos_r['text_overlaps']==1){echo "class='".$clipping_box_r['textbox_style_head_grey']."'";}else{echo "class='".$clipping_box_r['textbox_style_head']."'";}?>><?php echo $teaser_head;?></a>
 													
 													<?php if($einleitung_needed==1){?>
 														<div style='height:1px;'>&nbsp;</div>
@@ -430,7 +546,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 						<div id='spacer'  class='teaser_spacer'></div>
 						<?php 
 						$anz=$anz+1;
-					} while ($teaser_counter[$elem_id]<$teaser_col_nr[$elem_id] and $anz<$anz_limit);//hier wird die Schleife der Zeile geschlossen.
+					} while ($teaser_counter[$elem_id]<$teaser_group_size and $anz<$anz_limit);//hier wird die Schleife der Zeile geschlossen.
 					$anz=$anz-1;
 		
 					if($menu_teaser_layout_is_slider!=1 && $anz<$anz_limit){?><div style="clear:both;"></div><?php }?>
@@ -444,6 +560,10 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 		<?php	if($menu_teaser_layout_is_slider>0)
 			{?><div name="leftnavi_<?php echo $elem_id;?>" style="width:23px; float: left; position: relative;left:4px;overflow:hidden;"></div><?php }?>
 		</div>
+		<?php if(!empty($teaser_slider_needs_nav)){?>
+			<button type="button" class="teaser-carousel-btn teaser-carousel-prev" aria-label="Zurück"><span class="teaser-carousel-arrow"></span></button>
+			<button type="button" class="teaser-carousel-btn teaser-carousel-next" aria-label="Weiter"><span class="teaser-carousel-arrow"></span></button>
+		<?php }?>
 	</div>
 </div>
 
@@ -555,40 +675,40 @@ if($texts[7]=="6" and $scope=="seitencontent"){
 
 <?php if($menu_teaser_layout_is_slider==1){//slider setup?>
 	<script>
-		$(document).ready(function () {
-			$("[name='leftnavi_<?php echo $elem_id;?>']").first().append("<a href='#' class='prev'><img src='/site_12_1/css/arrow-prev.png' width='24' height='43' alt='Arrow Prev'></a>");
-			$("[name='leftnavi_<?php echo $elem_id;?>']").last().append("<a href='#' class='next'><img src='/site_12_1/css/arrow-next.png' width='24' height='43' alt='Arrow Next'></a>");
-			if($(".slide_<?php echo $elem_id;?>").length<2)
-			{maxHeight=<?php echo $teaser_clipping_height;?>}
-			else
-			{
-				$(".teaser_management_box_<?php echo $elem_id;?>").css("height","auto");
-				var maxHeight = Math.max.apply(null, $(".teaser_management_box_<?php echo $elem_id;?>").map(function ()
-				{
-					return Math.max(43,$(this).height());
-				}).get());
+		(function(){
+			var root=document.getElementById("teaser_content_<?php echo $elem_id;?>");
+			if(!root){return;}
+			var slides=root.querySelectorAll(".slide_<?php echo $elem_id;?>");
+			var index=0;
+			function showSlide(nextIndex){
+				if(!slides.length){return;}
+				index=(nextIndex+slides.length)%slides.length;
+				for(var i=0;i<slides.length;i++){
+					if(i===index){slides[i].classList.add("is-active");}
+					else{slides[i].classList.remove("is-active");}
+				}
 			}
-			if(!maxHeight || maxHeight<43){maxHeight=<?php echo (int)$teaser_clipping_height;?>;}
-			$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").css("height",maxHeight);//setzt die H?he des Banners, so dass alle Bilder gleich sind.
-			$("#slides_<?php echo $elem_id;?> .slides_container").css("height",(maxHeight));//setzt die H?he des Containers
-			
-			$("[name='leftnavi_<?php echo $elem_id;?>']").css("height",$("[name='overall_container_<?php echo $elem_id;?>']").height());
-			$("[name='leftnavi_<?php echo $elem_id;?>'] img").css("position","relative").css("top",$("[name='overall_container_<?php echo $elem_id;?>']").height()/2-28);
-			$("[name='overall_container_<?php echo $elem_id;?>']").css("height",(maxHeight)+22);//setzt die H?he des Containers inkl. den Navi-Punkten
-		});
-		$(function(){
-			$('#slides_<?php echo $elem_id;?>').slides({
-				preload: true,
-				preloadImage: '/site_12_1/css/wait.gif',
-				play: 5000,
-				pause: 2500,
-				hoverPause: true,
-				generatePagination: true,
+			showSlide(0);
+			var prev=root.querySelector(".teaser-carousel-prev");
+			var next=root.querySelector(".teaser-carousel-next");
+			if(prev){prev.addEventListener("click",function(e){e.preventDefault();showSlide(index-1);});}
+			if(next){next.addEventListener("click",function(e){e.preventDefault();showSlide(index+1);});}
+			function distanceToRoot(x,y){
+				var box=root.getBoundingClientRect();
+				var dx=x<box.left?box.left-x:(x>box.right?x-box.right:0);
+				var dy=y<box.top?box.top-y:(y>box.bottom?y-box.bottom:0);
+				return Math.sqrt(dx*dx+dy*dy);
+			}
+			function setNear(isNear){
+				if(isNear){root.classList.add("is-near");}
+				else{root.classList.remove("is-near");}
+			}
+			document.addEventListener("mousemove",function(e){
+				setNear(distanceToRoot(e.clientX,e.clientY)<=80);
 			});
-			var slideHeight=$("#slides_<?php echo $elem_id;?> .slide_<?php echo $elem_id;?>").first().height() || <?php echo (int)$teaser_clipping_height;?>;
-			$("#slides_<?php echo $elem_id;?> .slides_container, #slides_<?php echo $elem_id;?> .slides_control").css("height", slideHeight);
-			$('.pagination').css("width",$('.pagination').children().length*14).css("position","relative").css("top","8px");//zentriert die Navipunkte in die Mitte
-		});	
+			root.addEventListener("mouseleave",function(){setNear(false);});
+			root.addEventListener("touchstart",function(){setNear(true);},{passive:true});
+		})();
 	</script>
 <?php }?>
 <?php if($menu_teaser_layout_is_slider==2){//slider-preview setup?>

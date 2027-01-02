@@ -276,6 +276,63 @@ function new_element ($f_menu_id,$f_element_layout_id,$f_sort,$site_specific=NUL
 	return($show1->id);} //ende Funktion
 ?>
 <?php
+function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
+{
+	$elem_id = intval($elem_id);
+	if ($elem_id <= 0) {
+		return;
+	}
+	if (!is_array($texts)) {
+		$texts = array("");
+	}
+	if (!is_array($texts_id)) {
+		$texts_id = array("");
+	}
+
+	$needed = array(
+		21 => array("sort" => 210, "default" => "false"),
+		22 => array("sort" => 220, "default" => ""),
+		23 => array("sort" => 230, "default" => ""),
+		24 => array("sort" => 240, "default" => "100"),
+		25 => array("sort" => 250, "default" => "0"),
+		26 => array("sort" => 260, "default" => "false")
+	);
+
+	$base_q = mysql_query("select id from element_content_text where element_id='$elem_id' and sort=200 limit 1");
+	if (!$base_q || mysql_num_rows($base_q) == 0) {
+		$any_q = mysql_query("select id from element_content_text where element_id='$elem_id' limit 1");
+		if (!$any_q || mysql_num_rows($any_q) == 0) {
+			foreach ($needed as $idx => $meta) {
+				if (!isset($texts[$idx])) {
+					$texts[$idx] = $meta["default"];
+				}
+				if (!isset($texts_id[$idx])) {
+					$texts_id[$idx] = "";
+				}
+			}
+			return;
+		}
+	}
+
+	foreach ($needed as $idx => $meta) {
+		$sort = intval($meta["sort"]);
+		$row_q = mysql_query("select id, text from element_content_text where element_id='$elem_id' and sort='$sort' limit 1");
+		if ($row_q && mysql_num_rows($row_q) > 0) {
+			$row = mysql_fetch_assoc($row_q);
+			$texts[$idx] = $row["text"];
+			$texts_id[$idx] = $row["id"];
+			continue;
+		}
+		$default_sql = mysql_real_escape_string($meta["default"]);
+		mysql_query("insert into element_content_text (element_id, text, editor, style_tag, sort) values ('$elem_id', '$default_sql', 'TXT', '', '$sort')");
+		$texts[$idx] = $meta["default"];
+		$texts_id[$idx] = mysql_insert_id();
+	}
+
+	mysql_query("update element_layout set nr_content_text=26 where id in (51,54) and nr_content_text<26");
+}
+?>
+<?php
 function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$auto_manual,$skipped,$duplicate)
 { ?>
 	<div id="config_box_<?php echo $elem_id;?>" style="position: relative; top: 0;	left: 0; width: 620px; background-color: #ffffff;">
@@ -299,7 +356,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			//img_pos_sel NICHT auf "unter Text" lassen wenn kein Bild angezeigt wird. ACHTUNG: wird nicht gespeichert, sondern hart gecoded! Das ist deshalb so, weil bei späterer Änderung wieder das alte Setting aktiv sein soll.
 			if(typeof option_selected=="undefined"){option_selected=new Array();}
 			if(typeof option_selected[elem_id]=="undefined"){option_selected[elem_id]=$("#img_pos_sel_"+elem_id).val();}
-			if(element_nr==1 && value==0 && option_selected[elem_id]==3){option_selected[elem_id]=2;update_setup(img_pos_elem_text_id, option_selected[elem_id]);}
+			if(element_nr==1 && value==0 && (option_selected[elem_id]==3 || option_selected[elem_id]=="over-text")){option_selected[elem_id]=2;update_setup(img_pos_elem_text_id, option_selected[elem_id]);}
 			
 			//Wenn "unter Text" ausgewählt ist, werden die truncate Elemente ausgeblendet
 			if(element_nr==3 && value==0){$("#truncate_"+elem_id).hide();}//Kurztext -> Truncating deaktivieren
@@ -376,33 +433,87 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 				append_img_pos_option(elem_id,options_description[i],options_help[i],options_id[i],option_selected_text)
 			}
 			
+			$("#img_pos_sel_"+elem_id).append("<option value=over-text title=\"Text liegt auf dem Bild\">over text</option>");
+			if(option_selected[elem_id]=="over-text"){$("#img_pos_sel_"+elem_id).val("over-text");}
 			update_setup(element_text_id, rowsetup_id);
-			update_setup(img_pos_elem_text_id,$("#img_pos_sel_"+elem_id).val());
+			if($("#img_pos_sel_"+elem_id).val()=="over-text"){update_setup(img_pos_elem_text_id, 3);}
+			else{update_setup(img_pos_elem_text_id,$("#img_pos_sel_"+elem_id).val());}
 		}
 		
-		function img_pos_change(element_text_id,elem_id,img_setting,read_setting,kurztext_setting,parent_setting)
+		function layoutchange(element_text_id,elem_id)
 		{
-			update_setup(element_text_id,$('#img_pos_sel_'+elem_id).val());
+			update_setup(element_text_id,$('#layout_'+elem_id).val());
+		}
+
+		function img_pos_change(element_text_id,elem_id,img_setting,read_setting,kurztext_setting,parent_setting,over_text_id)
+		{
+			var picked=$('#img_pos_sel_'+elem_id).val();
+			if(picked=="over-text")
+			{
+				update_setup(element_text_id, 3);
+				var place=$("#over_text_place_"+elem_id).val();
+				if(!place || place=="false" || place=="0")
+				{
+					place="on";
+					$("#over_text_place_"+elem_id).val(place);
+					if(over_text_id){update_setup(over_text_id, place);}
+				}
+			}
+			else
+			{
+				update_setup(element_text_id, picked);
+				if(over_text_id){update_setup(over_text_id, "false");}
+				$("#over_text_place_"+elem_id).val("false");
+			}
 			if(typeof option_selected=="undefined"){option_selected=new Array();}
-			option_selected[elem_id]=$("#img_pos_sel_"+elem_id).val();
+			option_selected[elem_id]=picked;
 		
 			if(option_selected[elem_id]!=1 && option_selected[elem_id]!=4){$("#textwrap_"+elem_id).hide();}
 			if(option_selected[elem_id]==1 || option_selected[elem_id]==4){$("#textwrap_"+elem_id).show();}
 		
-			if(option_selected[elem_id]==3 || option_selected[elem_id]==6)
+			if(option_selected[elem_id]==3 || option_selected[elem_id]==6 || option_selected[elem_id]=="over-text")
 			{
 				$('#elementsetup_'+elem_id+"_2").attr('checked',true).attr("disabled", false);//Bild soll gezeigt werden
 				$('#elementsetup_'+elem_id+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read wird nicht ermöglicht
 				$('#elementsetup_'+elem_id+"_4").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Kurztext auch nicht
 				$('#elementsetup_'+elem_id+"_5").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Parent auch nicht
 			}
-			if(option_selected[elem_id]!=3 && option_selected[elem_id]!=6)
+			if(option_selected[elem_id]!=3 && option_selected[elem_id]!=6 && option_selected[elem_id]!="over-text")
 			{
 				$('#elementsetup_'+elem_id+"_2").attr('checked',1==img_setting).attr("disabled", false).next().css("color","#000000");//Bild soll gezeigt werden
 				$('#elementsetup_'+elem_id+"_3").attr('checked',1==read_setting).attr("disabled", false).next().css("color","#000000");//Read nicht
 				$('#elementsetup_'+elem_id+"_4").attr('checked',1==kurztext_setting).attr("disabled", false).next().css("color","#000000");//Kurztext auch nicht
 				$('#elementsetup_'+elem_id+"_5").attr('checked',1==parent_setting).attr("disabled", false).next().css("color","#000000");//Parent auch nicht
 			}
+			if(picked=="over-text" || $("#img_pos_sel_"+elem_id).attr("data-was-over")=="1"){location.reload();}
+		}
+
+		function over_text_image_place(elem_id, menu_id, over_text_id, place)
+		{
+			var raw=$("#over_text_place_"+elem_id).val() || "on";
+			var fallback="bottom-left";
+			var map={};
+			var positions=["top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right"];
+			if(positions.indexOf(raw)>=0){fallback=raw;}
+			var parts=raw.split(",");
+			for(var i=0;i<parts.length;i++)
+			{
+				var bits=parts[i].split(":");
+				if(bits.length==2 && positions.indexOf(bits[1])>=0){map[bits[0]]=bits[1];}
+			}
+			map[menu_id]=place;
+			var encoded=fallback;
+			for(var id in map)
+			{
+				if(map.hasOwnProperty(id)){encoded+=","+id+":"+map[id];}
+			}
+			$("#over_text_place_"+elem_id).val(encoded);
+			var box=$("#teaser_content_"+elem_id+" .teaser-over-image-pos[data-menu='"+menu_id+"']");
+			box.find("button").css("background","transparent");
+			box.find("button[data-place='"+place+"']").css("background","#8a8a8a");
+			var layer=box.closest("[name='teaser_box']").find(".teaser-over-text-layer");
+			layer.removeClass("teaser-over-top-left teaser-over-top teaser-over-top-right teaser-over-left teaser-over-center teaser-over-right teaser-over-bottom-left teaser-over-bottom teaser-over-bottom-right").addClass("teaser-over-"+place);
+			if(over_text_id){update_setup(over_text_id, encoded);}
 		}
 		
 		</script>
@@ -472,10 +583,10 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			<form method="post" target="_self" name="rowsetup_<?php echo $elem_id?>">
 				<div id="layoutsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
 					Layout<br />
-					<select id="layout_<?php echo $elem_id;?>" name="layout_<?php echo $elem_id?>" onchange="update_setup('<?php echo $teaser_setup_id[17]?>',$('#layout_<?php echo $elem_id;?>').val());">
+					<select id="layout_<?php echo $elem_id;?>" name="layout_<?php echo $elem_id?>" onchange="layoutchange('<?php echo $teaser_setup_id[17]?>','<?php echo $elem_id;?>');">
 						<?php while($menu_teaser_config_layout_r=mysql_fetch_assoc($menu_teaser_config_layout_q))
 						{?>
-							<option <?php if ($menu_teaser_config_layout_r['id']==$teaser_setup[17]){echo "selected";}?> value='<?php echo $menu_teaser_config_layout_r['id'];?>' title='<?php echo $menu_teaser_config_layout_r['help'];?>'><?php echo $menu_teaser_config_layout_r['description'];?></option>
+							<option <?php if ($menu_teaser_config_layout_r['id']==$teaser_setup[17]){echo "selected";}?> slider_mode='<?php echo $menu_teaser_config_layout_r['slider_mode'];?>' value='<?php echo $menu_teaser_config_layout_r['id'];?>' title='<?php echo $menu_teaser_config_layout_r['help'];?>'><?php echo $menu_teaser_config_layout_r['description'];?></option>
 						 <?php }?>
 					</select>
 					<div id="rollup_check_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
@@ -484,8 +595,11 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					<div id="thin_sep_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
 						<input id="thin_seperator_checkbox_<?php echo $elem_id;?>" type="checkbox" name="thin_seperator_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[19]=="true"){echo "checked";}?> title='Die separator werden mit geringerem Margin ausgegeben.' onclick="update_setup('<?php echo $teaser_setup_id[19];?>',$('#thin_seperator_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Schmale Trenner</input>
 					</div>
+					<div id="hover_zoom_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
+						<input id="hover_zoom_checkbox_<?php echo $elem_id;?>" type="checkbox" name="hover_zoom_checkbox_<?php echo $elem_id?>" <?php if (isset($teaser_setup[21]) && ($teaser_setup[21]=="true" || $teaser_setup[21]=="1")){echo "checked";}?> title='Beim Darüberfahren wird das Bild leicht vergrößert und abgedunkelt.' onclick="update_setup('<?php echo $teaser_setup_id[21];?>', this.checked ? 'true' : 'false')">Hover-Zoom</input>
+					</div>
 				</div>
-				<div id="rowsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:65px;" >
+				<div id="rowsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:110px;" >
 					Spalten-<br />
 					anzahl
 					<select id="spalten_<?php echo $elem_id;?>" name="spalten_<?php echo $elem_id?>" onchange="rowsetupchange('<?php echo $teaser_setup_id[1];?>','<?php echo $elem_id?>',options_allowed_rowsetup_id_<?php echo $elem_id;?>,options_description_<?php echo $elem_id;?>,options_help_<?php echo $elem_id;?>,options_id_<?php echo $elem_id;?>,'<?php echo $teaser_setup_id[6];?>')">
@@ -496,6 +610,14 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					</select>
 					<div id="textwrap_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:75px;" >
 						<input id="textwrap_checkbox_<?php echo $elem_id;?>" type="checkbox" name="textwrap_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[16]=="true"){echo "checked";}?> title='Anclicken, wenn der Text um das Bild fließen soll.' onclick="update_setup('<?php echo $teaser_setup_id[16];?>',$('#textwrap_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Text umfließen</input>
+					</div>
+					<div id="teaser_height_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:90px;" >
+						Höhe
+						<input id="teaser_height_scale_<?php echo $elem_id;?>" type="text" size="3" value="<?php echo htmlspecialchars((isset($teaser_setup[24]) && $teaser_setup[24]!=='') ? $teaser_setup[24] : '100', ENT_QUOTES, 'UTF-8');?>" title="Skaliert die Höhe des Teasers. 100 lässt die bisherige Höhe." onchange="update_setup('<?php echo $teaser_setup_id[24];?>',$('#teaser_height_scale_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
+					</div>
+					<div id="teaser_padding_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:90px;" >
+						Abstand unten
+						<input id="teaser_padding_bottom_<?php echo $elem_id;?>" type="text" size="3" value="<?php echo htmlspecialchars((isset($teaser_setup[25]) && $teaser_setup[25]!=='') ? $teaser_setup[25] : '0', ENT_QUOTES, 'UTF-8');?>" title="Abstand unter dem Teaser, in Pixel. Gilt für jedes Layout." onchange="update_setup('<?php echo $teaser_setup_id[25];?>',$('#teaser_padding_bottom_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
 					</div>
 				</div>
 				<div id="elementsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
@@ -583,13 +705,21 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 				<div style="clear:both; width:100%;height:1px;" class="trenner"></div>
 				<div id="img_pos_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:103px;" >
 					Bild Position
-					<select id="img_pos_sel_<?php echo $elem_id?>" onchange="img_pos_change('<?php echo $teaser_setup_id[6]?>','<?php echo $elem_id;?>','<?php echo $teaser_setup[2];?>','<?php echo $teaser_setup[3];?>','<?php echo $teaser_setup[4];?>','<?php echo $teaser_setup[5];?>');">
+					<?php
+					$teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
+					$teaser_over_place=isset($teaser_setup[26]) ? strtolower(trim((string)$teaser_setup[26])) : "false";
+					$teaser_over_text=($teaser_over_place!="" && $teaser_over_place!="false" && $teaser_over_place!="0");
+					if(!$teaser_over_text){$teaser_over_place="false";}
+					?>
+					<select id="img_pos_sel_<?php echo $elem_id?>" data-was-over="<?php echo $teaser_over_text ? '1' : '0';?>" onchange="img_pos_change('<?php echo $teaser_setup_id[6]?>','<?php echo $elem_id;?>','<?php echo $teaser_setup[2];?>','<?php echo $teaser_setup[3];?>','<?php echo $teaser_setup[4];?>','<?php echo $teaser_setup[5];?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>');">
 						<?php $img_pos_counter=0;
 						do 
 						{?> 
-							<option <?php if ($menu_teaser_config_img_pos_r[$img_pos_counter]['id']==$teaser_setup[6]){echo "selected";}?> value='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['id'];?>' title='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['help'];?>'><?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['description'];?></option>
+							<option <?php if (!$teaser_over_text && $menu_teaser_config_img_pos_r[$img_pos_counter]['id']==$teaser_setup[6]){echo "selected";}?> value='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['id'];?>' title='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['help'];?>'><?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['description'];?></option>
 						 <?php $img_pos_counter=$img_pos_counter+1;} while($img_pos_counter<count($menu_teaser_config_img_pos_r))?>
+						<option value="over-text" title="Text liegt auf dem Bild" <?php if ($teaser_over_text){echo "selected";}?>>over text</option>
 					</select>
+					<input type="hidden" id="over_text_place_<?php echo $elem_id;?>" value="<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8');?>">
 				</div>
 				<script>
 					if(document.getElementById("elementsetup_<?php echo $elem_id."_2";?>").checked==false){$("#img_pos_"+<?php echo $elem_id;?>).hide();}

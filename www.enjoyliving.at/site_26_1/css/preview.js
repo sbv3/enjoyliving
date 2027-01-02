@@ -7,20 +7,41 @@
 		nav.classList.toggle("is-open", open);
 		document.body.classList.toggle("el-menu-open", open);
 		toggle.setAttribute("aria-expanded", open ? "true" : "false");
+		toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü");
 		updateHeaderRadius();
+	}
+	function syncMenuClip() {
+		if (!channelList) return;
+		var page = document.querySelector(".el-page");
+		var clip = document.getElementById("el-menu-clip");
+		if (window.innerWidth >= 980) {
+			if (!clip) {
+				clip = document.createElement("div");
+				clip.id = "el-menu-clip";
+				clip.className = "el-menu-clip";
+				document.body.appendChild(clip);
+			}
+			if (channelList.parentNode !== clip) clip.appendChild(channelList);
+			if (page) {
+				var rect = page.getBoundingClientRect();
+				clip.style.left = rect.left + "px";
+				clip.style.width = Math.min(1350, rect.width) + "px";
+				document.documentElement.style.setProperty("--el-bar-left", rect.left + "px");
+			}
+			return;
+		}
+		if (clip) {
+			if (channelList.parentNode === clip) document.body.appendChild(channelList);
+			clip.remove();
+		}
+		document.documentElement.style.removeProperty("--el-bar-left");
 	}
 	function placeMenu() {
 		if (!nav || !channelList) return;
-		var headerBar = document.querySelector(".el-header");
 		var actions = document.querySelector(".el-header-actions");
-		if (window.innerWidth < 1220) {
-			if (channelList.parentNode !== document.body) document.body.appendChild(channelList);
-			if (actions && actions.parentNode !== channelList) channelList.insertBefore(actions, channelList.firstChild);
-		} else {
-			if (actions && headerBar && actions.parentNode !== headerBar) headerBar.appendChild(actions);
-			if (channelList.parentNode !== nav) nav.appendChild(channelList);
-			setMenuOpen(false);
-		}
+		if (window.innerWidth < 980 && channelList.parentNode !== document.body) document.body.appendChild(channelList);
+		syncMenuClip();
+		if (actions && actions.parentNode !== channelList) channelList.insertBefore(actions, channelList.firstChild);
 	}
 	if (toggle && nav) {
 		placeMenu();
@@ -75,14 +96,23 @@
 	var searchToggle = document.getElementById("el-search-toggle");
 	var searchField = document.getElementById("el-search-field");
 	var header = document.querySelector(".el-header");
+	function syncWideMenu() {
+		if (!header) return;
+		syncMenuClip();
+		if (window.innerWidth < 980) return;
+		var page = document.querySelector(".el-page");
+		var rect = (page || header).getBoundingClientRect();
+		document.documentElement.style.setProperty("--el-bar-left", rect.left + "px");
+	}
 	function updateHeaderRadius() {
 		if (!header) return;
-		var menuOpen = document.body.classList.contains("el-menu-open") && window.innerWidth < 1220;
-		if (menuOpen) {
+		var menuOpen = document.body.classList.contains("el-menu-open");
+		if (menuOpen && window.innerWidth < 980) {
 			header.style.borderRadius = "0 0 7px 0";
 			return;
 		}
 		header.style.borderRadius = "0 0 7px 7px";
+		syncWideMenu();
 	}
 	updateHeaderRadius();
 	window.addEventListener("scroll", updateHeaderRadius, { passive: true });
@@ -127,25 +157,7 @@
 			if (idleActions) idleActions.classList.remove("is-search-tight");
 			return;
 		}
-		if (window.innerWidth < 1220) {
-			fitPhoneSearch();
-			return;
-		}
-		var channels = document.querySelectorAll(".el-channel a");
-		var last = channels.length ? channels[channels.length - 1] : null;
-		var nav = document.querySelector(".el-nav");
-		if (!last) return;
-		var gap = 12;
-		var available = Math.floor(searchToggle.getBoundingClientRect().left - last.getBoundingClientRect().right - gap);
-		var width = Math.max(72, Math.min(168, available));
-		searchField.style.width = width + "px";
-		if (nav) {
-			var overflow = last.getBoundingClientRect().right - nav.getBoundingClientRect().right;
-			if (overflow > 0) {
-				width = Math.max(72, width - Math.ceil(overflow) - 4);
-				searchField.style.width = width + "px";
-			}
-		}
+		fitPhoneSearch();
 	}
 	if (searchForm && searchToggle && searchField) {
 		searchToggle.addEventListener("click", function () {
