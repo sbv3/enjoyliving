@@ -19,6 +19,22 @@ require_once(__DIR__ . '/mysql_shim.php');
 <?php
 
 
+if (!function_exists('enjoyliving_request_global_value')) {
+  function enjoyliving_request_global_value($val) {
+    if (is_array($val)) {
+      $normalized = array();
+      foreach ($val as $k => $v) {
+        $normalized[$k] = enjoyliving_request_global_value($v);
+      }
+      return $normalized;
+    }
+    if (!is_string($val)) {
+      return $val;
+    }
+    return get_magic_quotes_gpc() ? $val : addslashes($val);
+  }
+}
+
 if (! isset($PXM_REG_GLOB)) {
 
   $PXM_REG_GLOB = 1;
@@ -26,7 +42,7 @@ if (! isset($PXM_REG_GLOB)) {
   if (! ini_get('register_globals')) {
     foreach (array_merge($_GET, $_POST) as $key => $val) {
       global $$key;
-      $$key = (get_magic_quotes_gpc()) ? $val : addslashes($val);
+      $$key = enjoyliving_request_global_value($val);
     }
   }
 /*  if (! get_magic_quotes_gpc()) {
@@ -183,7 +199,7 @@ function find_googleurl($menu_id,$site_id_in=null){
 	if (isset($cache[$key])) { return $cache[$key]; }
 	$googleurl_query=mysql_query("select googleurl from googleurl where menu_id='$menu_id' and site_id=$site_id order by create_date desc limit 1") or die ("1".mysql_error());
 	$googleurl_result=mysql_fetch_row($googleurl_query);
-	$googleurl=$googleurl_result[0];
+	$googleurl=($googleurl_result && isset($googleurl_result[0])) ? $googleurl_result[0] : '';
 	$cache[$key] = $testpfad.$googleurl;
 	return $cache[$key];
 }
@@ -325,8 +341,8 @@ if(function_exists('update_menu_select_cache')){} else
 						
 			$sibling_query_prep1_q=mysql_query("select pfad, level from menu_hierarchy where menu_id=$parent_id and site_id=$site_id order by sort");
 			$sibling_query_prep1_r=mysql_fetch_assoc($sibling_query_prep1_q);
-			$parent_pfad=$sibling_query_prep1_r['pfad'];
-			$parent_level=$sibling_query_prep1_r['level'];
+			$parent_pfad=($sibling_query_prep1_r && isset($sibling_query_prep1_r['pfad'])) ? $sibling_query_prep1_r['pfad'] : null;
+			$parent_level=($sibling_query_prep1_r && isset($sibling_query_prep1_r['level'])) ? $sibling_query_prep1_r['level'] : 0;
 			
 			if($parent_pfad != NULL)
 			{ 

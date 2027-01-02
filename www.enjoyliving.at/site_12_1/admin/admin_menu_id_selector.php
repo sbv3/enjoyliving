@@ -1,4 +1,7 @@
-<?php session_start();
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
 require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 if(test_right($_SESSION['user'],"enter_page_content")!="true")
 	{
@@ -16,6 +19,37 @@ if(test_right($_SESSION['user'],"enter_page_content")!="true")
 
 <?php
 $adminpath=$_SERVER['DOCUMENT_ROOT'];
+$target = isset($target) ? $target : '';
+$task = isset($task) ? $task : '';
+$mode = isset($mode) ? $mode : '';
+$suche = isset($suche) ? $suche : '';
+$element_id = isset($element_id) ? $element_id : '';
+$used_site_id = isset($used_site_id) ? $used_site_id : '';
+$source_site_id = isset($source_site_id) ? $source_site_id : '';
+$menu_pfad_ids_imploded = isset($menu_pfad_ids_imploded) ? $menu_pfad_ids_imploded : '';
+$selected_menu_ids_in_imploded = isset($selected_menu_ids_in_imploded) ? $selected_menu_ids_in_imploded : '';
+$selected_menu_ids_stored_imploded = isset($selected_menu_ids_stored_imploded) ? $selected_menu_ids_stored_imploded : '';
+$incl_subseiten = isset($incl_subseiten) ? $incl_subseiten : 1;
+$number_last_created = isset($number_last_created) ? $number_last_created : 0;
+$return = isset($return) ? $return : '';
+$depth = isset($depth) ? $depth : 0;
+$menu_pfad_add_id = isset($menu_pfad_add_id) ? $menu_pfad_add_id : '';
+$menu_pfad_remove = isset($menu_pfad_remove) ? $menu_pfad_remove : '';
+$goto_id = isset($goto_id) ? $goto_id : '';
+$remove_id = isset($remove_id) ? $remove_id : '';
+$selected_menu_ids_out = (isset($selected_menu_ids_out) && is_array($selected_menu_ids_out)) ? $selected_menu_ids_out : array();
+$selected_menu_ids_in = (isset($selected_menu_ids_in) && is_array($selected_menu_ids_in)) ? $selected_menu_ids_in : array();
+$selected_menu_ids_stored = array();
+$used_menu_ids = array();
+$show_menu_result = array();
+$show_stored_details_result = array();
+$totalRows_show_stored_details = 0;
+$hide = array();
+$menu_pfad_ids = array();
+$all_menus = array();
+$non_shareable = array();
+$subseitenstring = '';
+$user = isset($user) ? $user : (isset($_SESSION['user']) ? $_SESSION['user'] : '');
 ?>
 <script type="text/javascript">
 
@@ -68,6 +102,8 @@ function remove_menus(menu_ids_remove,element_id,task,site_id_in) {
 function show_menu_result($target,$used_site_id,$site_id,$mode,$suche,$menu_pfad_ids,$task,$number_last_created)
 {
 	global $incl_subseiten;
+	$subseitenstring = '';
+	$show_menu_result = array();
 	if($incl_subseiten==0){$subseitenstring=" and search_type !='Subseiten'";}
 	
 	if($target=="menu_pool"){
@@ -130,6 +166,7 @@ else
 	if($target=="menu_pool"){$submit_label="Menupunkt mit der ID: ";if($used_site_id==""){$used_site_id=$source_site_id;}}else{$submit_label="Element mit der ID: ";if($used_site_id==""){$used_site_id=$site_id;}}
 	
 	$used_menu_ids_q=mysql_query("select menu_id from menu_hierarchy where site_id=$site_id");//lädt alle menu_ids rein, die überhaupt in dem Magazin existieren.
+	$used_menu_ids = array();
 	while(($used_menu_ids[] = mysql_fetch_assoc($used_menu_ids_q)) || array_pop($used_menu_ids)); 
 
 	$menu_pfad_ids=explode('|',$menu_pfad_ids_imploded);
@@ -203,7 +240,7 @@ else
 		elseif($task=="add_to_pool"){
 	//		echo "G";
 			$task="";
-			if($selected_menu_ids_out!=""){
+			if(!empty($selected_menu_ids_out)){
 	//			echo "H";
 				if($selected_menu_ids_stored_imploded!=""){
 	//				echo "I";
@@ -223,7 +260,7 @@ else
 			}
 		}
 		elseif($task=="remove_from_store"){
-			if($selected_menu_ids_in!=""){
+			if(!empty($selected_menu_ids_in)){
 				$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
 				$selected_menu_ids_stored=explode ('|',$selected_menu_ids_stored_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
 			}
@@ -232,12 +269,12 @@ else
 			
 		elseif($task=="submit_selection"){
 			$task="";
-			if($selected_menu_ids_in[0]==""){
+			if(isset($selected_menu_ids_in[0]) && $selected_menu_ids_in[0]==""){
 			unset($selected_menu_ids_in[0]);
 			$selected_menu_ids_in=array_values($selected_menu_ids_in);
 			}
 	
-			if($selected_menu_ids_in!=""){
+			if(!empty($selected_menu_ids_in)){
 			$selected_menu_ids_in=explode ('|',$selected_menu_ids_in_imploded);//hier wird eine eventuell übergebene Variable wieder als array aufgebaut.
 			$selected_menu_ids_in=array_values($selected_menu_ids_in);
 			}
@@ -406,14 +443,14 @@ else
 	<tr>
 	<?php
 		
-	if(count($selected_menu_ids_in)==0 or $selected_menu_ids_in=="|" or $selected_menu_ids_in=="")
+	if(!is_array($selected_menu_ids_in) || count($selected_menu_ids_in)==0 || $selected_menu_ids_in=="|" || $selected_menu_ids_in=="")
 	{
 	//	echo "M"; 
 		$selected_menu_ids_in=array();
 	}
-	if(count($selected_menu_ids_stored)==0 or $selected_menu_ids_stored=="|" or $selected_menu_ids_stored==""){
+	if(!is_array($selected_menu_ids_stored) || count($selected_menu_ids_stored)==0 || $selected_menu_ids_stored=="|" || $selected_menu_ids_stored==""){
 	//	echo "N"; 
-		if(count($selected_menu_ids_in)==0 or $selected_menu_ids_in=="|" or $selected_menu_ids_in=="")
+		if(!is_array($selected_menu_ids_in) || count($selected_menu_ids_in)==0 || $selected_menu_ids_in=="|" || $selected_menu_ids_in=="")
 			{
 	//			echo "O"; 
 				$selected_menu_ids_stored=array();
@@ -449,7 +486,7 @@ else
 	//	echo "<br> welche ist die nächste id: "; echo $menu_pfad_ids[$i];
 	$i=1;
 	do{
-		if($menu_pfad_ids[$i]!=""){?>
+		if(isset($menu_pfad_ids[$i]) && $menu_pfad_ids[$i]!=""){?>
 			<td width='200px'>
 				<?php
 	//			echo "<br>welche pfad_id ist hier drinnen: "; echo $menu_pfad_ids[$i];
@@ -529,7 +566,7 @@ else
 			<?php
 		}
 		$i=$i+1;
-	} while ($menu_pfad_ids[$i]!="");
+	} while (isset($menu_pfad_ids[$i]) && $menu_pfad_ids[$i]!="");
 	//echo "<br>hier kommen die neuen Anhänge dran";
 	
 	if($totalRows_avail_menu_query > 0){?>
@@ -597,6 +634,7 @@ else
 				$show_stored_details=mysql_query("SELECT menu.id, menu.description, menu.pagetype, menu.search_type, menu_hierarchy.active_startdate, menu_hierarchy.active_enddate, menu_hierarchy.active, menu_hierarchy.display FROM menu, menu_hierarchy where site_id=$used_site_id and menu.id=menu_hierarchy.menu_id and menu_hierarchy.menu_id in ($show_selected_menu_ids_stored_imploded) order by find_in_set(menu.id,'$show_selected_menu_ids_stored_imploded')") or die ("show_stored_details: ".mysql_error());}
 
 			$totalRows_show_stored_details = mysql_num_rows($show_stored_details);
+			$show_stored_details_result = array();
 			while(($show_stored_details_result[] = mysql_fetch_assoc($show_stored_details)) || array_pop($show_stored_details_result));
 		}
 	}
@@ -625,27 +663,28 @@ else
 					<tbody>
 						<?php 
 						for ($i=0;$i <$totalRows_show_menu;++$i){
-							for($ii=0;$ii<count($show_stored_details_result)+1;++$ii)
+							for($ii=0;$ii<count($show_stored_details_result);++$ii)
 							{
-								if($show_menu_result[$i]['id']==$show_stored_details_result[$ii]['id']){$hide[$i]="pos";}
+								if(isset($show_stored_details_result[$ii]['id']) && $show_menu_result[$i]['id']==$show_stored_details_result[$ii]['id']){$hide[$i]="pos";}
 							}
 							if($target=="menu_pool"){
-								for($iii=0;$iii<count($used_menu_ids)+1;++$iii){if($show_menu_result[$i]['id']==$used_menu_ids[$iii]['menu_id'] and $hide[$i]!="pos"){$hide[$i]="pos2";}}
+								for($iii=0;$iii<count($used_menu_ids);++$iii){if(isset($used_menu_ids[$iii]['menu_id']) && $show_menu_result[$i]['id']==$used_menu_ids[$iii]['menu_id'] && (!isset($hide[$i]) || $hide[$i]!="pos")){$hide[$i]="pos2";}}
 								
 								$non_shareble_test_id=$show_menu_result[$i]['id'];
 								$non_shareable_q=mysql_query("select sum(block_sharing) as Anz from element, element_layout where menu_id in ('$non_shareble_test_id') and element.element_layout_id=element_layout.id");
 								$non_shareable_r=mysql_fetch_assoc($non_shareable_q);
-								if($non_shareable_r['Anz']>0 and $hide[$i]!="pos" and $hide[$i]!="pos2"){$hide[$i]="pos3";}
+								if($non_shareable_r && $non_shareable_r['Anz']>0 && (!isset($hide[$i]) || ($hide[$i]!="pos" && $hide[$i]!="pos2"))){$hide[$i]="pos3";}
 							}
 							
 							///ENDE der for-Schleife wo alle gewählten durchgecheckt werden
-							if($hide[$i]=="pos" or $hide[$i]=="pos2" or $hide[$i]=="pos3"){$color="#999999";}else{$color="#000000";}
+							$hide_state = isset($hide[$i]) ? $hide[$i] : '';
+							if($hide_state=="pos" or $hide_state=="pos2" or $hide_state=="pos3"){$color="#999999";}else{$color="#000000";}
 							?>
 							<tr style="color:<?php echo $color;?>">
 								<td style="width:70px; text-align:center;"> <input type="checkbox" 
-									<?php if($hide[$i]=="pos"){echo "disabled checked title='Diese Seite ist bereits ausgewählt.'";} 
-									if($hide[$i]=="pos2"){echo "disabled checked title='Diese Seite wird an anderer Stelle des Magazins bereits verwendet.'";}
-									if($hide[$i]=="pos3"){echo "disabled checked title='Diese Seite verwendet ein un-shareable Element.'";} ?>
+									<?php if($hide_state=="pos"){echo "disabled checked title='Diese Seite ist bereits ausgewählt.'";} 
+									if($hide_state=="pos2"){echo "disabled checked title='Diese Seite wird an anderer Stelle des Magazins bereits verwendet.'";}
+									if($hide_state=="pos3"){echo "disabled checked title='Diese Seite verwendet ein un-shareable Element.'";} ?>
 									name="selected_menu_ids_out[]" value="<?php echo $show_menu_result[$i]['id'];?>" onClick="document.forms['form_show_menu_result'].submit()"/> 
 								</td>
 								<td style="width:60px; text-align:right;">
