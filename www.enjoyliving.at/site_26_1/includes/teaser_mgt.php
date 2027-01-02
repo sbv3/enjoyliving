@@ -41,7 +41,20 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 .teaser-carousel-arrow { display:block; width:9px; height:9px; margin:0 auto; border-top:1px solid #fff; border-right:1px solid #fff; }
 .teaser-carousel-prev .teaser-carousel-arrow { transform: rotate(-135deg); margin-left:14px; }
 .teaser-carousel-next .teaser-carousel-arrow { transform: rotate(45deg); margin-right:14px; }
+.teaser-unter-text .grey { display: none; }
+.teaser-unter-text a.teaser_einleitung_grey {
+  color: #ffffff !important;
+  font-family: "Roboto Serif", "Times New Roman", serif !important;
+  font-stretch: condensed;
+  font-weight: 600;
+  font-size: calc(var(--teaser-overlay-size, 22px) * var(--teaser-height-scale, 1)) !important;
+  line-height: 1 !important;
+  text-decoration: none;
+}
 </style>
+<?php if (empty($GLOBALS['teaser_overlay_font_loaded'])) { $GLOBALS['teaser_overlay_font_loaded'] = true; ?>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wdth,wght@75,600&display=swap" />
+<?php } ?>
 
 <?php
 // Accumulators for teasers on this page; init empty on first use (PHP 8).
@@ -325,7 +338,8 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 			background-position:0 -12px;
 		}
 	</style>
-<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
+<?php $teaser_overlay_size=max(18, round($teaser_clipping_height*0.16)); ?>
+<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($teaser_img_pos_r['text_overlaps']==1) ? 'teaser-unter-text ' : '';?><?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;--teaser-overlay-size:<?php echo intval($teaser_overlay_size);?>px;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>
@@ -452,7 +466,6 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 										<div id="texte_container" style=' <?php echo $texte_container_style;?>'>
 											<?php if($teaser_img_pos_r['text_overlaps']==1){?>
 												<div name="grey"style="position:absolute;bottom:0px;padding-bottom:5px;padding-right:5px; padding-left:5px; padding-top:2px; width:<?php echo $teaser_containerwidth[$elem_id]-10;?>px">
-												<div class="grey"></div>
 											<?php }?>
 											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1){echo "position:relative;";}?>">
 												<?php if($teaser_head!="")
