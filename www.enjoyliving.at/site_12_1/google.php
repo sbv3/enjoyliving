@@ -114,14 +114,26 @@ foreach ($paths as $row) {
 	);
 }
 
-echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+$xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+$xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($entries as $entry) {
-	echo "  <url>\n";
-	echo '    <loc>' . htmlspecialchars($entry['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</loc>\n";
+	$xml .= "  <url>\n";
+	$xml .= '    <loc>' . htmlspecialchars($entry['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</loc>\n";
 	if (!empty($entry['lastmod'])) {
-		echo '    <lastmod>' . htmlspecialchars($entry['lastmod'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</lastmod>\n";
+		$xml .= '    <lastmod>' . htmlspecialchars($entry['lastmod'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</lastmod>\n";
 	}
-	echo "  </url>\n";
+	$xml .= "  </url>\n";
 }
-echo '</urlset>' . "\n";
+$xml .= '</urlset>' . "\n";
+
+# Keep a static file for the public EnjoyLiving sitemap URL.
+# Search Console fetches /sitemap.xml directly, without running PHP.
+if ($host === 'www.enjoyliving.at' && count($entries) > 0) {
+	$target = $doc_root . '/sitemap.xml';
+	$tmp = $target . '.tmp';
+	if (@file_put_contents($tmp, $xml, LOCK_EX) !== false) {
+		@rename($tmp, $target);
+	}
+}
+
+echo $xml;
