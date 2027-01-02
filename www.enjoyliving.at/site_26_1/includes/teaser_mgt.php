@@ -41,29 +41,40 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
 .teaser-carousel-arrow { display:block; width:9px; height:9px; margin:0 auto; border-top:1px solid #fff; border-right:1px solid #fff; }
 .teaser-carousel-prev .teaser-carousel-arrow { transform: rotate(-135deg); margin-left:14px; }
 .teaser-carousel-next .teaser-carousel-arrow { transform: rotate(45deg); margin-right:14px; }
-.teaser-unter-text .grey { display: none; }
-.teaser-unter-text [name="grey"] {
-  left: 0;
-  right: 0;
-  width: auto !important;
+.teaser-over-text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
   box-sizing: border-box;
   container-type: inline-size;
+  pointer-events: none;
 }
-.teaser-unter-text a.teaser_einleitung_grey {
+.teaser-over-text-layer a.teaser-over-text-title {
+  pointer-events: auto;
   display: block;
   max-width: 100%;
   color: #ffffff !important;
-  font-family: "Roboto Serif", "Times New Roman", serif !important;
-  font-stretch: condensed;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif !important;
+  font-style: italic;
   font-weight: 600;
   font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1)), 10cqi) !important;
   line-height: 1 !important;
   overflow-wrap: break-word;
   text-decoration: none;
 }
+.teaser-over-top-left { align-items: flex-start; justify-content: flex-start; padding: 0.55em 0 0 0.35em; text-align: left; }
+.teaser-over-top { align-items: flex-start; justify-content: center; padding: 0.55em 0 0 0; text-align: center; }
+.teaser-over-top-right { align-items: flex-start; justify-content: flex-end; padding: 0.55em 0.35em 0 0; text-align: right; }
+.teaser-over-left { align-items: center; justify-content: flex-start; padding: 0 0 0 0.35em; text-align: left; }
+.teaser-over-center { align-items: center; justify-content: center; padding: 0; text-align: center; }
+.teaser-over-right { align-items: center; justify-content: flex-end; padding: 0 0.35em 0 0; text-align: right; }
+.teaser-over-bottom-left { align-items: flex-end; justify-content: flex-start; padding: 0 0 0.55em 0.35em; text-align: left; }
+.teaser-over-bottom { align-items: flex-end; justify-content: center; padding: 0 0 0.55em 0; text-align: center; }
+.teaser-over-bottom-right { align-items: flex-end; justify-content: flex-end; padding: 0 0.35em 0.55em 0; text-align: right; }
 </style>
 <?php if (empty($GLOBALS['teaser_overlay_font_loaded'])) { $GLOBALS['teaser_overlay_font_loaded'] = true; ?>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wdth,wght@75,600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" />
 <?php } ?>
 
 <?php
@@ -109,6 +120,7 @@ if(!isset($texts[22])){$texts[22]="";}//unused slider shown
 if(!isset($texts[23])){$texts[23]="";}//unused slider total
 if(!isset($texts[24]) || $texts[24]==""){$texts[24]="100";}//height scale
 if(!isset($texts[25]) || $texts[25]==""){$texts[25]="0";}//bottom padding
+if(!isset($texts[26]) || $texts[26]==""){$texts[26]="false";}//over text placement
 if(isset($texts_sort) && is_array($texts_sort))
 {
 	foreach($texts_sort as $teaser_text_index=>$teaser_text_sort)
@@ -116,11 +128,12 @@ if(isset($texts_sort) && is_array($texts_sort))
 		if(intval($teaser_text_sort)==210 && isset($texts[$teaser_text_index])){$texts[21]=$texts[$teaser_text_index];}
 		if(intval($teaser_text_sort)==240 && isset($texts[$teaser_text_index])){$texts[24]=$texts[$teaser_text_index];}
 		if(intval($teaser_text_sort)==250 && isset($texts[$teaser_text_index])){$texts[25]=$texts[$teaser_text_index];}
+		if(intval($teaser_text_sort)==260 && isset($texts[$teaser_text_index])){$texts[26]=$texts[$teaser_text_index];}
 	}
 }
 if(isset($elem_id) && intval($elem_id)>0)
 {
-	$teaser_extra_q=mysql_query("select text, sort from element_content_text where element_id='".intval($elem_id)."' and sort in (210,240,250)");
+	$teaser_extra_q=mysql_query("select text, sort from element_content_text where element_id='".intval($elem_id)."' and sort in (210,240,250,260)");
 	if($teaser_extra_q)
 	{
 		while($teaser_extra_r=mysql_fetch_assoc($teaser_extra_q))
@@ -128,6 +141,7 @@ if(isset($elem_id) && intval($elem_id)>0)
 			if(intval($teaser_extra_r['sort'])==210){$texts[21]=$teaser_extra_r['text'];}
 			if(intval($teaser_extra_r['sort'])==240){$texts[24]=$teaser_extra_r['text'];}
 			if(intval($teaser_extra_r['sort'])==250){$texts[25]=$teaser_extra_r['text'];}
+			if(intval($teaser_extra_r['sort'])==260){$texts[26]=$teaser_extra_r['text'];}
 		}
 	}
 }
@@ -173,6 +187,9 @@ $teaser_height_factor=$teaser_height_scale/100;
 $teaser_padding_bottom=intval($texts[25]);
 if($teaser_padding_bottom<0){$teaser_padding_bottom=0;}
 if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
+$teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
+$teaser_over_place=strtolower(trim((string)$texts[26]));
+$teaser_over_text=in_array($teaser_over_place, $teaser_over_positions, true);
 
 ?>
 <?php
@@ -349,7 +366,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 		}
 	</style>
 <?php $teaser_overlay_size=max(22, round($teaser_clipping_height*0.18)); ?>
-<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($teaser_img_pos_r['text_overlaps']==1) ? 'teaser-unter-text ' : '';?><?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;--teaser-overlay-size:<?php echo intval($teaser_overlay_size);?>px;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
+<div id="teaser_content_<?php echo $elem_id;?>" class="<?php echo $teaser_hover_zoom ? 'teaser-hover-zoom ' : '';?>teaser-neu-height <?php echo ($teaser_over_text && $teaser_img_pos_r['text_overlaps']==1) ? 'teaser-over-text ' : '';?><?php echo ($menu_teaser_layout_is_slider==1) ? 'teaser-neu-slider' : '';?><?php echo !empty($teaser_slider_needs_nav) ? ' teaser-neu-carousel' : '';?>" style="--teaser-shown:<?php echo intval($teaser_group_size);?>;--teaser-height-scale:<?php echo htmlspecialchars((string)$teaser_height_factor, ENT_QUOTES, 'UTF-8');?>;--teaser-overlay-size:<?php echo intval($teaser_overlay_size);?>px;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>
@@ -474,10 +491,13 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 									}?>
 									
 										<div id="texte_container" style=' <?php echo $texte_container_style;?>'>
-											<?php if($teaser_img_pos_r['text_overlaps']==1){?>
+											<?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){?>
+												<div class="teaser-over-text-layer teaser-over-<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8'); ?>">
+											<?php }elseif($teaser_img_pos_r['text_overlaps']==1){?>
 												<div name="grey"style="position:absolute;bottom:0px;padding-bottom:5px;padding-right:5px; padding-left:5px; padding-top:2px; width:<?php echo $teaser_containerwidth[$elem_id]-10;?>px">
+												<div class="grey"></div>
 											<?php }?>
-											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1){echo "position:relative;";}?>">
+											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1 && !$teaser_over_text){echo "position:relative;";}?>">
 												<?php if($teaser_head!="")
 												{?>
 													<?php if($parent_needed==1){?>
@@ -485,7 +505,7 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 														<br>
 													<?php }?>
 													
-													<a href='<?php echo $teaser_url;?>' <?php if($teaser_img_pos_r['text_overlaps']==1){echo "class='".$clipping_box_r['textbox_style_head_grey']."'";}else{echo "class='".$clipping_box_r['textbox_style_head']."'";}?>><?php echo $teaser_head;?></a>
+													<a href='<?php echo $teaser_url;?>' <?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){echo "class='teaser-over-text-title'";}elseif($teaser_img_pos_r['text_overlaps']==1){echo "class='".$clipping_box_r['textbox_style_head_grey']."'";}else{echo "class='".$clipping_box_r['textbox_style_head']."'";}?>><?php echo $teaser_head;?></a>
 													
 													<?php if($einleitung_needed==1){?>
 														<div style='height:1px;'>&nbsp;</div>

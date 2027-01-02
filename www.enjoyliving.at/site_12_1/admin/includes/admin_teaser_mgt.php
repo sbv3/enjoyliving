@@ -28,7 +28,40 @@ require_once($_SERVER['DOCUMENT_ROOT']."Connections/usrdb_enjftfxb2_12_1.php");
   opacity: 0.6; /* Netscape 7.2+, Firefox, Safari 2+, Opera 9 */
   min-height: 1px; /* to trigger hasLayout in IE7 */
 }
+.teaser-over-text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  box-sizing: border-box;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.teaser-over-text-layer .teaser-over-text-title,
+.teaser-over-text-layer a.teaser-over-text-title {
+  pointer-events: auto;
+  display: block;
+  max-width: 100%;
+  color: #ffffff !important;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif !important;
+  font-style: italic;
+  font-weight: 600;
+  font-size: min(calc(var(--teaser-overlay-size, 24px) * var(--teaser-height-scale, 1)), 10cqi) !important;
+  line-height: 1 !important;
+  overflow-wrap: break-word;
+  text-decoration: none;
+}
+.teaser-over-top-left { align-items: flex-start; justify-content: flex-start; padding: 0.55em 0 0 0.35em; text-align: left; }
+.teaser-over-top { align-items: flex-start; justify-content: center; padding: 0.55em 0 0 0; text-align: center; }
+.teaser-over-top-right { align-items: flex-start; justify-content: flex-end; padding: 0.55em 0.35em 0 0; text-align: right; }
+.teaser-over-left { align-items: center; justify-content: flex-start; padding: 0 0 0 0.35em; text-align: left; }
+.teaser-over-center { align-items: center; justify-content: center; padding: 0; text-align: center; }
+.teaser-over-right { align-items: center; justify-content: flex-end; padding: 0 0.35em 0 0; text-align: right; }
+.teaser-over-bottom-left { align-items: flex-end; justify-content: flex-start; padding: 0 0 0.55em 0.35em; text-align: left; }
+.teaser-over-bottom { align-items: flex-end; justify-content: center; padding: 0 0 0.55em 0; text-align: center; }
+.teaser-over-bottom-right { align-items: flex-end; justify-content: flex-end; padding: 0 0.35em 0.55em 0; text-align: right; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" />
 
 <?php
 
@@ -121,6 +154,7 @@ if(!isset($texts[22])){$texts[22]="";}//slider shown
 if(!isset($texts[23])){$texts[23]="";}//slider total
 if(!isset($texts[24]) || $texts[24]==""){$texts[24]="100";}//height scale
 if(!isset($texts[25]) || $texts[25]==""){$texts[25]="0";}//bottom padding
+if(!isset($texts[26]) || $texts[26]==""){$texts[26]="false";}//over text placement
 
 $img_needed=$texts[2];
 $lesen_flag_needed=$texts[3];
@@ -316,8 +350,15 @@ if($teaser_img_pos_r['text_overlaps']==1){$img_needed=1;$parent_needed=0;$einlei
 $teaser_padding_bottom=intval($texts[25]);
 if($teaser_padding_bottom<0){$teaser_padding_bottom=0;}
 if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
+$teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
+$teaser_over_place=strtolower(trim((string)$texts[26]));
+$teaser_over_text=in_array($teaser_over_place, $teaser_over_positions, true);
+$teaser_height_scale=intval($texts[24]);
+if($teaser_height_scale<50){$teaser_height_scale=50;}
+if($teaser_height_scale>200){$teaser_height_scale=200;}
+$teaser_overlay_size=max(22, round($teaser_clipping_height*0.18));
 ?>
-<div id="teaser_content_<?php echo $elem_id;?>" style="padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
+<div id="teaser_content_<?php echo $elem_id;?>" style="--teaser-height-scale:<?php echo htmlspecialchars((string)($teaser_height_scale/100), ENT_QUOTES, 'UTF-8');?>;--teaser-overlay-size:<?php echo intval($teaser_overlay_size);?>px;padding-bottom:<?php echo intval($teaser_padding_bottom);?>px;">
 	<?php
 	if($menu_teaser_layout_is_slider>0)
 	{?>
@@ -676,17 +717,19 @@ if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
 									}
 									?>
 									<div id="texte_container" style=' <?php echo $texte_container_style;?>'>
-										<?php if($teaser_img_pos_r['text_overlaps']==1){?>
+										<?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){?>
+											<div class="teaser-over-text-layer teaser-over-<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8'); ?>">
+										<?php }elseif($teaser_img_pos_r['text_overlaps']==1){?>
 											<div name="grey"style="position:absolute;bottom:0px;padding-bottom:5px;padding-right:5px; padding-left:5px; padding-top:2px; width:<?php echo $teaser_containerwidth[$elem_id]-10;?>px">
 											<div class="grey"></div>
 										<?php }?>
-										<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1){echo "position:relative;";}?>">
+										<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1 && !$teaser_over_text){echo "position:relative;";}?>">
 											<?php if($parent_needed==1){?>
 												<a href='<?php echo $teaser_parent_url;?>' class="teaser_parent"><?php echo $teaser_parent_description;?></a>
 												<br>
 											<?php }?>
 											
-											<?php $field="teaser_head"; $table="menu_teaser"; $row_id="1"; $TXT_breite=$teaser_containerwidth[$elem_id]-5*$teaser_col_nr[$elem_id]; $rows="1"; $FCK_breite="700"; if (!isset($texts) || !is_array($texts)) { $texts = array(); } if (!isset($texts_style) || !is_array($texts_style)) { $texts_style = array(); } if (!isset($texts_id) || !is_array($texts_id)) { $texts_id = array(); } if (!isset($editors) || !is_array($editors)) { $editors = array(); } $texts[1]=$teaser_head; if($teaser_img_pos_r['text_overlaps']==1){$texts_style[1]="{$clipping_box_r['textbox_style_head_grey']}";}else{$texts_style[1]="{$clipping_box_r['textbox_style_head']}";} $texts_id[1]=$teaser_menu_teaser_id; $editors[1]=$teaser_editor; include("$adminpath/site_12_1/admin/admin_editor.php")?>
+											<?php $field="teaser_head"; $table="menu_teaser"; $row_id="1"; $TXT_breite=$teaser_containerwidth[$elem_id]-5*$teaser_col_nr[$elem_id]; $rows="1"; $FCK_breite="700"; if (!isset($texts) || !is_array($texts)) { $texts = array(); } if (!isset($texts_style) || !is_array($texts_style)) { $texts_style = array(); } if (!isset($texts_id) || !is_array($texts_id)) { $texts_id = array(); } if (!isset($editors) || !is_array($editors)) { $editors = array(); } $texts[1]=$teaser_head; if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){$texts_style[1]="teaser-over-text-title";}elseif($teaser_img_pos_r['text_overlaps']==1){$texts_style[1]="{$clipping_box_r['textbox_style_head_grey']}";}else{$texts_style[1]="{$clipping_box_r['textbox_style_head']}";} $texts_id[1]=$teaser_menu_teaser_id; $editors[1]=$teaser_editor; include("$adminpath/site_12_1/admin/admin_editor.php")?>
 										
 											<?php if($einleitung_needed==1){?>
 												<div style='height:1px;'>&nbsp;</div>
@@ -752,11 +795,13 @@ if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
 									}?>
 									
 										<div id="texte_container" style=' <?php echo $texte_container_style;?>'>
-											<?php if($teaser_img_pos_r['text_overlaps']==1){?>
+											<?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){?>
+												<div class="teaser-over-text-layer teaser-over-<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8'); ?>">
+											<?php }elseif($teaser_img_pos_r['text_overlaps']==1){?>
 												<div name="grey"style="position:absolute;bottom:0px;padding-bottom:5px;padding-right:5px; padding-left:5px; padding-top:2px; width:<?php echo $teaser_containerwidth[$elem_id]-10;?>px">
 												<div class="grey"></div>
 											<?php }?>
-											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1){echo "position:relative;";}?>">
+											<div style="z-index:1;<?php if($teaser_img_pos_r['text_overlaps']==1 && !$teaser_over_text){echo "position:relative;";}?>">
 												<?php if($teaser_head!="")
 												{?>
 													<?php if($parent_needed==1){?>
@@ -764,7 +809,7 @@ if($teaser_padding_bottom>200){$teaser_padding_bottom=200;}
 														<br>
 													<?php }?>
 													
-													<a href='<?php echo $teaser_url;?>' <?php if($teaser_img_pos_r['text_overlaps']==1){echo "class='{$clipping_box_r['textbox_style_head_grey']}'";}else{echo "class='{$clipping_box_r['textbox_style_head']}'";}?>><?php echo $teaser_head;?></a>
+													<a href='<?php echo $teaser_url;?>' <?php if($teaser_img_pos_r['text_overlaps']==1 && $teaser_over_text){echo "class='teaser-over-text-title'";}elseif($teaser_img_pos_r['text_overlaps']==1){echo "class='{$clipping_box_r['textbox_style_head_grey']}'";}else{echo "class='{$clipping_box_r['textbox_style_head']}'";}?>><?php echo $teaser_head;?></a>
 													
 													<?php if($einleitung_needed==1){?>
 														<div style='height:1px;'>&nbsp;</div>

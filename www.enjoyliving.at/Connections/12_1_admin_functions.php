@@ -294,7 +294,8 @@ function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
 		22 => array("sort" => 220, "default" => ""),
 		23 => array("sort" => 230, "default" => ""),
 		24 => array("sort" => 240, "default" => "100"),
-		25 => array("sort" => 250, "default" => "0")
+		25 => array("sort" => 250, "default" => "0"),
+		26 => array("sort" => 260, "default" => "false")
 	);
 
 	$base_q = mysql_query("select id from element_content_text where element_id='$elem_id' and sort=200 limit 1");
@@ -328,7 +329,7 @@ function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
 		$texts_id[$idx] = mysql_insert_id();
 	}
 
-	mysql_query("update element_layout set nr_content_text=25 where id in (51,54) and nr_content_text<25");
+	mysql_query("update element_layout set nr_content_text=26 where id in (51,54) and nr_content_text<26");
 }
 ?>
 <?php
@@ -355,7 +356,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			//img_pos_sel NICHT auf "unter Text" lassen wenn kein Bild angezeigt wird. ACHTUNG: wird nicht gespeichert, sondern hart gecoded! Das ist deshalb so, weil bei späterer Änderung wieder das alte Setting aktiv sein soll.
 			if(typeof option_selected=="undefined"){option_selected=new Array();}
 			if(typeof option_selected[elem_id]=="undefined"){option_selected[elem_id]=$("#img_pos_sel_"+elem_id).val();}
-			if(element_nr==1 && value==0 && option_selected[elem_id]==3){option_selected[elem_id]=2;update_setup(img_pos_elem_text_id, option_selected[elem_id]);}
+			if(element_nr==1 && value==0 && (option_selected[elem_id]==3 || option_selected[elem_id]=="over-text")){option_selected[elem_id]=2;update_setup(img_pos_elem_text_id, option_selected[elem_id]);}
 			
 			//Wenn "unter Text" ausgewählt ist, werden die truncate Elemente ausgeblendet
 			if(element_nr==3 && value==0){$("#truncate_"+elem_id).hide();}//Kurztext -> Truncating deaktivieren
@@ -432,8 +433,11 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 				append_img_pos_option(elem_id,options_description[i],options_help[i],options_id[i],option_selected_text)
 			}
 			
+			$("#img_pos_sel_"+elem_id).append("<option value=over-text title=\"Text liegt auf dem Bild\">over text</option>");
+			if(option_selected[elem_id]=="over-text"){$("#img_pos_sel_"+elem_id).val("over-text");}
 			update_setup(element_text_id, rowsetup_id);
-			update_setup(img_pos_elem_text_id,$("#img_pos_sel_"+elem_id).val());
+			if($("#img_pos_sel_"+elem_id).val()=="over-text"){update_setup(img_pos_elem_text_id, 3);}
+			else{update_setup(img_pos_elem_text_id,$("#img_pos_sel_"+elem_id).val());}
 		}
 		
 		function layoutchange(element_text_id,elem_id)
@@ -441,29 +445,51 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 			update_setup(element_text_id,$('#layout_'+elem_id).val());
 		}
 
-		function img_pos_change(element_text_id,elem_id,img_setting,read_setting,kurztext_setting,parent_setting)
+		function img_pos_change(element_text_id,elem_id,img_setting,read_setting,kurztext_setting,parent_setting,over_text_id)
 		{
-			update_setup(element_text_id,$('#img_pos_sel_'+elem_id).val());
+			var picked=$('#img_pos_sel_'+elem_id).val();
+			if(picked=="over-text")
+			{
+				update_setup(element_text_id, 3);
+				var place=$("#over_text_place_"+elem_id).val() || "bottom-left";
+				if(over_text_id){update_setup(over_text_id, place);}
+				$("#over_text_place_"+elem_id).val(place);
+				$("#over_text_pos_"+elem_id).show();
+			}
+			else
+			{
+				update_setup(element_text_id, picked);
+				if(over_text_id){update_setup(over_text_id, "false");}
+				$("#over_text_pos_"+elem_id).hide();
+			}
 			if(typeof option_selected=="undefined"){option_selected=new Array();}
-			option_selected[elem_id]=$("#img_pos_sel_"+elem_id).val();
+			option_selected[elem_id]=picked;
 		
 			if(option_selected[elem_id]!=1 && option_selected[elem_id]!=4){$("#textwrap_"+elem_id).hide();}
 			if(option_selected[elem_id]==1 || option_selected[elem_id]==4){$("#textwrap_"+elem_id).show();}
 		
-			if(option_selected[elem_id]==3 || option_selected[elem_id]==6)
+			if(option_selected[elem_id]==3 || option_selected[elem_id]==6 || option_selected[elem_id]=="over-text")
 			{
 				$('#elementsetup_'+elem_id+"_2").attr('checked',true).attr("disabled", false);//Bild soll gezeigt werden
 				$('#elementsetup_'+elem_id+"_3").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Read wird nicht ermöglicht
 				$('#elementsetup_'+elem_id+"_4").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Kurztext auch nicht
 				$('#elementsetup_'+elem_id+"_5").attr('checked',false).attr("disabled", true).next().css("color","#999999");//Parent auch nicht
 			}
-			if(option_selected[elem_id]!=3 && option_selected[elem_id]!=6)
+			if(option_selected[elem_id]!=3 && option_selected[elem_id]!=6 && option_selected[elem_id]!="over-text")
 			{
 				$('#elementsetup_'+elem_id+"_2").attr('checked',1==img_setting).attr("disabled", false).next().css("color","#000000");//Bild soll gezeigt werden
 				$('#elementsetup_'+elem_id+"_3").attr('checked',1==read_setting).attr("disabled", false).next().css("color","#000000");//Read nicht
 				$('#elementsetup_'+elem_id+"_4").attr('checked',1==kurztext_setting).attr("disabled", false).next().css("color","#000000");//Kurztext auch nicht
 				$('#elementsetup_'+elem_id+"_5").attr('checked',1==parent_setting).attr("disabled", false).next().css("color","#000000");//Parent auch nicht
 			}
+		}
+
+		function over_text_place_change(elem_id, over_text_id, place)
+		{
+			$("#over_text_place_"+elem_id).val(place);
+			$("#over_text_pos_"+elem_id+" button").css("background","#ffffff");
+			$("#over_text_pos_"+elem_id+" button[data-place='"+place+"']").css("background","#d9d9d9");
+			if(over_text_id){update_setup(over_text_id, place);}
 		}
 		
 		</script>
@@ -655,13 +681,29 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 				<div style="clear:both; width:100%;height:1px;" class="trenner"></div>
 				<div id="img_pos_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:103px;" >
 					Bild Position
-					<select id="img_pos_sel_<?php echo $elem_id?>" onchange="img_pos_change('<?php echo $teaser_setup_id[6]?>','<?php echo $elem_id;?>','<?php echo $teaser_setup[2];?>','<?php echo $teaser_setup[3];?>','<?php echo $teaser_setup[4];?>','<?php echo $teaser_setup[5];?>');">
+					<?php
+					$teaser_over_positions=array("top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right");
+					$teaser_over_place=isset($teaser_setup[26]) ? strtolower(trim((string)$teaser_setup[26])) : "false";
+					$teaser_over_text=in_array($teaser_over_place, $teaser_over_positions, true);
+					if(!$teaser_over_text){$teaser_over_place="bottom-left";}
+					?>
+					<select id="img_pos_sel_<?php echo $elem_id?>" onchange="img_pos_change('<?php echo $teaser_setup_id[6]?>','<?php echo $elem_id;?>','<?php echo $teaser_setup[2];?>','<?php echo $teaser_setup[3];?>','<?php echo $teaser_setup[4];?>','<?php echo $teaser_setup[5];?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>');">
 						<?php $img_pos_counter=0;
 						do 
 						{?> 
-							<option <?php if ($menu_teaser_config_img_pos_r[$img_pos_counter]['id']==$teaser_setup[6]){echo "selected";}?> value='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['id'];?>' title='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['help'];?>'><?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['description'];?></option>
+							<option <?php if (!$teaser_over_text && $menu_teaser_config_img_pos_r[$img_pos_counter]['id']==$teaser_setup[6]){echo "selected";}?> value='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['id'];?>' title='<?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['help'];?>'><?php echo $menu_teaser_config_img_pos_r[$img_pos_counter]['description'];?></option>
 						 <?php $img_pos_counter=$img_pos_counter+1;} while($img_pos_counter<count($menu_teaser_config_img_pos_r))?>
+						<option value="over-text" title="Text liegt auf dem Bild" <?php if ($teaser_over_text){echo "selected";}?>>over text</option>
 					</select>
+					<input type="hidden" id="over_text_place_<?php echo $elem_id;?>" value="<?php echo htmlspecialchars($teaser_over_place, ENT_QUOTES, 'UTF-8');?>">
+					<div id="over_text_pos_<?php echo $elem_id;?>" style="margin-top:6px;width:78px;<?php if(!$teaser_over_text){echo "display:none;";}?>">
+						<?php foreach($teaser_over_positions as $teaser_over_option){?>
+							<button type="button" data-place="<?php echo $teaser_over_option;?>" title="<?php echo $teaser_over_option;?>" onclick="over_text_place_change('<?php echo $elem_id;?>','<?php echo isset($teaser_setup_id[26]) ? $teaser_setup_id[26] : '';?>','<?php echo $teaser_over_option;?>')" style="position:relative;width:24px;height:24px;margin:1px;padding:0;border:1px solid #666;background:<?php echo ($teaser_over_option==$teaser_over_place) ? '#d9d9d9' : '#ffffff';?>;cursor:pointer;"><span style="position:absolute;width:6px;height:6px;background:#333;<?php
+								if(strpos($teaser_over_option, 'top')===0){echo 'top:3px;';}elseif(strpos($teaser_over_option, 'bottom')===0){echo 'bottom:3px;';}else{echo 'top:8px;';}
+								if(strpos($teaser_over_option, 'left')!==false){echo 'left:3px;';}elseif(strpos($teaser_over_option, 'right')!==false){echo 'right:3px;';}else{echo 'left:8px;';}
+							?>"></span></button>
+						<?php }?>
+					</div>
 				</div>
 				<script>
 					if(document.getElementById("elementsetup_<?php echo $elem_id."_2";?>").checked==false){$("#img_pos_"+<?php echo $elem_id;?>).hide();}
