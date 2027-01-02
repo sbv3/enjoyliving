@@ -232,7 +232,7 @@ body.el-menu-open .el-header {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: flex-end;
+		justify-content: flex-start;
 		grid-column: 3;
 		grid-row: 1;
 		gap: 0;
