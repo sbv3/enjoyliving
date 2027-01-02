@@ -13,3 +13,5 @@ Disallow: /page/send.php
 Disallow: /site_12_1/send_page.php
 Disallow: /page/web/webads.php
 ##Disallow: /page/redirectAd.php
+
+Sitemap: https://www.enjoyliving.at/sitemap.xml

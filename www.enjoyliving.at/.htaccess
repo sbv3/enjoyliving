@@ -5,6 +5,18 @@ AddHandler php-fastcgi8.2 .php .phtml
 # Or leave unset to use server default (recommended on Profihost if PHP 8 is default)
 RewriteEngine On
 
+# Google sitemap. Serve a real XML file on the canonical HTTPS URL.
+RewriteRule ^sitemap\.xml/$ /sitemap.xml [R=301,L]
+RewriteCond %{HTTP_HOST} ^enjoyliving\.at$ [NC]
+RewriteRule ^sitemap\.xml$ https://www.enjoyliving.at/sitemap.xml [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(www\.)?purelywoman\.at$ [NC]
+RewriteRule ^sitemap\.xml$ https://%{HTTP_HOST}/sitemap.xml [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.enjoyliving\.at$ [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^sitemap\.xml$ - [L]
+RewriteRule ^sitemap\.xml$ /site_12_1/google.php [L]
+
 # Preview renderer for the new magazine layout. Production URLs stay on site_12_1.
 RewriteRule ^site_26_1/ - [L]
 RewriteRule ^vorschau/?$ /site_26_1/basislayout.php?googleurl=/home.html [L,QSA]
