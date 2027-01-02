@@ -2008,3 +2008,12 @@ html.el-ios .el-menu-toggle { grid-column: 1; grid-row: 1; justify-self: start; 
 		grid-template-columns: 1fr;
 	}
 }
+
+/* Teaser neu: Höhe scales the image box. Homepage grid stays the menu stylesheet grid. */
+.teaser-neu-height .teaser_clipping_width_hight,
+.el-main .teaser-neu-height .teaser_clipping_width_hight,
+.el-sidebar .teaser-neu-height .teaser_clipping_width_hight,
+.el-main .teaser-neu-height div[style*="width:"][style*="height:"] {
+	aspect-ratio: 16 / calc(10 * var(--teaser-height-scale, 1)) !important;
+	height: auto !important;
+}

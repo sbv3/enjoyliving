@@ -292,20 +292,24 @@ function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
 	$needed = array(
 		21 => array("sort" => 210, "default" => "false"),
 		22 => array("sort" => 220, "default" => ""),
-		23 => array("sort" => 230, "default" => "")
+		23 => array("sort" => 230, "default" => ""),
+		24 => array("sort" => 240, "default" => "100")
 	);
 
 	$base_q = mysql_query("select id from element_content_text where element_id='$elem_id' and sort=200 limit 1");
 	if (!$base_q || mysql_num_rows($base_q) == 0) {
-		foreach ($needed as $idx => $meta) {
-			if (!isset($texts[$idx])) {
-				$texts[$idx] = $meta["default"];
+		$any_q = mysql_query("select id from element_content_text where element_id='$elem_id' limit 1");
+		if (!$any_q || mysql_num_rows($any_q) == 0) {
+			foreach ($needed as $idx => $meta) {
+				if (!isset($texts[$idx])) {
+					$texts[$idx] = $meta["default"];
+				}
+				if (!isset($texts_id[$idx])) {
+					$texts_id[$idx] = "";
+				}
 			}
-			if (!isset($texts_id[$idx])) {
-				$texts_id[$idx] = "";
-			}
+			return;
 		}
-		return;
 	}
 
 	foreach ($needed as $idx => $meta) {
@@ -323,7 +327,7 @@ function ensure_teaser_neu_extra_texts($elem_id, &$texts, &$texts_id)
 		$texts_id[$idx] = mysql_insert_id();
 	}
 
-	mysql_query("update element_layout set nr_content_text=23 where id in (51,54) and nr_content_text<23");
+	mysql_query("update element_layout set nr_content_text=24 where id in (51,54) and nr_content_text<24");
 }
 ?>
 <?php
@@ -434,9 +438,6 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 		function layoutchange(element_text_id,elem_id)
 		{
 			update_setup(element_text_id,$('#layout_'+elem_id).val());
-			var slider_mode=$('#layout_'+elem_id+' option:selected').attr('slider_mode');
-			if(slider_mode=='1' || slider_mode=='2'){$('#slider_counts_'+elem_id).show();}
-			else{$('#slider_counts_'+elem_id).hide();}
 		}
 
 		function img_pos_change(element_text_id,elem_id,img_setting,read_setting,kurztext_setting,parent_setting)
@@ -559,16 +560,10 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 					<div id="textwrap_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:75px;" >
 						<input id="textwrap_checkbox_<?php echo $elem_id;?>" type="checkbox" name="textwrap_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[16]=="true"){echo "checked";}?> title='Anclicken, wenn der Text um das Bild fließen soll.' onclick="update_setup('<?php echo $teaser_setup_id[16];?>',$('#textwrap_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Text umfließen</input>
 					</div>
-					<div id="slider_counts_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:90px;" >
-						Nebeneinander
-						<input id="slider_shown_<?php echo $elem_id;?>" type="text" size="2" value="<?php echo isset($teaser_setup[22]) ? htmlspecialchars($teaser_setup[22], ENT_QUOTES, 'UTF-8') : '';?>" title="Wie viele Artikel im Slider nebeneinander gezeigt werden. Leer lässt die Spaltenzahl." onchange="update_setup('<?php echo $teaser_setup_id[22];?>',$('#slider_shown_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
-						<br />
-						Slider gesamt
-						<input id="slider_total_<?php echo $elem_id;?>" type="text" size="2" value="<?php echo isset($teaser_setup[23]) ? htmlspecialchars($teaser_setup[23], ENT_QUOTES, 'UTF-8') : '';?>" title="Wie viele Artikel der Slider insgesamt enthält. Leer lässt Max Treffer." onchange="update_setup('<?php echo $teaser_setup_id[23];?>',$('#slider_total_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
+					<div id="teaser_height_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:90px;" >
+						Höhe
+						<input id="teaser_height_scale_<?php echo $elem_id;?>" type="text" size="3" value="<?php echo htmlspecialchars((isset($teaser_setup[24]) && $teaser_setup[24]!=='') ? $teaser_setup[24] : '100', ENT_QUOTES, 'UTF-8');?>" title="Skaliert die Höhe des Teasers. 100 lässt die bisherige Höhe." onchange="update_setup('<?php echo $teaser_setup_id[24];?>',$('#teaser_height_scale_<?php echo $elem_id;?>').val());" style="text-align:right;width:36px;">
 					</div>
-					<script>
-						if($('#layout_<?php echo $elem_id;?> option:selected').attr('slider_mode')!='1' && $('#layout_<?php echo $elem_id;?> option:selected').attr('slider_mode')!='2'){$('#slider_counts_<?php echo $elem_id;?>').hide();}
-					</script>
 				</div>
 				<div id="elementsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:85px;" >
 					Elemente<br />

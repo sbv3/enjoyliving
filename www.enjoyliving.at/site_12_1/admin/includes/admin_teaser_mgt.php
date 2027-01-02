@@ -119,6 +119,7 @@ $auto_menu_id=$texts[20];
 if(!isset($texts[21]) || $texts[21]==""){$texts[21]="false";}//hover zoom
 if(!isset($texts[22])){$texts[22]="";}//slider shown
 if(!isset($texts[23])){$texts[23]="";}//slider total
+if(!isset($texts[24]) || $texts[24]==""){$texts[24]="100";}//height scale
 
 $img_needed=$texts[2];
 $lesen_flag_needed=$texts[3];
