@@ -1,0 +1,77 @@
+{
+  "needs_bela_review": true,
+  "note": "Starter public feeds for a dry day. Bela should confirm, replace, or add paid wires and paywall rules before any live editorial use.",
+  "sources": [
+    {
+      "id": "gesundheit-gv-rss",
+      "name": "Gesundheitsportal",
+      "kind": "rss",
+      "url": "https://www.gesundheit.gv.at/rss",
+      "beat": "gesundheit",
+      "authority": 0.95,
+      "paywall": "open",
+      "language": "de"
+    },
+    {
+      "id": "orf-science-rss",
+      "name": "ORF Science",
+      "kind": "rss",
+      "url": "https://rss.orf.at/science.xml",
+      "beat": "gesundheit",
+      "authority": 0.85,
+      "paywall": "open",
+      "language": "de"
+    },
+    {
+      "id": "orf-help-rss",
+      "name": "ORF Help",
+      "kind": "rss",
+      "url": "https://rss.orf.at/help.xml",
+      "beat": "leben",
+      "authority": 0.8,
+      "paywall": "open",
+      "language": "de"
+    },
+    {
+      "id": "ots-index",
+      "name": "APA OTS",
+      "kind": "press_wire",
+      "url": "https://www.ots.at/rss/index",
+      "beat": "aktuell",
+      "authority": 0.75,
+      "paywall": "open",
+      "language": "de"
+    },
+    {
+      "id": "ots-gesundheit",
+      "name": "APA OTS Gesundheit",
+      "kind": "press_wire",
+      "url": "https://www.ots.at/rss/index?ressort=gesundheit",
+      "beat": "gesundheit",
+      "authority": 0.78,
+      "paywall": "open",
+      "language": "de"
+    },
+    {
+      "id": "who-news",
+      "name": "WHO News",
+      "kind": "rss",
+      "url": "https://www.who.int/rss-feeds/news-english.xml",
+      "beat": "gesundheit",
+      "authority": 0.9,
+      "paywall": "open",
+      "language": "en"
+    },
+    {
+      "id": "gesundheit-gv-sitemap",
+      "name": "Gesundheitsportal sitemap",
+      "kind": "sitemap",
+      "url": "https://www.gesundheit.gv.at/sitemap.xml",
+      "beat": "gesundheit",
+      "authority": 0.9,
+      "paywall": "open",
+      "language": "de",
+      "optional": true
+    }
+  ]
+}

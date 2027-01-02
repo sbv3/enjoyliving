@@ -1,0 +1,38 @@
+{
+  "audience": "Leserinnen und Leser von enjoyliving.at in Österreich: Gesundheit, Fitness, Ernährung, Schönheit, Reisen, Wohnen und Alltag.",
+  "voice": "Freundlich, klar, siezend, magazinig, ohne Boulevard-Ton. Österreichisches Deutsch.",
+  "audience_keywords": [
+    "gesundheit", "krankheit", "ernährung", "ernaehrung", "vitamin", "fitness",
+    "bewegung", "schlaf", "stress", "psyche", "einsamkeit", "vorsatz", "vorsätze",
+    "schönheit", "haut", "pflege", "reise", "wohnen", "küche", "rezept",
+    "allergie", "impfung", "herz", "rücken", "büro", "familie", "kind",
+    "wellness", "entspannung", "abnehmen", "gewicht", "zucker", "alkohol",
+    "rauch", "krebs", "diabetes", "blutdruck", "frau", "schwanger"
+  ],
+  "off_audience_keywords": [
+    "asyl", "fpö", "övp", "spö", "grüne", "wahl", "teleskop", "elt",
+    "bischof", "bischöfin", "staatspräsident", "partei"
+  ],
+  "beats": {
+    "gesundheit": 1.0,
+    "ernaehrung": 0.95,
+    "fitness": 0.9,
+    "schoenheit": 0.85,
+    "leben": 0.8,
+    "reisen": 0.75,
+    "wohnen": 0.7,
+    "aktuell": 0.55
+  },
+  "banned_phrases": [
+    "unglaublich",
+    "schockierend",
+    "Sie werden nicht glauben",
+    "Wunderheilung",
+    "garantiert heilt",
+    "ohne Nebenwirkungen",
+    "Ärzte hassen",
+    "dieses eine Lebensmittel"
+  ],
+  "medical_caution": "Keine Diagnosen, keine Heilversprechen, keine Dosierungsanleitungen. Bei Gesundheitsthemen auf ärztlichen Rat verweisen.",
+  "interviews": []
+}

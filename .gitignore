@@ -32,3 +32,7 @@ www.enjoyliving.at/google02fd1b76945c579f.html
 php.ini.old_ph_update
 php5.2.ini
 bfg-1.13.0.jar
+/daily_author/var/
+/daily_author/**/__pycache__/
+*.pyc
+*.sqlite
