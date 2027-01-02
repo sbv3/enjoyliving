@@ -1914,3 +1914,97 @@ html.el-ios .el-menu-toggle { grid-column: 1; grid-row: 1; justify-self: start; 
 		margin-top: 4px;
 	}
 }
+
+/* Teaser neu: optional hover zoom, and slider carousel controls. */
+.teaser-hover-zoom .teaser_clipping_width_hight {
+	overflow: hidden;
+}
+.teaser-hover-zoom .teaser_box img {
+	transition: transform 0.28s ease, filter 0.28s ease;
+	transform-origin: center center;
+}
+.teaser-hover-zoom .teaser_box:hover img {
+	transform: scale(1.06);
+	filter: brightness(0.86);
+}
+
+.teaser-neu-slider {
+	position: relative;
+}
+.teaser-neu-slider :has(> [class^="slide_"]),
+.el-main .teaser-neu-slider :has(> [class^="slide_"]),
+.el-sidebar .teaser-neu-slider :has(> [class^="slide_"]) {
+	display: block !important;
+	width: 100%;
+}
+.teaser-neu-slider [class^="slide_"],
+.el-main .teaser-neu-slider [class^="slide_"],
+.el-sidebar .teaser-neu-slider [class^="slide_"] {
+	display: none !important;
+}
+.teaser-neu-slider [class^="slide_"].is-active,
+.el-main .teaser-neu-slider [class^="slide_"].is-active,
+.el-sidebar .teaser-neu-slider [class^="slide_"].is-active {
+	display: grid !important;
+	grid-template-columns: repeat(var(--teaser-shown, 1), minmax(0, 1fr));
+	gap: 16px 18px;
+	align-items: stretch;
+	width: 100%;
+}
+.teaser-neu-slider .slides,
+.teaser-neu-slider .slides_container,
+.teaser-neu-slider [name^="overall_container_"] {
+	width: 100% !important;
+	float: none !important;
+	overflow: visible !important;
+}
+.teaser-neu-slider [name^="leftnavi_"],
+.teaser-neu-slider .pagination {
+	display: none !important;
+}
+.teaser-carousel-btn {
+	position: absolute;
+	top: 50%;
+	z-index: 6;
+	width: 36px;
+	height: 36px;
+	margin-top: -18px;
+	padding: 0;
+	border: 0;
+	background: #000;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	cursor: pointer;
+	transition: opacity 0.18s ease;
+}
+.teaser-neu-carousel.is-near .teaser-carousel-btn,
+.teaser-neu-carousel:focus-within .teaser-carousel-btn {
+	opacity: 0.7;
+	visibility: visible;
+	pointer-events: auto;
+}
+.teaser-carousel-prev { left: 8px; }
+.teaser-carousel-next { right: 8px; }
+.teaser-carousel-arrow {
+	display: block;
+	width: 9px;
+	height: 9px;
+	margin: 0 auto;
+	border-top: 1px solid #fff;
+	border-right: 1px solid #fff;
+}
+.teaser-carousel-prev .teaser-carousel-arrow {
+	transform: rotate(-135deg);
+	margin-left: 14px;
+}
+.teaser-carousel-next .teaser-carousel-arrow {
+	transform: rotate(45deg);
+	margin-right: 14px;
+}
+@media (max-width: 700px) {
+	.el-main .teaser-neu-slider [class^="slide_"].is-active,
+	.el-sidebar .teaser-neu-slider [class^="slide_"].is-active {
+		grid-template-columns: 1fr;
+	}
+}
