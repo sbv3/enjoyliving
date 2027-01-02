@@ -75,7 +75,7 @@ $home_href = el_preview_href('/home.html');
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20270102m" />
+<link rel="stylesheet" href="/site_26_1/css/magazine.css?v=20270102o" />
 <script src="/Connections/jquery-1.9.1.js"></script>
 <script src="/site_26_1/css/preview.js?v=20270102j" defer></script>
 <?php
@@ -182,13 +182,24 @@ if (typeof OAS_AD === 'undefined') { function OAS_AD() {} }
 		<main class="basislayout_contentcontainer1 el-main" id="contentcontainer2">
 			<?php include $adminpath . 'site_26_1/content_V1.php'; ?>
 		</main>
+		<?php
+		$el_side_html = '';
+		if ($seitencontent == 1) {
+			ob_start();
+			include $adminpath . 'site_26_1/seitencontent_V1.php';
+			$el_side_html = ob_get_clean();
+		}
+		$el_has_side = (bool) preg_match('/teaser_management_box|class=[\'"]content_v1|outsidebox_/', $el_side_html);
+		if ($el_has_side) {
+		?>
 		<aside class="basislayout_seitencontent_container el-sidebar">
 			<div class="el-sidebar-card">
 				<p class="el-kicker">Mehr entdecken</p>
 				<h2>Aus dem Magazin</h2>
-				<?php if ($seitencontent == 1) { include $adminpath . 'site_26_1/seitencontent_V1.php'; } ?>
+				<?php echo $el_side_html; ?>
 			</div>
 		</aside>
+		<?php } ?>
 	</div>
 
 </div>
