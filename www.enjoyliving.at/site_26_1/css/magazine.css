@@ -309,6 +309,9 @@ body.el-menu-open .el-header {
 		border-bottom-left-radius: 0;
 		border-bottom-right-radius: 7px;
 	}
+	body.el-menu-open .el-menu-clip {
+		z-index: 70;
+	}
 }
 
 .el-channel a {

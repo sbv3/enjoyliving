@@ -48,6 +48,15 @@
 		toggle.addEventListener("click", function () {
 			setMenuOpen(!nav.classList.contains("is-open"));
 		});
+		document.addEventListener("keydown", function (event) {
+			if (event.key === "Escape" && nav.classList.contains("is-open")) setMenuOpen(false);
+		});
+		document.addEventListener("pointerdown", function (event) {
+			if (window.innerWidth < 980 || !nav.classList.contains("is-open")) return;
+			if (channelList && channelList.contains(event.target)) return;
+			if (toggle.contains(event.target)) return;
+			setMenuOpen(false);
+		});
 		window.addEventListener("resize", placeMenu);
 	}
 
