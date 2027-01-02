@@ -878,7 +878,7 @@ body.el-menu-open .el-header {
 	display: none;
 }
 
-.el-main :has(> [class^="slide_"]) {
+.el-main :has(> [class^="slide_"]):not(.slides_control) {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 	gap: 16px 18px;
@@ -888,6 +888,24 @@ body.el-menu-open .el-header {
 
 .el-main [class^="slide_"] {
 	display: contents;
+}
+
+.el-main .slides_container {
+	width: min(572px, 100%) !important;
+	max-width: 100% !important;
+	float: none !important;
+}
+
+.el-main .slides_control {
+	display: block;
+	width: 100% !important;
+	max-width: 100%;
+}
+
+.el-main .slides_control > [class^="slide_"] {
+	display: block;
+	width: 100% !important;
+	max-width: 100%;
 }
 
 .el-main [class*="teaser_management_box"] {
@@ -1399,7 +1417,7 @@ body.el-menu-open .el-header {
 		margin-top: 8px;
 	}
 	.el-main .content_v1_elements:has(> div[style*="margin-left:7px"]),
-	.el-main :has(> [class^="slide_"]) {
+	.el-main :has(> [class^="slide_"]):not(.slides_control) {
 		grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 		gap: 14px;
 	}
