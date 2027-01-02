@@ -544,7 +544,7 @@ function teaser_setup($elem_id,$teaser_setup,$teaser_setup_id,$teaser_menus,$aut
 						<input id="thin_seperator_checkbox_<?php echo $elem_id;?>" type="checkbox" name="thin_seperator_checkbox_<?php echo $elem_id?>" <?php if ($teaser_setup[19]=="true"){echo "checked";}?> title='Die separator werden mit geringerem Margin ausgegeben.' onclick="update_setup('<?php echo $teaser_setup_id[19];?>',$('#thin_seperator_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Schmale Trenner</input>
 					</div>
 					<div id="hover_zoom_<?php echo $elem_id?>" style="float:none; margin-top:8px;width:85px;" >
-						<input id="hover_zoom_checkbox_<?php echo $elem_id;?>" type="checkbox" name="hover_zoom_checkbox_<?php echo $elem_id?>" <?php if (isset($teaser_setup[21]) && ($teaser_setup[21]=="true" || $teaser_setup[21]=="1")){echo "checked";}?> title='Beim Darüberfahren wird das Bild leicht vergrößert und abgedunkelt.' onclick="update_setup('<?php echo $teaser_setup_id[21];?>',$('#hover_zoom_checkbox_<?php echo $elem_id;?>').attr('checked')=='checked')">Hover-Zoom</input>
+						<input id="hover_zoom_checkbox_<?php echo $elem_id;?>" type="checkbox" name="hover_zoom_checkbox_<?php echo $elem_id?>" <?php if (isset($teaser_setup[21]) && ($teaser_setup[21]=="true" || $teaser_setup[21]=="1")){echo "checked";}?> title='Beim Darüberfahren wird das Bild leicht vergrößert und abgedunkelt.' onclick="update_setup('<?php echo $teaser_setup_id[21];?>', this.checked ? 'true' : 'false')">Hover-Zoom</input>
 					</div>
 				</div>
 				<div id="rowsetup_<?php echo $elem_id?>" style="float:left; margin-top:8px;width:110px;" >
