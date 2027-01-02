@@ -1,7 +1,7 @@
 /* EnjoyLiving preview magazine layout. Production pages keep site_12_1 CSS. */
 
 :root {
-	--el-bg: #F8E6E7;
+	--el-bg: #FDF3F4;
 	--el-paper: #ffffff;
 	--el-ink: #23314A;
 	--el-muted: #23314A;
@@ -11,7 +11,7 @@
 	--el-accent-dark: #E19498;
 	--el-accent-text: #23314A;
 	--el-card: #ffffff;
-	--el-header: #DB8084;
+	--el-header: #FDF3F4;
 	--el-shadow: 0 10px 30px rgba(35, 49, 74, 0.10);
 	--el-radius: 7px;
 	--el-sans: "Source Sans 3", "Segoe UI", sans-serif;
@@ -82,6 +82,7 @@ a.teaser_einleitung,
 	border-radius: 0 0 7px 7px;
 	box-shadow: 0 10px 24px rgba(122, 58, 64, 0.32);
 	color: #23314A;
+	transition: margin-left 0.28s ease, border-radius 0.28s ease;
 }
 
 .el-wordmark {
@@ -105,6 +106,8 @@ a.teaser_einleitung,
 	height: auto;
 	max-height: 48px;
 	max-width: 100%;
+	border: 0;
+	background: transparent;
 }
 
 .el-nav { display: contents; }
@@ -184,7 +187,7 @@ body.el-menu-open .el-menu-toggle-icon span:nth-child(3) {
 	list-style: none;
 	margin: 0;
 	padding: 18px 18px 24px;
-	background: #23314A;
+	background: var(--el-bg);
 	box-shadow: none;
 	overflow-y: auto;
 	transform: translateX(-100%);
@@ -209,14 +212,13 @@ body.el-menu-open .el-header {
 	margin-left: calc(-1 * clamp(16px, 2.2vw, 36px));
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0;
-	background: #DB8084;
-	box-shadow: 0 8px 16px rgba(122, 58, 64, 0.16);
+	background: var(--el-header);
+	box-shadow: 0 8px 16px rgba(35, 49, 74, 0.08);
 }
 
 @media (min-width: 1351px) {
-	.el-menu-toggle {
-		grid-column: 3;
-		justify-self: end;
+	.el-header {
+		z-index: 60;
 	}
 	.el-channel-list {
 		left: var(--el-bar-left, 0px);
@@ -230,8 +232,11 @@ body.el-menu-open .el-header {
 		transform: none;
 	}
 	body.el-menu-open .el-header {
-		margin-left: calc(-1 * clamp(16px, 2.2vw, 36px));
-		border-radius: 0 0 7px 7px;
+		margin-left: calc(-1 * clamp(16px, 2.2vw, 36px) + var(--el-drawer));
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 7px;
 	}
 }
 
@@ -244,7 +249,7 @@ body.el-menu-open .el-header {
 	font-size: 17px;
 	font-weight: 600;
 	white-space: normal;
-	color: #fff;
+	color: var(--el-ink);
 }
 
 .el-channel a::after {
@@ -252,14 +257,14 @@ body.el-menu-open .el-header {
 }
 
 .el-channel.is-active a,
-.el-channel a:hover { color: #8FA1B1; }
+.el-channel a:hover { color: var(--el-accent); }
 
 .el-menu-rule {
 	display: block;
 	height: 0;
 	margin: 10px 4px 8px;
 	border: 0;
-	border-top: 1px solid rgba(255, 255, 255, 0.22);
+	border-top: 1px solid rgba(35, 49, 74, 0.18);
 }
 
 .el-menu-bottom {
@@ -280,7 +285,7 @@ body.el-menu-open .el-header {
 	font-size: 15px;
 	font-weight: 400;
 	line-height: 1.2;
-	color: #d7dee6;
+	color: var(--el-ink);
 }
 
 .el-channel-list > .el-header-actions {
@@ -313,7 +318,7 @@ body.el-menu-open .el-header {
 .el-channel-list .el-search-toggle,
 .el-channel-list .el-icon-btn,
 .el-channel-list .el-share-status {
-	color: #fff;
+	color: var(--el-ink);
 }
 
 .el-channel-list .el-search.is-open .el-search-field {
@@ -400,7 +405,7 @@ body.el-menu-open .el-header {
 	min-width: 0;
 	height: 40px;
 	padding: 0;
-	border: 0;
+	border: 1px solid rgba(35, 49, 74, 0.22);
 	border-radius: 10px;
 	background: #fff;
 	color: var(--el-ink);
@@ -1475,14 +1480,6 @@ body.el-menu-open .el-header {
 }
 
 html.el-ios .el-menu-toggle { grid-column: 1; grid-row: 1; justify-self: start; }
-
-@media (min-width: 1351px) {
-	html.el-ios .el-menu-toggle,
-	.el-menu-toggle {
-		grid-column: 3;
-		justify-self: end;
-	}
-}
 
 @media (min-width: 980px) and (max-width: 1219px) {
 	.el-layout {
