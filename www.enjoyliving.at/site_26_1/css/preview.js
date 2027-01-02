@@ -2,18 +2,40 @@
 	var toggle = document.getElementById("el-menu-toggle");
 	var nav = document.getElementById("menu");
 	var channelList = document.getElementById("el-channel-list");
+	var closeTimer = 0;
+	function placeToggle(open) {
+		if (!toggle || !nav || !channelList) return;
+		if (open) {
+			if (toggle.parentNode !== channelList) channelList.insertBefore(toggle, channelList.firstChild);
+			return;
+		}
+		if (toggle.parentNode !== nav) nav.insertBefore(toggle, nav.firstChild);
+	}
 	function setMenuOpen(open) {
 		if (!toggle || !nav) return;
+		if (closeTimer) {
+			clearTimeout(closeTimer);
+			closeTimer = 0;
+		}
+		if (open) placeToggle(true);
 		nav.classList.toggle("is-open", open);
 		document.body.classList.toggle("el-menu-open", open);
 		toggle.setAttribute("aria-expanded", open ? "true" : "false");
+		toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü");
 		updateHeaderRadius();
+		if (!open) {
+			closeTimer = setTimeout(function () {
+				closeTimer = 0;
+				if (!document.body.classList.contains("el-menu-open")) placeToggle(false);
+			}, 300);
+		}
 	}
 	function placeMenu() {
 		if (!nav || !channelList) return;
 		var actions = document.querySelector(".el-header-actions");
 		if (channelList.parentNode !== document.body) document.body.appendChild(channelList);
 		if (actions && actions.parentNode !== channelList) channelList.insertBefore(actions, channelList.firstChild);
+		if (document.body.classList.contains("el-menu-open")) placeToggle(true);
 	}
 	if (toggle && nav) {
 		placeMenu();
@@ -68,26 +90,9 @@
 	var searchToggle = document.getElementById("el-search-toggle");
 	var searchField = document.getElementById("el-search-field");
 	var header = document.querySelector(".el-header");
-	function syncWideMenu() {
-		if (!header) return;
-		if (window.innerWidth <= 1350) {
-			document.documentElement.style.removeProperty("--el-bar-left");
-			document.documentElement.style.removeProperty("--el-bar-bottom");
-			return;
-		}
-		var rect = header.getBoundingClientRect();
-		document.documentElement.style.setProperty("--el-bar-left", rect.left + "px");
-		document.documentElement.style.setProperty("--el-bar-bottom", rect.bottom + "px");
-	}
 	function updateHeaderRadius() {
 		if (!header) return;
-		var menuOpen = document.body.classList.contains("el-menu-open");
-		if (menuOpen && window.innerWidth <= 1350) {
-			header.style.borderRadius = "0 0 7px 0";
-			return;
-		}
 		header.style.borderRadius = "0 0 7px 7px";
-		syncWideMenu();
 	}
 	updateHeaderRadius();
 	window.addEventListener("scroll", updateHeaderRadius, { passive: true });
